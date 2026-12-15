@@ -68,7 +68,9 @@ def main(argv=None):
     elif a.limit:
         ids = sorted(resolved, key=lambda t: hashlib.sha256(t.encode()).hexdigest())[:a.limit]
     n = len(resolved) if ids is None else len(ids)
-    if not os.environ.get('SLURM_JOB_ID') and n > LOGIN_MAX_TRACES:
+    # FORECASTING_ALLOW_LOGIN_NODE=1: the author's rule for CPU-only work (no GPU-billed job; one throttled,
+    # niced, single-process chain on the login node), as for labels/export_benign_pseudotargets.py
+    if not os.environ.get('SLURM_JOB_ID') and not os.environ.get('FORECASTING_ALLOW_LOGIN_NODE') and n > LOGIN_MAX_TRACES:
         sys.exit(f'refusing to read {n} traces outside a Slurm job (login-node limit {LOGIN_MAX_TRACES})')
     man = build_cache(cfg, a.out_dir, trace_ids=ids, ledger_limit=a.ledger_limit)
     print(json.dumps({k: man[k] for k in ('counts', 'n_shards', 'benign_export_available', 'build_seconds')}, indent=1))

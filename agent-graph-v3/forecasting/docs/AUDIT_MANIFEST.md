@@ -6,17 +6,17 @@ Generated 2026-12-14 by `forecasting/scripts/audit_manifest.py` (`python -m fore
 
 ## 1. Repository state
 
-* git HEAD: `d31ed7d650127b1c4be9ce426bde28f6ca4793a3` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
+* git HEAD: `7eaf1f04710d9c8b3123ac0e90146824ac92994d` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
 * See package_tracked_files; uncommitted changes are identified by the per-file hashes.
-* files: 209; tree sha256 `f9aa20ceb023db432cdb26e79e98a7ba8747cc2a050c978bef6ec44c70aa58ad` (sha256 over "path\0sha256\n" of every listed file, in path order)
+* files: 211; tree sha256 `e62d24b11c58a779b59fb2497f5fb73f339c3bb42ef2d98e5f62a9d29b08ddd9` (sha256 over "path\0sha256\n" of every listed file, in path order)
 
 | role | files | lines | bytes |
 |---|---|---|---|
-| config | 35 | 1205 | 67707 |
+| config | 36 | 1245 | 70731 |
 | doc | 28 | 8174 | 617524 |
-| slurm | 24 | 1343 | 75044 |
-| source | 81 | 21552 | 1146226 |
-| test | 41 | 10513 | 551752 |
+| slurm | 25 | 1466 | 84127 |
+| source | 81 | 21554 | 1146544 |
+| test | 41 | 10514 | 551822 |
 
 ## 2. Approved author decisions and their configured state
 
@@ -212,6 +212,7 @@ Sensitivity profiles overriding policy / observation / labels:
 
 | profile | overrides |
 |---|---|
+| final | {"labels.m2.benign_export": "/work/nvme/biha/kdhande_forecasting/labels/final/benign_pseudotargets.jsonl.gz", "labels.m2.calls_ledger": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/calls_ledger.jsonl.gz", "labels.m2.freeze_record": "analysis/corpus_final_20261214/out/m2d_freeze_check.json", "labels.m2.target_templates": null, "labels.m2.witness_ledger": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/witness_ledger.jsonl.gz", "labels.m3.per_execution": "/work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl"} |
 | sensitivity_checkpoint_event | {"policy.onset_boundary": "checkpoint_event"} |
 | sensitivity_designated_units | {"policy.benign_policy": "designated_units_only"} |
 | sensitivity_handoff_sender_view | {"observation.handoff_sender_view": "sender_and_delivered"} |
@@ -820,11 +821,12 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | configs/content/hashing.yaml | config | 4 | 124 | b7cdd4b2e44f6c01b6d0370a5a20f267052807e156011f1b39d41e1bc3438e57 |
 | configs/content/null.yaml | config | 3 | 88 | ccaed36cc88d3d58e36f372f7d8f449de670e11b32d2f3548ce57fd9d08729ba |
 | configs/content/qwen3_cached.yaml | config | 10 | 606 | 37349e435ec4f256164d76126c7a2071d574ebda7e791db6404dadf0562a5d79 |
-| configs/data.yaml | config | 195 | 15105 | eacdf28d0fe2cbd23dd9573db26c02afcca75206376866b26d28ca0ae9439293 |
+| configs/data.yaml | config | 209 | 16381 | 8fd3bf54441dd956431c1e6f9bf948a7763fc310ab93c558d1ea004abec83c4c |
 | configs/dygformer.yaml | config | 75 | 3845 | b49dedc5e9303535f28a2b6d064881cd3305e33cc78bb990f3d66d2bb76d9c2c |
 | configs/embed/dryrun_dummy.yaml | config | 14 | 641 | 35c595c51017bd090fab2ce9d47cbbe2f8c80ff08589178aad069f7ea4e0f406 |
 | configs/embed/gte_modernbert_base.yaml | config | 21 | 1335 | ee4dfe2f193b054026a66e61dc16af2e4e098133dca0edec91a6366eba6bb339 |
 | configs/embed/qwen3_embedding_0.6b.yaml | config | 23 | 1473 | 38bae0c19ca3e1221f1c4bc0fb58eeaa516225cf2ff41f22a4b93cda7e22a71d |
+| configs/embed/qwen3_embedding_0.6b_final.yaml | config | 26 | 1748 | 9abdc45725e8cb52f51bb4b48abc6a853568c8a0b39cdcf2c1b861d1d01a2e89 |
 | configs/embed/qwen3_embedding_0.6b_trcv2_provisional.yaml | config | 26 | 1821 | 0282edb46b63a625d3ed6ec744ba781fcf0a01d9ddaed33e15e2e6f57cab13dd |
 | configs/gru.yaml | config | 53 | 2105 | b8418a7292f33ab99588758e7f0b31903be1208d36deb8bcb57f47e07ae2770c |
 | configs/independent_cascade.yaml | config | 48 | 2105 | dcdd2a66a4fc54c7b62de33a717df0fcbc684cedb5878040789c8e6c48558fd3 |
@@ -935,10 +937,10 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | scripts/__init__.py | source | 1 | 72 | aecd070728c1c136a39f76c3fbf045e3522de284565753c95c3e48876552e2aa |
 | scripts/audit_manifest.py | source | 1209 | 67105 | e79af956c3b9e25145171b3977add2c1e481754c108b3b6a0b59b1ffbbcad5b4 |
 | scripts/audit_observation.py | source | 128 | 6252 | 213780df217816f61a2aa04f739bf50e8ceec7f9f6e11f8bc58ce1277afd305e |
-| scripts/build_dataset.py | source | 78 | 3365 | d43e2da08cd09e31b468612b0dd42e2b33aaf511fd84731ef2b253591b1bcd14 |
+| scripts/build_dataset.py | source | 80 | 3628 | 6d5f5aa5f94b399c4a09a3a1b43c5d3e45590b3059f88cdf80eb0a4b5735f564 |
 | scripts/collect_seeds.py | source | 130 | 6039 | 361a1d78d938e6d7b37c1756bc98b77b8e8797614e88617670380e08718910f8 |
 | scripts/confirmatory.py | source | 261 | 14461 | 2e1b814036ebd7d5c0218b6ca5bb8a0bd6ee9efcc3377e25dae5c3da764de6d7 |
-| scripts/confound_audit.py | source | 742 | 39849 | 2be91c10457a25c81ddf88fe4a499aa8b6449d0722898f6c71aa04f8c5eb7077 |
+| scripts/confound_audit.py | source | 742 | 39904 | c65929d11205f75503578b372b0f35f9c8032dab2ba2c10b4ae72e685fff05b2 |
 | scripts/embed_events.py | source | 543 | 24576 | a7e591c64b558fe8cdffb625227533a88190810ae7a83687f922347c719b76d5 |
 | scripts/evaluate.py | source | 397 | 24764 | 8c3f02bb25f3dd920f25a5ea00f09845e7b2fad61eb236772469fe67163819b9 |
 | scripts/evidence_overlap.py | source | 198 | 10819 | b6bd006a83cc3e7e62fc6611d70123bfabf9131aa8ddadcef9a2b7b04ebfadd8 |
@@ -959,6 +961,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | slurm/eval.sbatch | slurm | 26 | 1145 | eee71b347a7f79cda367d00723c23307ad72bdf2aea71f9129bd384cadaf380e |
 | slurm/export_benign_pseudotargets.sbatch | slurm | 41 | 2336 | 06da2c15396715d54a576be4d3b47864a1e84f278ab1c14359f47e9048f588d1 |
 | slurm/export_benign_pseudotargets_interactive.sbatch | slurm | 36 | 1908 | 81607218657151d9eb9bcf486e9eee6f9446f6ec1d58c2632944ae92aea4f525 |
+| slurm/final_login_chain.sh | slurm | 123 | 9083 | f9eabdcff2b41b290a8b85cea671786dac2da9f657f4ec9d43a3b3db4a1d3083 |
 | slurm/hpo_array.sbatch | slurm | 61 | 3142 | 3b535961f4005fc757ef97e3130afdccc4509817794e0e934f9566505540d0d6 |
 | slurm/hpo_interactive.sbatch | slurm | 49 | 2285 | cb4b86a1de57f1de7ac0baeb09b37e22e1df1fc08aa24a16de312f09adac36c1 |
 | slurm/launch.sh | slurm | 135 | 9512 | 72d3a7879613a65052eea87fad71b14766759f60de847d62a854cee383dba63b |
@@ -989,7 +992,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | tests/test_classical.py | test | 760 | 36615 | e011191dcfc5aa2a97b9fa88664d9a88f7977d0333f61d7b8634cafebd1049ef |
 | tests/test_collect_seeds.py | test | 31 | 1738 | 2a08690bb681f5e3a37e806e03b659ba8f3801b00eaa1d6354b0f853d10cf251 |
 | tests/test_confirmatory.py | test | 69 | 3684 | 265d5856981f478b9d5244532013818a36c0b5c030041e8d5a0bd62ef8c51bb1 |
-| tests/test_confounds.py | test | 420 | 24187 | 69fcba16d14bf88c44998c755266973fbb34803ef835a46f4da7e3bdb3ae4443 |
+| tests/test_confounds.py | test | 421 | 24257 | 71ca7b70f5f9f8976f82231ab711acc38107200ec03c02abfd1776473ce75629 |
 | tests/test_content_equivalence.py | test | 330 | 16051 | 09a90f94d0ee36196a0f2692c9c790e689b35976eb68c0bebb9d16ca0997c3a1 |
 | tests/test_core.py | test | 139 | 5843 | c631e6257e2e63fa7f1e8288e09e8695c528df43a3dfa5a2b4127571dc22a112 |
 | tests/test_cutoff_semantics.py | test | 199 | 9456 | 6746a0535976109eff7bc1434b70a220f2c77085d3d6ad1d4aa028f17e2d8ad3 |

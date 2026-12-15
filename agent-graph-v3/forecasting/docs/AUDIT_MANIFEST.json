@@ -1950,11 +1950,11 @@
     "size": 606
    },
    {
-    "lines": 195,
+    "lines": 209,
     "path": "configs/data.yaml",
     "role": "config",
-    "sha256": "eacdf28d0fe2cbd23dd9573db26c02afcca75206376866b26d28ca0ae9439293",
-    "size": 15105
+    "sha256": "8fd3bf54441dd956431c1e6f9bf948a7763fc310ab93c558d1ea004abec83c4c",
+    "size": 16381
    },
    {
     "lines": 75,
@@ -1983,6 +1983,13 @@
     "role": "config",
     "sha256": "38bae0c19ca3e1221f1c4bc0fb58eeaa516225cf2ff41f22a4b93cda7e22a71d",
     "size": 1473
+   },
+   {
+    "lines": 26,
+    "path": "configs/embed/qwen3_embedding_0.6b_final.yaml",
+    "role": "config",
+    "sha256": "9abdc45725e8cb52f51bb4b48abc6a853568c8a0b39cdcf2c1b861d1d01a2e89",
+    "size": 1748
    },
    {
     "lines": 26,
@@ -2755,11 +2762,11 @@
     "size": 6252
    },
    {
-    "lines": 78,
+    "lines": 80,
     "path": "scripts/build_dataset.py",
     "role": "source",
-    "sha256": "d43e2da08cd09e31b468612b0dd42e2b33aaf511fd84731ef2b253591b1bcd14",
-    "size": 3365
+    "sha256": "6d5f5aa5f94b399c4a09a3a1b43c5d3e45590b3059f88cdf80eb0a4b5735f564",
+    "size": 3628
    },
    {
     "lines": 130,
@@ -2779,8 +2786,8 @@
     "lines": 742,
     "path": "scripts/confound_audit.py",
     "role": "source",
-    "sha256": "2be91c10457a25c81ddf88fe4a499aa8b6449d0722898f6c71aa04f8c5eb7077",
-    "size": 39849
+    "sha256": "c65929d11205f75503578b372b0f35f9c8032dab2ba2c10b4ae72e685fff05b2",
+    "size": 39904
    },
    {
     "lines": 543,
@@ -2921,6 +2928,13 @@
     "role": "slurm",
     "sha256": "81607218657151d9eb9bcf486e9eee6f9446f6ec1d58c2632944ae92aea4f525",
     "size": 1908
+   },
+   {
+    "lines": 123,
+    "path": "slurm/final_login_chain.sh",
+    "role": "slurm",
+    "sha256": "f9eabdcff2b41b290a8b85cea671786dac2da9f657f4ec9d43a3b3db4a1d3083",
+    "size": 9083
    },
    {
     "lines": 61,
@@ -3133,11 +3147,11 @@
     "size": 3684
    },
    {
-    "lines": 420,
+    "lines": 421,
     "path": "tests/test_confounds.py",
     "role": "test",
-    "sha256": "69fcba16d14bf88c44998c755266973fbb34803ef835a46f4da7e3bdb3ae4443",
-    "size": 24187
+    "sha256": "71ca7b70f5f9f8976f82231ab711acc38107200ec03c02abfd1776473ce75629",
+    "size": 24257
    },
    {
     "lines": 330,
@@ -3374,9 +3388,9 @@
   "summary": {
    "by_role": {
     "config": {
-     "bytes": 67707,
-     "files": 35,
-     "lines": 1205
+     "bytes": 70731,
+     "files": 36,
+     "lines": 1245
     },
     "doc": {
      "bytes": 617524,
@@ -3384,19 +3398,19 @@
      "lines": 8174
     },
     "slurm": {
-     "bytes": 75044,
-     "files": 24,
-     "lines": 1343
+     "bytes": 84127,
+     "files": 25,
+     "lines": 1466
     },
     "source": {
-     "bytes": 1146226,
+     "bytes": 1146544,
      "files": 81,
-     "lines": 21552
+     "lines": 21554
     },
     "test": {
-     "bytes": 551752,
+     "bytes": 551822,
      "files": 41,
-     "lines": 10513
+     "lines": 10514
     }
    },
    "excluded": [
@@ -3406,8 +3420,8 @@
     "docs/AUDIT_MANIFEST.json",
     "docs/AUDIT_MANIFEST.md"
    ],
-   "n_files": 209,
-   "tree_sha256": "f9aa20ceb023db432cdb26e79e98a7ba8747cc2a050c978bef6ec44c70aa58ad",
+   "n_files": 211,
+   "tree_sha256": "e62d24b11c58a779b59fb2497f5fb73f339c3bb42ef2d98e5f62a9d29b08ddd9",
    "tree_sha256_definition": "sha256 over \"path\\0sha256\\n\" of every listed file, in path order"
   }
  },
@@ -3581,6 +3595,14 @@
    "population": "primary | robust_incomplete (training); decision_relevant | all_determinate (evaluation only)"
   },
   "sensitivity_profiles": {
+   "final": {
+    "labels.m2.benign_export": "/work/nvme/biha/kdhande_forecasting/labels/final/benign_pseudotargets.jsonl.gz",
+    "labels.m2.calls_ledger": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/calls_ledger.jsonl.gz",
+    "labels.m2.freeze_record": "analysis/corpus_final_20261214/out/m2d_freeze_check.json",
+    "labels.m2.target_templates": null,
+    "labels.m2.witness_ledger": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/witness_ledger.jsonl.gz",
+    "labels.m3.per_execution": "/work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl"
+   },
    "sensitivity_checkpoint_event": {
     "policy.onset_boundary": "checkpoint_event"
    },
@@ -5587,6 +5609,30 @@
     "texts_dir": "/work/nvme/biha/kdhande_forecasting/emb_texts/corpus_20261121_n8",
     "trace_index": "analysis/measurement_validation/.cache/trace_index.jsonl"
    },
+   "configs/embed/qwen3_embedding_0.6b_final.yaml": {
+    "batch_size": 128,
+    "content_flags": [
+     {
+      "handoff_sender_view": "sender_and_delivered"
+     },
+     {
+      "handoff_sender_view": "delivered_only"
+     }
+    ],
+    "device": "cuda",
+    "encoder": "qwen3-embedding-0.6b",
+    "flush_rows": 20000,
+    "hf_cache": "/work/nvme/biha/kdhande_forecasting/hf_cache",
+    "max_batch_tokens": 131072,
+    "num_shards": 8,
+    "overrides": {
+     "max_tokens": 8192
+    },
+    "storage_dtype": "float32",
+    "store_root": "/work/nvme/biha/kdhande_forecasting/emb_store",
+    "texts_dir": "/work/nvme/biha/kdhande_forecasting/emb_texts/final_n8",
+    "trace_index": "/work/nvme/biha/kdhande_corpus_final_20261214/trace_index.jsonl"
+   },
    "configs/embed/qwen3_embedding_0.6b_trcv2_provisional.yaml": {
     "batch_size": 128,
     "content_flags": [
@@ -6433,7 +6479,7 @@
   "source": "docs/READINESS.md"
  },
  "repository": {
-  "git_head": "d31ed7d650127b1c4be9ce426bde28f6ca4793a3",
+  "git_head": "7eaf1f04710d9c8b3123ac0e90146824ac92994d",
   "git_toplevel_name": "agent-graph",
   "note": "See package_tracked_files; uncommitted changes are identified by the per-file hashes.",
   "package_dir": "agent-graph-v3/forecasting",

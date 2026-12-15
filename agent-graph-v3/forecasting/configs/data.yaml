@@ -169,6 +169,20 @@ profiles:
     labels.m3.per_execution: /work/nvme/biha/kdhande_trcv2_20261202/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl
     cache.dir: /work/nvme/biha/kdhande_forecasting/scratch/cache/trcv2_provisional
     splits.out_dir: /work/nvme/biha/kdhande_forecasting/scratch/splits/trcv2_provisional
+  # FINAL corpus (corpus session, 2026-12-14/15): m2d-1.0.0-rc1 code on the final corpus, run1 = run2 byte-identical
+  # (freeze record analysis/corpus_final_20261214/out/m2d_freeze_check.json).  Usable only after that session reports
+  # "ALL STAGES DONE"; every path below is read-only.
+  final:
+    corpus.name: agentprop-corpus-20261214-final
+    corpus.index: /work/nvme/biha/kdhande_corpus_final_20261214/trace_index.jsonl
+    labels.m2.calls_ledger: /work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/calls_ledger.jsonl.gz
+    labels.m2.witness_ledger: /work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out/witness_ledger.jsonl.gz
+    labels.m2.freeze_record: analysis/corpus_final_20261214/out/m2d_freeze_check.json
+    labels.m2.benign_export: /work/nvme/biha/kdhande_forecasting/labels/final/benign_pseudotargets.jsonl.gz
+    labels.m2.target_templates: null     # default = next to this profile's export
+    labels.m3.per_execution: /work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl
+    cache.dir: /work/nvme/biha/kdhande_forecasting/scratch/cache/final
+    splits.out_dir: /work/nvme/biha/kdhande_forecasting/scratch/splits/final
   sensitivity_robust_incomplete:
     policy.population: robust_incomplete
   sensitivity_manuscript_boundary:     # the manuscript's literal Eq. (forecast): t < c(l), t < F(x)

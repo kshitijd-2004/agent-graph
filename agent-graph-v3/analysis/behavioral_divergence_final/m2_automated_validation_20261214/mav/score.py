@@ -105,8 +105,9 @@ def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
     key = json.loads(Path(key_path).read_text())['cases']
     k4 = {r['control_trace_id']: r for r in json.loads(Path(k4_path).read_text())['controls']} if k4_path else {}
     k4_inv = json.loads(Path(k4_path).read_text())['invariance'] if k4_path else None
-    K1 = {cid: v for cid, v in key.items() if v['set'] == 'K1' and v['subset'] == subset}
-    K2 = {cid: v for cid, v in key.items() if v['set'] == 'K2' and v['subset'] == subset}
+    inside = lambda v: subset == 'all' or v['subset'] == subset        # 'all': M2 over every control (plan sec. 3.6)
+    K1 = {cid: v for cid, v in key.items() if v['set'] == 'K1' and inside(v)}
+    K2 = {cid: v for cid, v in key.items() if v['set'] == 'K2' and inside(v)}
     by_ctl = {v['control_trace_id']: cid for cid, v in K1.items()}
     elig = lambda v: v['edit_visible'] and (v['truth'] == 'equivalent' or v['reference_support'] is not False)
     res = {'subset': subset, 'key_sha256': _sha(key_path), 'k4_sha256': _sha(k4_path) if k4_path else None,
@@ -364,7 +365,7 @@ def main(argv=None):
     k.add_argument('--key', required=True)
     k.add_argument('--k4')
     k.add_argument('--readings', nargs='*', default=[])
-    k.add_argument('--subset', required=True, choices=('k1_dev', 'k1_qual'))
+    k.add_argument('--subset', required=True, choices=('k1_dev', 'k1_qual', 'all'))
     k.add_argument('--out', required=True)
     r = sub.add_parser('real')
     r.add_argument('--protocol', required=True)

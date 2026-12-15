@@ -566,7 +566,7 @@ def run(cfg, out_dir: Path, sample: Optional[int], seed: int, cache: Optional[st
     resolved, _ = resolve(rows, C.get(cfg, 'corpus.duplicate_trace_ids', 'last_wins'))
     sel = select_traces(resolved, sample, seed)
     n_read = len(sel) if not cache else 0
-    if n_read > LOGIN_MAX_TRACES and not os.environ.get('SLURM_JOB_ID'):
+    if n_read > LOGIN_MAX_TRACES and not os.environ.get('SLURM_JOB_ID') and not os.environ.get('FORECASTING_ALLOW_LOGIN_NODE'):
         sys.exit(f'refusing to read {n_read} traces outside a Slurm job (login-node limit {LOGIN_MAX_TRACES}); '
                  'use slurm/confound_audit.sbatch')
     out_dir.mkdir(parents=True, exist_ok=True)

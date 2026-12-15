@@ -388,6 +388,7 @@ def test_make_splits_skips_campaign_settings_without_strata(env, tmp_path):
 
 def test_login_guard(env, tmp_path, monkeypatch):
     monkeypatch.delenv('SLURM_JOB_ID', raising=False)
+    monkeypatch.delenv('FORECASTING_ALLOW_LOGIN_NODE', raising=False)
     monkeypatch.setattr(CA, 'LOGIN_MAX_TRACES', 5)
     with pytest.raises(SystemExit):
         CA.run(env['cfg'], tmp_path, None, 0, None, None, None, False, 3, 1.0, log=lambda *a: None)
