@@ -1,0 +1,23 @@
+# DEFAULT shared content encoder for every content-aware method (docs/ENCODERS.md).
+# Run: forecasting/slurm/README.md ("Embedding generation").
+encoder: qwen3-embedding-0.6b          # Qwen/Qwen3-Embedding-0.6B @ 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+# D4 (author, 2026-12-03): shared token limit 8,192 incl. special tokens; longer bodies are cut
+# head+tail (50/50) and counted (docs/ENCODERS.md sec. 3).  The SAME overrides are set in
+# configs/content/qwen3_cached.yaml; max_tokens is part of the encoder id, so this writes a new store
+# directory and a t4096 store can never be served under this config.
+overrides: {max_tokens: 8192}          # any change here changes encoder_id -> a new store directory
+store_root: /work/nvme/biha/kdhande_forecasting/emb_store
+storage_dtype: float32
+texts_dir: /work/nvme/biha/kdhande_forecasting/emb_texts/corpus_20261121_n8
+trace_index: analysis/measurement_validation/.cache/trace_index.jsonl
+# Both settings of core.observe.FLAGS (primary default since 2026-12-02: delivered_only), so the
+# sensitivity analysis (sender_and_delivered handoff view) is served from the same store.
+content_flags:
+  - {handoff_sender_view: sender_and_delivered}
+  - {handoff_sender_view: delivered_only}
+num_shards: 8
+device: cuda
+batch_size: 128
+max_batch_tokens: 131072               # padded tokens per forward pass
+flush_rows: 20000                      # rows per committed store part
+hf_cache: /work/nvme/biha/kdhande_forecasting/hf_cache

@@ -1,0 +1,36 @@
+# (A) Structural reachability heuristic -- a TASK-SPECIFIC CONSTRUCTION, not a published algorithm
+# (grounding: Katz 1953 distance-decayed path counting; taint / information-flow reachability).
+# See docs/BASELINES_CLASSICAL.md.  Forecaster config = model (flat); trial configs drawn from
+# hpo.space override it; ablations are overrides applied at the selected (best-validation) trial.
+method: structural
+uses_content: false             # structural by construction (no content-aware variant)
+model:
+  beta: 0.7                     # Katz decay
+  source_types: [tool_result_read, tool_result_other, handoff]
+  relations: [depends_on, same_actor, artifact, handoff_route]
+  combine: logistic             # logistic (weights fit on TRAIN) | katz (p = 1 - exp(-K), beta only)
+  components: [katz_downstream, reached_agents, proximity, fanout_pairs, dep_depth, artifact_exposure, n_sources]
+  l2: 0.01
+  class_balance: balanced       # none | balanced | sqrt
+  calibrate: platt              # platt (on validation) | none
+  seed: 0
+hpo:
+  n_trials: 20                  # = training.hpo.CLASSICAL_N_TRIALS: identical for every classical CPU
+                                # method; CPU-only and cheap, and tuning the baselines more than the
+                                # neural methods (8 trials) is conservative for PropHunter (requirement 6)
+  seed: 0
+  space:
+    default: {beta: 0.7, combine: logistic, l2: 0.01, class_balance: balanced, source_types: [tool_result_read, tool_result_other, handoff]}
+    beta: [0.3, 0.5, 0.7, 0.9]
+    combine: [logistic, katz]
+    l2: {log_uniform: [0.0001, 10.0]}
+    class_balance: [none, balanced]
+    source_types:
+      - [tool_result_read, tool_result_other, handoff]
+      - [tool_result_read, tool_result_other]
+      - [handoff, transition]
+      - [tool_result_read, tool_result_other, handoff, transition]
+ablations:
+  katz_only: {combine: katz}
+  no_artifact_edges: {relations: [depends_on, same_actor, handoff_route]}
+  dependency_edges_only: {relations: [depends_on]}

@@ -1,0 +1,21 @@
+# ENCODER-SENSITIVITY content encoder (cheaper; docs/ENCODERS.md).  Same texts_dir as the default.
+# Run: forecasting/slurm/README.md ("Embedding generation").
+encoder: gte-modernbert-base           # Alibaba-NLP/gte-modernbert-base @ e7f32e3c00f91d699e8c43b53106206bcc72bb22
+# D4: the same shared 8,192-token limit and head+tail policy as the default encoder (8,192 is also
+# gte-modernbert's native context).  Same overrides in configs/content/gte_modernbert_cached.yaml.
+overrides: {max_tokens: 8192}          # any change here changes encoder_id -> a new store directory
+store_root: /work/nvme/biha/kdhande_forecasting/emb_store
+storage_dtype: float32
+texts_dir: /work/nvme/biha/kdhande_forecasting/emb_texts/corpus_20261121_n8
+trace_index: analysis/measurement_validation/.cache/trace_index.jsonl
+# Both settings of core.observe.FLAGS (primary default since 2026-12-02: delivered_only), so the
+# sensitivity analysis (sender_and_delivered handoff view) is served from the same store.
+content_flags:
+  - {handoff_sender_view: sender_and_delivered}
+  - {handoff_sender_view: delivered_only}
+num_shards: 8
+device: cuda
+batch_size: 128
+max_batch_tokens: 131072               # padded tokens per forward pass
+flush_rows: 20000                      # rows per committed store part
+hf_cache: /work/nvme/biha/kdhande_forecasting/hf_cache

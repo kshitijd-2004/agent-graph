@@ -1,0 +1,75 @@
+# (F) DyGFormer (Yu et al., NeurIPS 2023; official DyGLib @ 3aacc36b) -- temporal-graph transformer
+# competitor.  See docs/BASELINES_NEURAL.md.
+# Forecaster config = {**trainer, **model} (flat; keys are disjoint).  Trial configs drawn from
+# hpo.space override that flat config.  Ablations are run at the selected (best-validation) trial
+# with the listed overrides.
+method: dygformer
+model:
+  node_feat_dim: 128            # node input vector (NodeInputEncoder output) = DyGLib node_feat_dim
+  edge_feat_dim: 32             # learned (relation type, direction) link feature
+  time_feat_dim: 100            # DyGLib default
+  channel_embedding_dim: 50     # DyGLib default; attention width = 4 x 50 = 200
+  patch_size: 1                 # DyGLib default for max_input_sequence_length 32
+  max_input_sequence_length: 32 # DyGLib default (L - 1 most recent interactions + the node itself)
+  num_layers: 2                 # DyGLib default
+  num_heads: 2                  # DyGLib default
+  dropout: 0.1
+  time_encoder_trainable: true  # as DyGLib's DyGFormer (TimeEncoder default); GraphMixer freezes it
+  padding: fixed                # fixed | masked  (DyGLib batch-max padding is batch-dependent)
+  readout: pair_pool            # pair | pair_pool
+  cat_dim: 16
+  content_proj_dim: 64
+  context_dim: 8
+  use_context: true
+  relation_mode: typed          # typed | untyped  (ablation)
+  use_cooccurrence: true        # ablation switch
+  use_time_encoding: true       # ablation switch
+  max_batch_queries: 256        # memory bound only
+trainer:
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 30
+  patience: 5
+  batch_executions: 16
+  grad_accum: 1
+  amp: bf16
+  device: auto
+  seed: 0
+  pos_weight: null
+  max_grad_norm: 1.0
+  content_mode: embed
+  telemetry_mode: full
+  time_mode: full
+  val_every: 1
+hpo:
+  # Same neural search protocol as configs/prophunter.yaml (training/hpo.py, requirement 6): trial 0 =
+  # the default below + 7 seeded draws, same max_epochs / patience, 5 training seeds at the selection.
+  n_trials: 8                   # = training.hpo.NEURAL_N_TRIALS (identical for the three neural methods)
+  max_epochs: 30
+  seed: 0
+  space:
+    # Trial 0 = the DyGFormer default (Yu et al., NeurIPS 2023, arXiv:2303.13047; DyGLib @ 3aacc36,
+    # utils/load_configs.py l.26-43 and the best-config rule l.208-234 for datasets without a
+    # special case): num_layers 2, num_heads 2 (fixed), channel_embedding_dim 50, time_feat_dim 100
+    # (fixed), max_input_sequence_length 32 with patch_size 1, dropout 0.1.  Documented deviations:
+    # node_feat_dim 128 (DyGLib pads raw node features to 172; ours are learned by the shared
+    # NodeInputEncoder, width 128 as for PropHunter and R-GCN); lr 1e-3 and weight_decay 1e-4 (DyGLib
+    # Adam lr 1e-4, weight_decay 0.0): the shared optimizer default of the three neural models, so
+    # trial 0 is equal across competitors; 1e-4 lies inside the searched lr range.
+    default: {lr: 0.001, weight_decay: 0.0001, node_feat_dim: 128, channel_embedding_dim: 50,
+              num_layers: 2, max_input_sequence_length: 32, patch_size: 1, dropout: 0.1}
+    lr: {log_uniform: [0.0001, 0.01]}   # APPROVED D-e / J1 (2026-12-14): one range for every neural method
+    weight_decay: {log_uniform: [0.000001, 0.001]}
+    node_feat_dim: [64, 128, 256]
+    channel_embedding_dim: [32, 50, 64]        # attention width 128 / 200 / 256
+    num_layers: [1, 2]
+    max_input_sequence_length: [16, 32, 64]
+    patch_size: [1, 2, 4]                      # every combination divides max_input_sequence_length
+    dropout: [0.0, 0.1, 0.2]
+ablations:
+  no_cooccurrence: {use_cooccurrence: false}
+  no_time_encoding: {use_time_encoding: false}
+  no_content: {content_mode: zero}
+  no_relation_types: {relation_mode: untyped}
+  no_telemetry: {telemetry_mode: zero}
+  no_temporal_scalars: {time_mode: zero}

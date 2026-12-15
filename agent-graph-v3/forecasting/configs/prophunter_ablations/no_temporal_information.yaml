@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_temporal_information': without temporal encoding (lead spec): time_mode=zero AND phi == 0 -- no time input of any kind.
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_temporal_information
+overrides: {use_time_encoding: false, time_mode: zero}

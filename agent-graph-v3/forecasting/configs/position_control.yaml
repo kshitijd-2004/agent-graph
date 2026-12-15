@@ -1,0 +1,17 @@
+# Position-only REFERENCE CONTROL (not a competitor): cutoff index, elapsed time, handoffs and
+# roles so far, deployment context.  Read every method's skill against this row and against
+# matched-position comparisons.  See models/position_control.py, docs/LEAKAGE_AUDIT.md sec. 3.7.
+method: position_control
+uses_content: false
+model:
+  max_depth: 3
+  eta: 0.1
+  max_rounds: 300
+  early_stopping_rounds: 30
+  class_balance: balanced
+  n_jobs: 4
+  seed: 0
+  # APPROVED D-k (2026-12-14): enhanced control (+ acting role, last event type, events since the stage started,
+  # issuing-call flag), elapsed time removed (campaign proxy); configs/position_control_trel.yaml adds it back
+  features: enhanced
+  use_t_rel: false

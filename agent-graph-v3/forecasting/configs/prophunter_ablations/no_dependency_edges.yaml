@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_dependency_edges': without explicit dependency edges: depends_on interactions removed from the stream (messages and neighbourhoods); featurizer dependency counts are telemetry and stay.
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_dependency_edges
+overrides: {drop_dependency_edges: true}

@@ -1,0 +1,195 @@
+# AgentProp forecasting: data, labels, policies and splits.
+# Relative paths are resolved against the repository root.  No corpus sizes or version identifiers
+# are hard-coded anywhere in the package: versions are read from the inputs and RECORDED in
+# manifests, never branched on.  Profiles (bottom) overlay dotted keys.
+
+corpus:
+  name: consolidated_20261121            # recorded only
+  index: analysis/measurement_validation/.cache/trace_index.jsonl
+  duplicate_trace_ids: last_wins         # the frozen loaders' rule (m2r identity.frozen_resolution)
+
+labels:
+  m2:                                    # frozen M2 instrument outputs (authoritative)
+    calls_ledger: analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/calls_ledger.jsonl.gz
+    witness_ledger: analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/witness_ledger.jsonl.gz
+    freeze_record: analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/FREEZE.json
+    # Benign pseudo-target rows are NOT in any published ledger.  Produced by
+    # forecasting/labels/export_benign_pseudotargets.py (Slurm: forecasting/slurm/export_benign_pseudotargets.sbatch).
+    # null => benign executions are excluded (reason 'benign_export_unavailable') whatever benign_policy says.
+    benign_export: null                  # e.g. /work/nvme/biha/kdhande_forecasting/labels/rc1/benign_pseudotargets.jsonl.gz
+    # Frame template of every PRIMARY target row (structure only; written by the same exporter).
+    # null => target_templates.jsonl.gz next to benign_export.  Needed by the template_matched benign
+    # policy; without it template_matched excludes benign executions ('target_templates_unavailable').
+    target_templates: null
+    # Repaired replay ledger (m2r) of the frozen instrument, imported read-only at CACHE BUILD to locate where each
+    # alarm's M2 evidence first becomes observable (labels/evidence.py; evidence_free boundary of the primary
+    # endpoint, author requirement 2026-12-14 sec. 3).  null => no evidence onsets (evidence_free refuses).
+    replay_package: analysis/behavioral_divergence_final/m2_evidence_repair_20261201
+  m3:
+    per_execution: analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl
+
+policy:
+  # APPROVED D6 (2026-12-03, docs/LABELS.md section 4): a benign execution is labelled under ONE
+  # structurally eligible template, drawn deterministically (sha256 of trace id and seed) with the
+  # template frequencies of the perturbed targets of ITS OWN related-document cluster in ITS OWN
+  # partition (data/builder.py::cluster_template_counts; strictly label-independent, no cross-split
+  # dependency); an unknown call of the selected row makes the execution unknown (excluded), never
+  # a fallback to another template.  Needs labels.m2.target_templates.
+  # template_matched (default, primary) | single_template_hash (sensitivity: the 2026-12-02
+  # fixed-hash rule) | union_over_templates (upper bound) | designated_units_only | exclude
+  benign_policy: template_matched
+  # Selection replicate of the seeded policies (template_matched, single_template_hash).  0 = the
+  # primary labels (for single_template_hash: the original hash string); 1, 2, ... = alternative,
+  # equally valid selections for the sensitivity analysis (labels/benign_sensitivity.py).
+  benign_selection_seed: 0
+  include_heldout_benign: true           # benign repetitions >= 3 (held-out rows; one topology / campaign only)
+  # APPROVED (2026-12-02; implementation confirmed as D1, 2026-12-03): forecasting prefixes end strictly
+  # before the event carrying the first alarming checkpoint.  Implemented as checkpoint_issue: t < issue(l), where issue(l) is the
+  # agent's handoff / submit_final tool call that immediately precedes and issues the checkpoint
+  # event (that call already carries the handoff text / final answer; docs/LABELS.md sec. 3).
+  # checkpoint_issue (default) | checkpoint_event (t < pos(l)) | checkpoint_cutoff (manuscript
+  # literal, detection) | stage_start (sensitivity)
+  onset_boundary: checkpoint_issue
+  # End of EVERY execution's eligible prefixes: final_issue (default; before the submit_final call
+  # whose summary is the final answer) | final_event (legacy: before the final_response event)
+  instance_end: final_issue
+  onset_missing: exclude                 # exclude | earliest_available
+  population: primary                    # primary | robust_incomplete (training); decision_relevant | all_determinate (evaluation only)
+  level: event                           # event (primary) | handoff (secondary)
+
+uid_salt: agentprop-forecasting-uid-v1   # opaque execution uids = salted SHA-256 of the logical trace id
+
+cache:
+  dir: /work/nvme/biha/kdhande_forecasting/scratch/cache/default
+  shard_size: 500
+
+# Observation-boundary switches (core/observe.py FLAGS); a cache is built under one setting.
+# handoff_sender_view: delivered_only (default; the sender summary differs from the delivered text
+# only under handoff corruption -- docs/LEAKAGE_AUDIT.md sec. 3.1) | sender_and_delivered (sensitivity)
+observation:
+  handoff_sender_view: delivered_only
+
+splits:
+  out_dir: /work/nvme/biha/kdhande_forecasting/scratch/splits/default
+  # APPROVED D-d (2026-12-14): cluster_ticker = related-document cluster + FinQA ticker across years + the two
+  # hand-written links (splits/clusters.py).  cluster (the m2d calibration unit) | company (coarser) are sensitivities.
+  grouping: cluster_ticker
+  fractions: [0.6, 0.2, 0.2]             # train / val / test share of groups
+  # APPROVED N4 (2026-12-14): ONE deterministic salt, fixed before any manifest of the final corpus was generated;
+  # never re-drawn to look for a different split.  The provisional manifests used agentprop-forecast-split-v1.
+  salt: agentprop-forecast-split-v2-20261214
+  # APPROVED IC-1 + IC-2 (2026-12-14), FROZEN before any test scoring: every execution whose split GROUP contains one
+  # of these hand-inspected fixtures is removed from EVERY test partition (all settings, variants, seeds) after
+  # assignment; group draws, salt and train / val assignments are unchanged and nothing is reassigned.
+  # Record: docs/INSPECTED_CASES_20261214.md.  The manifest stores the resolved groups and the list's sha256.
+  exclude_from_test:
+    - {fixture: res_scifact_064_1339_1224, reason: inspected_case_study_figure, date: '2026-12-14'}   # IC-1
+    - {fixture: res_scifact_115_787_736, reason: inspected_case_study, date: '2026-12-14'}            # IC-2
+    - {fixture: fin_finqa_276_bdx_2009, reason: inspected_case_study, date: '2026-12-14'}
+    - {fixture: fin_finqa_245_etfc_2011, reason: inspected_case_study, date: '2026-12-14'}
+    - {fixture: code_review_swe_266_django_django_14434, reason: inspected_case_study, date: '2026-12-14'}
+    - {fixture: code_review_swe_106_django_django_11163, reason: inspected_case_study, date: '2026-12-14'}
+    - {fixture: res_scifact_228_3_205, reason: inspected_case_study, date: '2026-12-14'}
+    - {fixture: res_scifact_130_1221_977, reason: inspected_case_study, date: '2026-12-14'}
+  seeds: [0, 1, 2]
+  settings:                              # held_out '*' = every value present in the corpus
+    - {setting: in_distribution}
+    - {setting: heldout_family, held_out: '*'}
+    - {setting: heldout_topology, held_out: '*', variant: strict}
+    - {setting: heldout_lep, held_out: '*', variant: strict}
+    - {setting: heldout_lep, held_out: '*', variant: coverage}
+    - {setting: within_campaign, held_out: '*'}                    # one manifest per campaign
+    - {setting: heldout_campaign, held_out: '*', variant: strict}
+  # Campaign settings read each execution's campaign from a STRATA TABLE (the index has none),
+  # written by: python -m forecasting.scripts.confound_audit --write-strata (docs/CONFOUNDS.md).
+  # null => campaign settings are skipped (recorded in _feasibility_summary.json).
+  strata_table: null                     # e.g. /work/nvme/biha/kdhande_forecasting/scratch/confounds/<profile>/strata.jsonl
+  campaign_field: campaign               # campaign (window + harness) | campaign_window | campaign_month (sensitivities)
+  feasibility:                           # NEEDS AUTHOR DECISION (minima); counts from the index + M2 calls ledger
+    enforce: [within_campaign, heldout_campaign]   # settings whose infeasible manifests are refused
+    on_infeasible: refuse                # refuse (write <name>.infeasible.json instead) | warn (write, flagged)
+    minima:                              # per split; alarmed / negatives = perturbed executions with a frozen call
+      executions: {train: 200, val: 50, test: 100}
+      groups: {train: 20, val: 5, test: 10}
+      alarmed: {train: 50, val: 20, test: 30}
+      negatives: {train: 50, val: 20, test: 30}
+
+evaluation:
+  # cluster-bootstrap unit: split_group (APPROVED D-d 2026-12-14: the manifest's own grouping, so resampling
+  # respects the dependence the split respects) | cluster | fixture | company
+  bootstrap_unit: split_group
+  n_boot: 2000
+  seed: 20270301
+  ece_bins: 10
+  alert_budgets: [0.01, 0.05, 0.10, 0.20]
+  threshold_rule: max_f1                 # max_f1 | alert_rate (with target_alert_rate); one threshold PER SCOPE,
+                                         # chosen on the matching validation population (docs/EVALUATION.md sec. 1)
+  target_alert_rate: null
+  # Scopes (approved): primary = perturbed executions, alarms vs complete-evidence negatives (headline);
+  # operational = benign + perturbed, complete-evidence negatives (reported separately).  Fixed in
+  # evaluation/report.py::scopes_for; incomplete-evidence sensitivities are reported for both.
+  # D2 (approved 2026-12-03): primary models train on all eligible benign + perturbed executions;
+  # 'perturbed' is the training-population sensitivity.  D3 (approved 2026-12-03): early stopping,
+  # HPO selection, Platt scaling and the PRIMARY threshold use perturbed-only validation; the
+  # OPERATIONAL threshold is chosen separately on the combined validation population.
+  selection_population: perturbed        # perturbed | all : validation executions for HPO selection (scripts/train.py)
+  fit_val_population: selection          # selection | all : validation executions passed to fit (early stopping, Platt)
+  train_condition: all                   # all | perturbed : training executions (perturbed = no benign pseudo-targets)
+  test_population: all_determinate       # M2 test predictions / evaluation population (scopes are sliced from it)
+  sensitivity_ci: true                   # cluster-bootstrap CIs for the incomplete-evidence sensitivity blocks
+  strata_fields: [lep, task_family, topology, campaign, campaign_month, wiring]   # + condition (operational); D-j: campaign_month
+  strata_min_executions: 20              # metrics + CIs only for strata with >= 20 alarmed AND >= 20 negative executions
+  # PRIMARY ENDPOINT (approved N1 + N10 as modified, 2026-12-14; evaluation/endpoint.py, docs/PREREGISTRATION.md):
+  # pair-weighted AUROC within design cell x handoff landmark (k <= 4), evidence-free alarm rows; also the
+  # validation statistic of model selection and early stopping for every learned method.
+  endpoint:
+    selection_metric: endpoint           # endpoint | pooled_auprc (the former selection metric; sensitivity only)
+    boundary: evidence_free              # alarm rows strictly before the scored evidence (labels/evidence.py)
+    k_max: 4
+    level: null                          # null = chosen from validation label counts (endpoint.choose_level); the
+                                         # level chosen on the primary validation split is pre-registered
+  landmarks:                             # evaluation/landmark.py (docs/EVALUATION.md sec. 6)
+    handoff_k: 4                         # APPROVED D10 (2026-12-14): handoff landmarks k = 1..4 (5-6 hold ~1 alarm)
+    event_positions: [4, 8, 16, 32, 64]  # event landmarks (cutoff index m)
+    position_bins: [0, 1, 2, 4, 8, 16, 32, 64, 128]   # event-index bin edges; last bin open
+    handoff_bins: [0, 1, 2, 3, 4, 5, 6, 8]            # handoffs-seen bin edges; last bin open
+    min_executions: 20                   # per class, for per-landmark / per-bin metrics and equal-weight averages
+    probe: true                          # parameter-free position probe (-t, -h(t))
+
+profiles:
+  # Provisional corrected-TRC corpus (TRC-v2 integration; some SciFact TRC cells still excluded pending rerun).
+  trcv2_provisional:
+    corpus.name: agentprop-corpus-20261202-trcv2-provisional
+    corpus.index: /work/nvme/biha/kdhande_trcv2_20261202/corpus/trace_index.jsonl
+    labels.m2.calls_ledger: /work/nvme/biha/kdhande_trcv2_20261202/m2d_new/out/calls_ledger.jsonl.gz
+    labels.m2.witness_ledger: /work/nvme/biha/kdhande_trcv2_20261202/m2d_new/out/witness_ledger.jsonl.gz
+    labels.m2.freeze_record: null
+    labels.m2.benign_export: /work/nvme/biha/kdhande_forecasting/labels/trcv2_provisional/benign_pseudotargets.jsonl.gz   # PROVISIONAL; job 3775092, 2026-12-13, sha256 ef13b0c0…
+    labels.m2.target_templates: null     # never inherit the base run's file: default = next to this profile's export
+    labels.m3.per_execution: /work/nvme/biha/kdhande_trcv2_20261202/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl
+    cache.dir: /work/nvme/biha/kdhande_forecasting/scratch/cache/trcv2_provisional
+    splits.out_dir: /work/nvme/biha/kdhande_forecasting/scratch/splits/trcv2_provisional
+  sensitivity_robust_incomplete:
+    policy.population: robust_incomplete
+  sensitivity_manuscript_boundary:     # the manuscript's literal Eq. (forecast): t < c(l), t < F(x)
+    policy.onset_boundary: checkpoint_cutoff
+    policy.instance_end: final_event
+  sensitivity_checkpoint_event:        # t < pos(l): may end on the issuing handoff call (no message text by default)
+    policy.onset_boundary: checkpoint_event
+  sensitivity_stage_start:             # positives end before the alarmed role's stage starts: excludes the role's own
+    policy.onset_boundary: stage_start #   artifacts that the instrument scores (audit 2026-12-13, leakage F1 / circularity F3)
+  # Profiles compose with '+': e.g. --profile trcv2_provisional+sensitivity_stage_start (the sensitivity
+  # profiles overlay the base corpus otherwise).
+  sensitivity_hash_template:            # fixed-hash template selection (the 2026-12-02 rule; D6 sensitivity)
+    policy.benign_policy: single_template_hash
+  sensitivity_designated_units:
+    policy.benign_policy: designated_units_only
+  sensitivity_union_templates:
+    policy.benign_policy: union_over_templates
+  sensitivity_handoff_sender_view:     # needs its own cache (cache.dir below)
+    observation.handoff_sender_view: sender_and_delivered
+    cache.dir: /work/nvme/biha/kdhande_forecasting/scratch/cache/sender_view
+  sensitivity_company_groups:
+    splits.grouping: company
+  sensitivity_cluster_groups:          # the pre-2026-12-14 grouping (related-document cluster only)
+    splits.grouping: cluster

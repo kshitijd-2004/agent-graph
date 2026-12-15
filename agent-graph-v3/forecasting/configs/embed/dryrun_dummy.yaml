@@ -1,0 +1,14 @@
+# 3-trace CPU dry run with the dummy (sha256-seeded) encoder: no model, no GPU, no download.
+#   python -m forecasting.scripts.embed_events --config forecasting/configs/embed/dryrun_dummy.yaml --stage all --allow-cpu
+encoder: dummy
+store_root: /work/nvme/biha/kdhande_forecasting/dryrun/embed_dummy_3traces/store
+texts_dir: /work/nvme/biha/kdhande_forecasting/dryrun/embed_dummy_3traces/texts
+trace_index: analysis/measurement_validation/.cache/trace_index.jsonl
+limit_traces: 3
+content_flags:
+  - {handoff_sender_view: sender_and_delivered}
+  - {handoff_sender_view: delivered_only}
+num_shards: 2
+device: cpu
+batch_size: 64
+flush_rows: 100

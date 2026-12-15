@@ -1,0 +1,47 @@
+# (B) Operational-telemetry baseline, TIME-ABLATED sensitivity configuration: no relative timing
+# (relative timing is a partial collection-campaign / condition proxy).  Same classifier and protocol.
+method: telemetry_xgb
+uses_content: false
+model:
+  groups: [telemetry, context]
+  pca_dim: 8                    # content PCA width (fit on TRAIN events only)
+  pca_max_rows: 50000
+  max_tools: 24                 # vocabularies fit on TRAIN only (others -> <other>)
+  max_roles: 16
+  max_pairs: 24
+  eta: 0.1
+  max_depth: 6
+  min_child_weight: 1.0         # training weights rescaled to mean 1
+  subsample: 0.8
+  colsample_bytree: 0.8
+  colsample_bynode: 1.0
+  reg_lambda: 1.0
+  reg_alpha: 0.0001
+  gamma: 0.0
+  max_bin: 256
+  tree_method: hist
+  class_balance: balanced       # none | sqrt | balanced  (== scale_pos_weight)
+  max_rounds: 2000              # = hpo.max_rounds
+  early_stopping_rounds: 50     # on validation execution-balanced AUPRC
+  calibrate: platt
+  n_jobs: 4
+  seed: 0
+hpo:
+  n_trials: 20                  # = training.hpo.CLASSICAL_N_TRIALS: identical for every classical CPU
+                                # method; CPU-only and cheap, and tuning the baselines more than the
+                                # neural methods (8 trials) is conservative for PropHunter (requirement 6)
+  max_rounds: 2000
+  seed: 0
+  space:
+    default: {eta: 0.1, max_depth: 6, min_child_weight: 1.0, subsample: 0.8, colsample_bytree: 0.8, colsample_bynode: 1.0, reg_lambda: 1.0, reg_alpha: 0.0001, gamma: 0.0, max_bin: 256, class_balance: balanced}
+    eta: {log_uniform: [0.01, 0.3]}
+    max_depth: {int: [2, 10]}
+    min_child_weight: {log_uniform: [0.1, 50.0]}
+    subsample: {uniform: [0.5, 1.0]}
+    colsample_bytree: {uniform: [0.3, 1.0]}
+    colsample_bynode: {uniform: [0.5, 1.0]}
+    reg_lambda: {log_uniform: [0.001, 30.0]}
+    reg_alpha: {log_uniform: [0.0001, 3.0]}
+    gamma: [0.0, 0.1, 0.5, 2.0]
+    max_bin: [64, 128, 256]
+    class_balance: [none, sqrt, balanced]

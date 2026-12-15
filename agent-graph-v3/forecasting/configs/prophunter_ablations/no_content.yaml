@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_content': without semantic content: featurizer content_mode=zero (content embedding zeroed, dimension kept).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_content
+overrides: {content_mode: zero}

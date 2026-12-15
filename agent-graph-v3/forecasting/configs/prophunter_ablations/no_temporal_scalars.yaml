@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_temporal_scalars': featurizer time_mode=zero: time scalars and t_rel zeroed, hence every Delta t == 0 and phi(Delta t) == phi(0) constant (as R-GCN / DyGFormer no_temporal_scalars).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_temporal_scalars
+overrides: {time_mode: zero}

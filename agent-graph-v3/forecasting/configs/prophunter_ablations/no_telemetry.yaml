@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_telemetry': without operational telemetry: featurizer telemetry_mode=zero (telemetry scalars zeroed, dimension kept).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_telemetry
+overrides: {telemetry_mode: zero}

@@ -1,0 +1,53 @@
+# GRU event-sequence baseline -- PRIMARY baseline (approved 2026-12-14: "establishes whether explicit graph
+# structure adds value beyond temporal sequence modelling").  See models/gru.py, docs/BASELINES_NEURAL.md sec. 6.
+# Forecaster config = {**trainer, **model} (flat; keys are disjoint).  Trial configs drawn from hpo.space override
+# that flat config.  Ablations are run at the selected (best-validation) trial with the listed overrides.
+method: gru
+model:
+  input_dim: 128              # shared NodeInputEncoder event width (PropHunter / DyGFormer / R-GCN: 128)
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.1
+  cat_dim: 16
+  content_proj_dim: 64
+  context_dim: 8
+  use_context: true
+trainer:
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 30
+  patience: 5
+  batch_executions: 16
+  grad_accum: 1
+  amp: bf16
+  device: auto
+  seed: 0
+  pos_weight: null
+  max_grad_norm: 1.0
+  content_mode: embed
+  telemetry_mode: full
+  time_mode: full
+  dependency_mode: full
+  val_every: 1
+  lockstep_batch: true        # padded / packed batches; executions never interact (tested equal to per-execution)
+hpo:
+  # Same neural search protocol as configs/prophunter.yaml (training/hpo.py): trial 0 = the default below + 7
+  # seeded draws, the same max_epochs / patience, the same lr / weight-decay ranges, selection and early stopping
+  # on the primary endpoint (validation), 5 training seeds at the selection.
+  # Trial 0: one-layer GRU (Cho et al. 2014) of width 128 = the shared input width, dropout 0.1, the shared
+  # optimizer default (lr 1e-3, weight decay 1e-4) -- equal to the other neural methods' trial 0.
+  n_trials: 8
+  max_epochs: 30
+  seed: 0
+  space:
+    default: {lr: 0.001, weight_decay: 0.0001, hidden_dim: 128, num_layers: 1, dropout: 0.1}
+    lr: {log_uniform: [0.0001, 0.01]}
+    weight_decay: {log_uniform: [0.000001, 0.001]}
+    hidden_dim: [64, 128, 256]
+    num_layers: [1, 2]
+    dropout: [0.0, 0.1, 0.2]
+ablations:
+  no_content: {content_mode: zero}
+  no_telemetry: {telemetry_mode: zero}
+  no_temporal_information: {time_mode: zero}
+  no_dependency_information: {dependency_mode: zero}

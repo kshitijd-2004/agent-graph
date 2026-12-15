@@ -1,0 +1,39 @@
+# AgentProp forecasting -- pinned versions ACTUALLY INSTALLED in the reference environment
+# (/work/nvme/biha/kdhande_forecasting/venv, Python 3.11.17, aarch64 GH200, recorded 2026-12-02
+#  with forecasting/env/check_env.py).  See forecasting/env/ENVIRONMENT.md for how to (re)create it.
+#
+# Origin column: the venv uses --system-site-packages, so several packages come from the user
+# site (~/.local/lib/python3.11/site-packages).  They are pinned here so a fresh venv reproduces
+# the same versions; "[user-site]" marks where the reference environment currently takes them.
+
+# ---------------------------------------------------------------- core (required)
+numpy==2.4.6                 # [user-site]
+scipy==1.17.1
+scikit-learn==1.9.1
+pyyaml==6.0.4
+xgboost==3.2.0               # aarch64 manylinux wheel; GPU training via device='cuda'
+pytest==9.2.0                # [user-site] tests only
+
+# ---------------------------------------------------------------- deep learning (required for neural methods)
+# torch: CUDA 13.0 build (version string 2.13.0+cu130) from the PyTorch cu130 index, aarch64.
+# Needs an NVIDIA driver of the R580 branch or newer on the compute node (CUDA 13.x minimum per
+# NVIDIA CUDA Toolkit release notes, Table 3); install with
+#   pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cu130
+torch==2.13.0                # [user-site]
+torch_geometric==2.8.0.post1 # [user-site]; pure Python -- NO compiled extension is required
+#   (pyg_lib / torch_scatter / torch_sparse / torch_cluster are NOT installed and NOT needed:
+#    RGCNConv and the scatter ops used here have pure-PyTorch code paths in PyG 2.8)
+
+# ---------------------------------------------------------------- optional extra: content encoders
+# Needed only to RUN pretrained encoders (scripts/embed_events.py with a real model, or
+# features.encoders.PretrainedContentEncoder).  Serving cached embeddings needs numpy only.
+transformers==5.25.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.5.0
+hf-xet==1.8.0                # pulled in by huggingface_hub
+regex==2026.12.2             # pulled in by transformers
+brotli==1.2.1                # REQUIRED FIX on this system: ~/.local has httpx2 2.13.1 with Brotli
+                             # 1.1.0, whose decoder lacks output_buffer_limit -> Hub downloads of
+                             # brotli-encoded files fail with TypeError.  brotli>=1.2 in the venv
+                             # shadows the user-site copy.

@@ -1,0 +1,95 @@
+# PropHunter = TGN (Rossi et al. 2020; official twitter-research/tgn @ d55bbe67, Apache-2.0) adapted to
+# prefix-level forecasting of future calibrated M2 alarms.  See docs/PROPHUNTER_SPEC.md.
+# Forecaster config = {**trainer, **model} (flat; keys are disjoint).  Trial configs drawn from
+# hpo.space override that flat config.  Ablations are run at the selected (best-validation) trial
+# with the listed overrides (same protocol as rgcn.yaml / dygformer.yaml); one file per ablation in
+# configs/prophunter_ablations/ (kept identical to the map below by tests/test_prophunter.py).
+method: prophunter
+model:
+  # --- TGN (official CLI names in comments)
+  hidden_dim: 128                 # memory_dim = node_dim = embedding dim (tied in official TGN)
+  time_dim: null                  # null -> hidden_dim (official TimeEncode(dimension=n_node_features))
+  message_function: identity      # --message_function: identity (paper; CLI default) | mlp (only with last: D5)
+  message_dim: null               # mlp only; null -> hidden_dim
+  aggregator: mean                # --aggregator: last (CLI default) | mean; both in hpo.space (spec 2.3); mean+mlp excluded (D5)
+  embedding_module: graph_attention   # --embedding_module: graph_attention | identity (ablation)
+  n_layers: 1                     # --n_layer (paper: 1)
+  n_neighbors: 10                 # --n_degree (paper: 10, most recent)
+  n_heads: 2                      # --n_head (paper: 2)
+  dropout: 0.1                    # --drop_out (paper: 0.1)
+  use_memory: true                # --use_memory (ablation switch)
+  memory_update_at_start: false   # true = official one-batch lag; diagnostic only, never for forecasting
+  # --- heterogeneous-graph adaptation (shared NodeInputEncoder, same sizes as R-GCN / DyGFormer)
+  cat_dim: 16
+  content_proj_dim: 64
+  rel_dim: 16                     # directed relation embedding rho(r, direction) in edge features
+  relation_mode: typed            # typed | untyped (ablation)
+  drop_dependency_edges: false    # ablation switch
+  use_time_encoding: true         # ablation switch (phi == 0)
+  # --- forecasting readout
+  context_dim: 8
+  use_context: true
+trainer:
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 30
+  patience: 5
+  batch_executions: 16
+  grad_accum: 1
+  amp: bf16
+  device: auto
+  seed: 0
+  pos_weight: null
+  max_grad_norm: 1.0
+  content_mode: embed
+  telemetry_mode: full
+  time_mode: full
+  dependency_mode: full
+  val_every: 1
+  lockstep_batch: true          # train through PropHunterForecaster.forward_batch (lock-step, block-diagonal memory; executions never interact)
+hpo:
+  # Search protocol (training/hpo.py; requirement 6, 2026-12-03): the SAME budget for every neural
+  # method (PropHunter, DyGFormer, R-GCN): trial 0 = the default below + 7 seeded random draws, the
+  # same max_epochs and trainer patience, selection on perturbed-only validation; final comparison at
+  # the selected trial with 5 training seeds (seed 0 + --refit-seeds 1,2,3,4).
+  n_trials: 8                     # = training.hpo.NEURAL_N_TRIALS (identical for the three neural methods)
+  max_epochs: 30
+  seed: 0
+  space:
+    # Trial 0 = the TGN default (Rossi et al. 2020, arXiv:2006.10637; official CLI
+    # twitter-research/tgn @ d55bbe6, train_self_supervised.py l.25-51): n_layer 1, n_degree 10
+    # (most recent), n_head 2 (fixed), drop_out 0.1, message_function identity.  Documented
+    # deviations: aggregator mean (CLI default last; under star expansion 'last' keeps one of the
+    # ~5 messages an event sends a node, docs/PROPHUNTER_SPEC.md sec. 2.3; 'last' is searched);
+    # hidden_dim 128 (official memory/embedding width 172 = the Wikipedia/Reddit feature width; 128 is
+    # the shared NodeInputEncoder width of all three neural models); lr 1e-3 and weight_decay 1e-4
+    # (official Adam lr 1e-4, no weight decay, for 200-interaction link-prediction batches): the
+    # shared optimizer default of the three neural models (training/neural.py NEURAL_DEFAULTS), so
+    # trial 0 is equal across competitors; 1e-4 lies inside the searched lr range.
+    default: {lr: 0.001, weight_decay: 0.0001, hidden_dim: 128, n_layers: 1, n_neighbors: 10,
+              aggregator: mean, message_function: identity, dropout: 0.1}
+    lr: {log_uniform: [0.0001, 0.01]}   # APPROVED D-e / J1 (2026-12-14): one range for every neural method
+    weight_decay: {log_uniform: [0.000001, 0.001]}
+    hidden_dim: [64, 128, 256]
+    n_layers: [1, 2]              # paper: 1 (TGN-attn), 2 (TGN-2l)
+    n_neighbors: [5, 10, 20]
+    aggregator: [last, mean]
+    message_function: [identity, mlp]
+    dropout: [0.0, 0.1, 0.2]
+    # D5 (author, 2026-12-03): mean + MLP is the only cell where the TGN paper (message function,
+    # then aggregation) and the official code (aggregation, then message function) differ; dropped.
+    # Excluded draws are re-drawn (training/hpo.py); PropHunter refuses the cell at construction
+    # (models/prophunter.py EXCLUDED_CELLS, kept identical to this list by tests).
+    exclude:
+      - {aggregator: mean, message_function: mlp}
+ablations:
+  no_memory: {use_memory: false}
+  no_temporal_neighbourhood: {embedding_module: identity}
+  no_time_encoding: {use_time_encoding: false}
+  no_temporal_scalars: {time_mode: zero}
+  no_temporal_information: {use_time_encoding: false, time_mode: zero}
+  no_relation_types: {relation_mode: untyped}
+  no_content: {content_mode: zero}
+  no_telemetry: {telemetry_mode: zero}
+  no_dependency_edges: {drop_dependency_edges: true}          # edges only (featurizer dependency counts kept)
+  no_dependency_information: {drop_dependency_edges: true, dependency_mode: zero}   # every dependency record

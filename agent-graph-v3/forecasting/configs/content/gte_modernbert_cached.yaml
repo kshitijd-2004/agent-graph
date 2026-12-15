@@ -1,0 +1,10 @@
+# Encoder-SENSITIVITY content representation (docs/ENCODERS.md): gte-modernbert-base event embeddings
+# served from the store written by configs/embed/gte_modernbert_base.yaml.  Use it for EVERY
+# content-aware method of the sensitivity run (never mixed with qwen3_cached.yaml in one comparison).
+content:
+  kind: cached
+  encoder: gte-modernbert-base
+  overrides: {max_tokens: 8192}        # D4: shared limit; MUST equal the embed config's overrides
+  store: /work/nvme/biha/kdhande_forecasting/emb_store
+  on_miss: raise
+  in_memory: true                      # dense float32 copy in RAM (<= ~2.3 GB); same vectors as mmap

@@ -1,0 +1,67 @@
+# (E) R-GCN (Schlichtkrull et al., ESWC 2018) -- static relational graph baseline.
+# See docs/BASELINES_NEURAL.md.
+# Forecaster config = {**trainer, **model} (flat; keys are disjoint).  Trial configs drawn from
+# hpo.space override that flat config.  Ablations are run at the selected (best-validation) trial
+# with the listed overrides.
+method: rgcn
+model:
+  hidden_dim: 128
+  num_layers: 2                 # paper (entity classification): 2 layers
+  decomposition: basis          # basis (eq. 3) | block (eq. 4) | none
+  num_bases: 8
+  num_blocks: 8                 # used when decomposition: block (hidden_dim % num_blocks == 0)
+  dropout: 0.1
+  cat_dim: 16
+  content_proj_dim: 64
+  context_dim: 8
+  use_context: true
+  relation_mode: typed          # typed | untyped  (ablation)
+  drop_dependency_edges: false  # ablation switch
+  max_batch_nodes: 200000       # memory bound only
+trainer:
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 30
+  patience: 5
+  batch_executions: 16
+  grad_accum: 1
+  amp: bf16
+  device: auto
+  seed: 0
+  pos_weight: null
+  max_grad_norm: 1.0
+  content_mode: embed
+  telemetry_mode: full
+  time_mode: full
+  val_every: 1
+hpo:
+  # Same neural search protocol as configs/prophunter.yaml (training/hpo.py, requirement 6): trial 0 =
+  # the default below + 7 seeded draws, same max_epochs / patience, 5 training seeds at the selection.
+  n_trials: 8                   # = training.hpo.NEURAL_N_TRIALS (identical for the three neural methods)
+  max_epochs: 30
+  seed: 0
+  space:
+    # Trial 0 = the R-GCN default (Schlichtkrull et al., ESWC 2018, arXiv:1703.06103 v4, entity
+    # classification, sec. 5.1 + supplementary): 2 layers, basis decomposition (eq. 3), per-relation
+    # normalization c_{i,r} = |N_i^r| (PyG RGCNConv aggr='mean').  Documented deviations: hidden_dim
+    # 128 (paper 16 hidden units on featureless one-hot inputs; ours take the 128-d learned inputs of
+    # the shared NodeInputEncoder, the width of PropHunter and DyGFormer); num_bases 8 (the paper
+    # selects B in {0,10,20,30,40} per dataset on validation; our graphs have 26 relation types incl.
+    # inverses, so the space is {4, 8, 16}); dropout 0.1 (the paper uses none; the shared neural
+    # default, searched incl. 0.0); lr 1e-3 and weight_decay 1e-4 (paper: Adam lr 0.01 for 50
+    # FULL-BATCH epochs, i.e. 50 updates, and an L2 penalty on first-layer weights in {0, 5e-4} chosen
+    # per dataset): the shared mini-batch optimizer default of the three neural models, so trial 0
+    # is equal across competitors.
+    default: {lr: 0.001, weight_decay: 0.0001, hidden_dim: 128, num_layers: 2, num_bases: 8, dropout: 0.1}
+    lr: {log_uniform: [0.0001, 0.01]}   # APPROVED D-e / J1 (2026-12-14): one range for every neural method
+    weight_decay: {log_uniform: [0.000001, 0.001]}
+    hidden_dim: [64, 128, 256]
+    num_layers: [1, 2, 3]
+    num_bases: [4, 8, 16]
+    dropout: [0.0, 0.1, 0.2, 0.3]
+ablations:
+  no_relation_types: {relation_mode: untyped}
+  no_content: {content_mode: zero}
+  no_telemetry: {telemetry_mode: zero}
+  no_dependency_edges: {drop_dependency_edges: true}
+  no_temporal_scalars: {time_mode: zero}

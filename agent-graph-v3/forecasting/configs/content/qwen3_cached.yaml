@@ -1,0 +1,10 @@
+# Shared default content representation (docs/ENCODERS.md): Qwen3-Embedding-0.6B event
+# embeddings served from the precomputed store (scripts/embed_events.py).  EVERY content-aware
+# method in a comparison uses this same file; a cache miss raises (never silently recomputed).
+content:
+  kind: cached
+  encoder: qwen3-embedding-0.6b
+  overrides: {max_tokens: 8192}        # D4: shared limit; MUST equal the embed config's overrides
+  store: /work/nvme/biha/kdhande_forecasting/emb_store
+  on_miss: raise
+  in_memory: true                      # dense float32 copy in RAM (<= ~2.3 GB); same vectors as mmap

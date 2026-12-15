@@ -1,0 +1,52 @@
+# STACKED VARIANT of configs/independent_cascade_content.yaml (approved D-c, 2026-12-14): the same cascade, its parameters frozen after fitting, read
+# next to the enhanced position-control features by an L2 logistic regression fitted on TRAINING instances (models/independent_cascade.py, stack_position).
+# (C) An Independent Cascade-based forecasting baseline (Kempe, Kleinberg, Tardos, KDD 2003) --
+# CONTENT-AWARE: source activation probabilities depend on train-fit PCA of the shared content embeddings.
+# Every adaptation is listed in models/independent_cascade.py and docs/BASELINES_CLASSICAL.md.
+method: independent_cascade
+uses_content: true
+model:
+  stack_position: true
+  stack_l2: 0.001
+  source_types: [tool_result_read, tool_result_other, handoff]
+  relations: [depends_on, same_actor, artifact, handoff_route]
+  transmission: relation_x_cross   # relation_x_cross (p per relation x within/cross role) | relation
+  estimator: mp                    # mp (message passing; fitting + scoring) | mc (Monte Carlo scoring)
+  mc_samples: 2000
+  mc_seed: 0
+  l2: 0.01
+  class_balance: none              # none | balanced | sqrt
+  max_iter: 300                    # L-BFGS-B iterations (budget class of this method)
+  calibrate: platt
+  content: true
+  content_dim: 8
+  pca_max_rows: 50000
+  batch_executions: 64             # memory only
+  init_source_logit: -2.0
+  init_rel_logit: 0.0
+  init_leak_logit: -3.0
+  logit_bound: 12.0
+  seed: 0
+hpo:
+  n_trials: 20                  # = training.hpo.CLASSICAL_N_TRIALS: identical for every classical CPU
+                                # method; CPU-only and cheap, and tuning the baselines more than the
+                                # neural methods (8 trials) is conservative for PropHunter (requirement 6)
+  seed: 0
+  space:
+    default: {l2: 0.01, transmission: relation_x_cross, class_balance: none, source_types: [tool_result_read, tool_result_other, handoff], content_dim: 8}
+    l2: {log_uniform: [0.0001, 1.0]}
+    transmission: [relation_x_cross, relation]
+    class_balance: [none, balanced]
+    source_types:
+      - [tool_result_read, tool_result_other, handoff]
+      - [tool_result_read, tool_result_other]
+      - [handoff, transition]
+      - [tool_result_read, tool_result_other, handoff, transition]
+    relations:
+      - [depends_on, same_actor, artifact, handoff_route]
+      - [depends_on, artifact, handoff_route]
+    content_dim: [4, 8, 16]
+ablations:
+  shared_transmission: {transmission: relation}
+  no_artifact_edges: {relations: [depends_on, same_actor, handoff_route]}
+  mc_estimator: {estimator: mc}

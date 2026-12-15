@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_time_encoding': without time encoding: phi == 0 in messages and attention (dimensions kept); time scalars of the event features kept (as DyGFormer no_time_encoding).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_time_encoding
+overrides: {use_time_encoding: false}

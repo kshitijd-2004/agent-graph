@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_relation_types': without relation-type information: all 13 relations -> one relation id (direction out/in kept).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_relation_types
+overrides: {relation_mode: untyped}

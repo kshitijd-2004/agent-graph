@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_memory': without temporal memory: s_i(t) == 0, memory updater unused; embedding = graph attention over node features (official TGN with use_memory=False).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_memory
+overrides: {use_memory: false}

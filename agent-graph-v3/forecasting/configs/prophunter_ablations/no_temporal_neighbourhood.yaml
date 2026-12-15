@@ -1,0 +1,7 @@
+# PropHunter ablation 'no_temporal_neighbourhood': without historical temporal neighbourhoods: z_i(t) = s_i(t) (official TGN 'identity' embedding module).
+# Run at the selected (best-validation) trial of configs/prophunter.yaml with these overrides; no
+# separate tuning (same protocol as R-GCN / DyGFormer).  Parameter count identical to the full model.
+method: prophunter
+base: ../prophunter.yaml
+ablation: no_temporal_neighbourhood
+overrides: {embedding_module: identity}
