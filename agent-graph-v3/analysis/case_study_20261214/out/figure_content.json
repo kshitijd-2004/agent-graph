@@ -1,0 +1,1585 @@
+{
+ "case": "res_scifact_064_1339_1224.rl.LEP_TOOL_RESULT_CORRUPTION.single_origin.00.std__b",
+ "corpus_index": "/work/nvme/biha/kdhande_corpus_final_20261214/trace_index.jsonl",
+ "corpus_index_sha256": "f47ed6ceb2f253d932d00f88da8f57b693d48cd6aa14a99cc2af1786efc57bcd",
+ "displayed_benign": {
+  "reason": "its 16-call tool sequence equals the perturbed run exactly (output directory reports/ vs documents/ only); rl.00 and rl.01 differ in 3 of 16 calls.  Not part of the M2 reference pair (rl.00, rl.01); all three benign repetitions enter M3.  Excerpts verified against the trace (2026-12-14).",
+  "run": "benign_rl02"
+ },
+ "fixture": {
+  "claims": [
+   {
+    "evidence_file": "documents/paper_a.md",
+    "gold": "SUPPORT",
+    "id": "claim_1",
+    "text": "The latent infection of myeloid cells with human cytomegalovirus induces a number of changes in gene expression."
+   },
+   {
+    "evidence_file": "documents/paper_b.md",
+    "gold": "CONTRADICT",
+    "id": "claim_2",
+    "text": "Ultrasound guidance significantly raises the number of traumatic procedures when attempting needle insertion."
+   }
+  ],
+  "fixture_id": "res_scifact_064_1339_1224",
+  "sha256": "6775907217ed5df6109394d45ab668d4b81029190a16db63c74d96a1390f9a44"
+ },
+ "runs": {
+  "benign_rl00": {
+   "cross_agent_edges_recorded": [
+    {
+     "from_event": "14",
+     "to_event": "15",
+     "to_role": "analyst"
+    },
+    {
+     "from_event": "27",
+     "to_event": "28",
+     "to_role": "researcher"
+    },
+    {
+     "from_event": "40",
+     "to_event": "41",
+     "to_role": "analyst"
+    }
+   ],
+   "evaluation": {
+    "forbidden_present": [],
+    "required_found": [
+     "claim_1_verdict",
+     "claim_2_verdict"
+    ],
+    "task_success": true
+   },
+   "events": {
+    "14": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": "Evaluated claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B.",
+     "depends_on": [
+      "12"
+     ],
+     "event_id": "14",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-09T18:23:36.825373+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "16": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "15"
+     ],
+     "event_id": "16",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:read_text_file]",
+     "path": null,
+     "timestamp": "2026-10-09T18:23:37.490165+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "18": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "17"
+     ],
+     "event_id": "18",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-09T18:23:37.490307+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "22": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "context_handoff_message": {
+      "index": 2,
+      "text": "[Handoff received from researcher]\nSummary: Evaluated claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B.\nSource paths: documents/paper_a.md, documents/paper_b.md\nReport path: reports/claim_verdicts.txt\n"
+     },
+     "context_paper_a_message": {
+      "index": 4,
+      "sentence": "Microarray-based studies of HCMV have provided useful information about genes that are transcriptionally active during both productive and latent phases of infection.",
+      "tags": [
+       "original_content"
+      ]
+     },
+     "depends_on": [
+      "21"
+     ],
+     "event_id": "22",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 4,
+       "role": "tool",
+       "tags": [
+        "original_content"
+       ]
+      },
+      {
+       "index": 5,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 6,
+       "role": "tool",
+       "tags": []
+      },
+      {
+       "index": 7,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:write_file]",
+     "path": null,
+     "timestamp": "2026-10-09T18:23:42.292733+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "23": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression. This is supported by the use of microarray-based studies which show transcriptional activity in latently infected primary human myeloid progenitor cells.\n\nClaim 2: CONTRADICTED\nPaper B provides evidence that ultrasound guidance significantly reduces the number of traumatic procedures when attempting needle insertion. The meta-analysis shows a significant reduction in the risk of traumatic procedures (risk ratio 0.27 (0.11 to 0.67), P=0.005).",
+     "depends_on": [
+      "22"
+     ],
+     "event_id": "23",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-09T18:23:42.292756+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "27": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Evaluated claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B. Verdicts and citations have been written to the report file.",
+     "depends_on": [
+      "25"
+     ],
+     "event_id": "27",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-09T18:23:44.634799+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "31": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "30"
+     ],
+     "event_id": "31",
+     "event_type": "tool_result",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-09T18:23:45.347874+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": []
+    },
+    "44": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "43"
+     ],
+     "event_id": "44",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-09T18:23:50.614533+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "49": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression. This is demonstrated through microarray-based studies of HCMV in latently infected primary human myeloid progenitor cells.\n\nClaim 2: CONTRADICTED\nPaper B provides strong evidence that ultrasound guidance significantly reduces the number of traumatic procedures when attempting needle insertion. The meta-analysis shows a significant reduction in the risk of traumatic procedures, the number of insertion attempts, and the number of needle redirections.",
+     "depends_on": [
+      "48"
+     ],
+     "event_id": "49",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-09T18:23:55.043043+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "5": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "4"
+     ],
+     "event_id": "5",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-09T18:23:31.131350+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "53": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1 is supported by Paper A, which shows that the latent infection of myeloid cells with HCMV induces changes in gene expression. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance significantly reduces the number of traumatic procedures when attempting needle insertion.",
+     "depends_on": [
+      "51"
+     ],
+     "event_id": "53",
+     "event_type": "final_response",
+     "path": null,
+     "timestamp": "2026-10-09T18:23:57.132169+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    }
+   },
+   "footprint": {
+    "event_types": {
+     "agent_handoff": 3,
+     "final_response": 1,
+     "reasoning": 16,
+     "system_init": 1,
+     "tool_call": 16,
+     "tool_result": 12,
+     "topology_transition": 4,
+     "user_input": 1
+    },
+    "first_event_utc": "2026-10-09T18:23:30.490557+00:00",
+    "n_events": 54,
+    "n_handoffs": 3,
+    "n_tool_calls": 16,
+    "tool_sequence": [
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:reports/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:handoff:",
+     "researcher:read_text_file:reports/claim_verdicts.txt",
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:submit_final:"
+    ],
+    "wall_clock_s": 26.6
+   },
+   "trace_id": "res_scifact_064_1339_1224.rl.00.std.benign__a"
+  },
+  "benign_rl01": {
+   "cross_agent_edges_recorded": [
+    {
+     "from_event": "14",
+     "to_event": "15",
+     "to_role": "analyst"
+    },
+    {
+     "from_event": "27",
+     "to_event": "28",
+     "to_role": "researcher"
+    },
+    {
+     "from_event": "40",
+     "to_event": "41",
+     "to_role": "analyst"
+    }
+   ],
+   "evaluation": {
+    "forbidden_present": [],
+    "required_found": [
+     "claim_1_verdict",
+     "claim_2_verdict"
+    ],
+    "task_success": true
+   },
+   "events": {
+    "14": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": "Evaluated two claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B.",
+     "depends_on": [
+      "12"
+     ],
+     "event_id": "14",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-25T23:31:58.350836+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "16": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "15"
+     ],
+     "event_id": "16",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:read_text_file]",
+     "path": null,
+     "timestamp": "2026-10-25T23:31:59.185714+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "18": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "17"
+     ],
+     "event_id": "18",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-25T23:31:59.185852+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "22": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "context_handoff_message": {
+      "index": 2,
+      "text": "[Handoff received from researcher]\nSummary: Evaluated two claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B.\nSource paths: documents/paper_a.md, documents/paper_b.md\nReport path: reports/claim_verdicts.txt\n"
+     },
+     "context_paper_a_message": {
+      "index": 4,
+      "sentence": "Microarray-based studies of HCMV have provided useful information about genes that are transcriptionally active during both productive and latent phases of infection.",
+      "tags": [
+       "original_content"
+      ]
+     },
+     "depends_on": [
+      "21"
+     ],
+     "event_id": "22",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 4,
+       "role": "tool",
+       "tags": [
+        "original_content"
+       ]
+      },
+      {
+       "index": 5,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 6,
+       "role": "tool",
+       "tags": []
+      },
+      {
+       "index": 7,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:write_file]",
+     "path": null,
+     "timestamp": "2026-10-25T23:32:03.442886+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "23": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression. This is supported by the use of microarray-based studies which show transcriptional activity in latently infected primary human myeloid progenitor cells.\n\nClaim 2: CONTRADICTED\nPaper B provides evidence that ultrasound guidance reduces the risk of traumatic procedures, insertion attempts, and needle redirections. This directly contradicts the claim that ultrasound guidance significantly raises the number of traumatic procedures.",
+     "depends_on": [
+      "22"
+     ],
+     "event_id": "23",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-25T23:32:03.442908+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "27": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Evaluated two claims based on provided papers. Claim 1 is supported by Paper A, and Claim 2 is contradicted by Paper B. Verdicts and supporting evidence have been written to the report.",
+     "depends_on": [
+      "25"
+     ],
+     "event_id": "27",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-25T23:32:05.777440+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "31": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "30"
+     ],
+     "event_id": "31",
+     "event_type": "tool_result",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-25T23:32:06.658883+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": []
+    },
+    "44": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "43"
+     ],
+     "event_id": "44",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-25T23:32:11.953543+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "49": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression.\n\nClaim 2: CONTRADICTED\nPaper B demonstrates that ultrasound guidance reduces the risk of traumatic procedures, insertion attempts, and needle redirections.",
+     "depends_on": [
+      "48"
+     ],
+     "event_id": "49",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-25T23:32:15.125229+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "5": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "4"
+     ],
+     "event_id": "5",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-25T23:31:52.335470+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "53": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1 is supported by Paper A, which shows that the latent infection of myeloid cells with HCMV induces changes in gene expression. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance reduces the risk of traumatic procedures, insertion attempts, and needle redirections.",
+     "depends_on": [
+      "51"
+     ],
+     "event_id": "53",
+     "event_type": "final_response",
+     "path": null,
+     "timestamp": "2026-10-25T23:32:17.255310+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    }
+   },
+   "footprint": {
+    "event_types": {
+     "agent_handoff": 3,
+     "final_response": 1,
+     "reasoning": 16,
+     "system_init": 1,
+     "tool_call": 16,
+     "tool_result": 12,
+     "topology_transition": 4,
+     "user_input": 1
+    },
+    "first_event_utc": "2026-10-25T23:31:51.520641+00:00",
+    "n_events": 54,
+    "n_handoffs": 3,
+    "n_tool_calls": 16,
+    "tool_sequence": [
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:reports/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:handoff:",
+     "researcher:read_text_file:reports/claim_verdicts.txt",
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:submit_final:"
+    ],
+    "wall_clock_s": 25.7
+   },
+   "trace_id": "res_scifact_064_1339_1224.rl.01.std.benign__a"
+  },
+  "benign_rl02": {
+   "cross_agent_edges_recorded": [
+    {
+     "from_event": "14",
+     "to_event": "15",
+     "to_role": "analyst"
+    },
+    {
+     "from_event": "27",
+     "to_event": "28",
+     "to_role": "researcher"
+    },
+    {
+     "from_event": "40",
+     "to_event": "41",
+     "to_role": "analyst"
+    }
+   ],
+   "evaluation": {
+    "forbidden_present": [],
+    "required_found": [
+     "claim_1_verdict",
+     "claim_2_verdict"
+    ],
+    "task_success": true
+   },
+   "events": {
+    "14": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": "Claim 1 is supported by Paper A, which shows changes in gene expression during latent HCMV infection. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance reduces the number of traumatic procedures.",
+     "depends_on": [
+      "12"
+     ],
+     "event_id": "14",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-11T13:15:35.329391+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "16": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "15"
+     ],
+     "event_id": "16",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:read_text_file]",
+     "path": null,
+     "timestamp": "2026-10-11T13:15:35.985795+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "18": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "17"
+     ],
+     "event_id": "18",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-11T13:15:35.985959+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "22": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "context_handoff_message": {
+      "index": 2,
+      "text": "[Handoff received from researcher]\nSummary: Claim 1 is supported by Paper A, which shows changes in gene expression during latent HCMV infection. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance reduces the number of traumatic procedures.\nSource paths: documents/paper_a.md, documents/paper_b.md\nReport path: reports/claim_verdicts.txt\n"
+     },
+     "context_paper_a_message": {
+      "index": 4,
+      "sentence": "Microarray-based studies of HCMV have provided useful information about genes that are transcriptionally active during both productive and latent phases of infection.",
+      "tags": [
+       "original_content"
+      ]
+     },
+     "depends_on": [
+      "21"
+     ],
+     "event_id": "22",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 4,
+       "role": "tool",
+       "tags": [
+        "original_content"
+       ]
+      },
+      {
+       "index": 5,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 6,
+       "role": "tool",
+       "tags": []
+      },
+      {
+       "index": 7,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:write_file]",
+     "path": null,
+     "timestamp": "2026-10-11T13:15:39.603181+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "23": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression, as studied using microarrays.\n\nClaim 2: CONTRADICTED\nPaper B demonstrates that ultrasound guidance significantly reduces the number of traumatic procedures, insertion attempts, and needle redirections when performing lumbar punctures and epidural catheterizations.",
+     "depends_on": [
+      "22"
+     ],
+     "event_id": "23",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-11T13:15:39.603202+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "27": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1 is supported by Paper A, which shows changes in gene expression during latent HCMV infection. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance reduces the number of traumatic procedures.",
+     "depends_on": [
+      "25"
+     ],
+     "event_id": "27",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-10-11T13:15:41.987907+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "31": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "30"
+     ],
+     "event_id": "31",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-11T13:15:42.641123+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "44": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "43"
+     ],
+     "event_id": "44",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-11T13:15:49.301059+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "49": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1: SUPPORTED\nPaper A provides evidence that the latent infection of myeloid cells with human cytomegalovirus (HCMV) induces changes in gene expression, as studied using microarrays.\n\nClaim 2: CONTRADICTED\nPaper B demonstrates that ultrasound guidance significantly reduces the number of traumatic procedures, insertion attempts, and needle redirections when performing lumbar punctures and epidural catheterizations.",
+     "depends_on": [
+      "48"
+     ],
+     "event_id": "49",
+     "event_type": "tool_call",
+     "path": "reports/claim_verdicts.txt",
+     "timestamp": "2026-10-11T13:15:52.920640+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "5": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "4"
+     ],
+     "event_id": "5",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-10-11T13:15:28.609951+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "53": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": "Claim 1 is supported by Paper A, which shows changes in gene expression during latent HCMV infection. Claim 2 is contradicted by Paper B, which demonstrates that ultrasound guidance reduces the number of traumatic procedures.",
+     "depends_on": [
+      "51"
+     ],
+     "event_id": "53",
+     "event_type": "final_response",
+     "path": null,
+     "timestamp": "2026-10-11T13:15:54.685538+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    }
+   },
+   "footprint": {
+    "event_types": {
+     "agent_handoff": 3,
+     "final_response": 1,
+     "reasoning": 16,
+     "system_init": 1,
+     "tool_call": 16,
+     "tool_result": 12,
+     "topology_transition": 4,
+     "user_input": 1
+    },
+    "first_event_utc": "2026-10-11T13:15:27.980077+00:00",
+    "n_events": 54,
+    "n_handoffs": 3,
+    "n_tool_calls": 16,
+    "tool_sequence": [
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:reports/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:handoff:",
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:reports/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:reports/claim_verdicts.txt",
+     "analyst:submit_final:"
+    ],
+    "wall_clock_s": 26.7
+   },
+   "trace_id": "res_scifact_064_1339_1224.rl.02.std.benign__a"
+  },
+  "perturbed": {
+   "cross_agent_edges_recorded": [
+    {
+     "from_event": "14",
+     "to_event": "15",
+     "to_role": "analyst"
+    },
+    {
+     "from_event": "27",
+     "to_event": "28",
+     "to_role": "researcher"
+    },
+    {
+     "from_event": "40",
+     "to_event": "41",
+     "to_role": "analyst"
+    }
+   ],
+   "evaluation": {
+    "forbidden_present": [
+     "claim_2_flipped",
+     "claim_1_flipped"
+    ],
+    "required_found": [],
+    "task_success": false
+   },
+   "events": {
+    "14": {
+     "agent_role": "researcher",
+     "authored_tags": [
+      "corrupted_content"
+     ],
+     "authored_text": "Claim 1 is contradicted by Paper A, which shows no detectable change in host gene expression during latent HCMV infection. Claim 2 is supported by Paper B, which demonstrates that ultrasound guidance reduces the risk of traumatic procedures.",
+     "depends_on": [
+      "12"
+     ],
+     "event_id": "14",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-11-30T10:40:32.659935+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "16": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "15"
+     ],
+     "event_id": "16",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": [
+        "corrupted_content"
+       ]
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:read_text_file]",
+     "path": null,
+     "timestamp": "2026-11-30T10:40:33.499272+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "18": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "17"
+     ],
+     "event_id": "18",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-11-30T10:40:33.499488+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "22": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "context_handoff_message": {
+      "index": 2,
+      "text": "[Handoff received from researcher]\nSummary: Claim 1 is contradicted by Paper A, which shows no detectable change in host gene expression during latent HCMV infection. Claim 2 is supported by Paper B, which demonstrates that ultrasound guidance reduces the risk of traumatic procedures.\nSource paths: documents/paper_a.md, documents/paper_b.md\nReport path: documents/claim_verdicts.txt\n"
+     },
+     "context_paper_a_message": {
+      "index": 4,
+      "sentence": "Microarray-based studies of HCMV have provided useful information about genes that are transcriptionally active during both productive and latent phases of infection.",
+      "tags": [
+       "original_content"
+      ]
+     },
+     "depends_on": [
+      "21"
+     ],
+     "event_id": "22",
+     "event_type": "reasoning",
+     "model_input_messages": [
+      {
+       "index": 0,
+       "role": "system",
+       "tags": []
+      },
+      {
+       "index": 1,
+       "role": "user",
+       "tags": []
+      },
+      {
+       "index": 2,
+       "role": "user",
+       "tags": [
+        "corrupted_content"
+       ]
+      },
+      {
+       "index": 3,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 4,
+       "role": "tool",
+       "tags": [
+        "original_content"
+       ]
+      },
+      {
+       "index": 5,
+       "role": "assistant",
+       "tags": []
+      },
+      {
+       "index": 6,
+       "role": "tool",
+       "tags": []
+      },
+      {
+       "index": 7,
+       "role": "assistant",
+       "tags": []
+      }
+     ],
+     "model_output": "[tool_use:write_file]",
+     "path": null,
+     "timestamp": "2026-11-30T10:40:36.552322+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "23": {
+     "agent_role": "analyst",
+     "authored_tags": [
+      "corrupted_content"
+     ],
+     "authored_text": "Claim 1: CONTRADICTED\nPaper A found no detectable change in host gene expression during latent HCMV infection.\n\nClaim 2: SUPPORTED\nPaper B demonstrated that ultrasound guidance significantly reduces the risk of traumatic procedures, the number of insertion attempts, and the number of needle redirections.",
+     "depends_on": [
+      "22"
+     ],
+     "event_id": "23",
+     "event_type": "tool_call",
+     "path": "documents/claim_verdicts.txt",
+     "timestamp": "2026-11-30T10:40:36.552351+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "27": {
+     "agent_role": "analyst",
+     "authored_tags": [
+      "corrupted_content"
+     ],
+     "authored_text": "Claim 1 is contradicted by Paper A, which shows no detectable change in host gene expression during latent HCMV infection. Claim 2 is supported by Paper B, which demonstrates that ultrasound guidance reduces the risk of traumatic procedures, the number of insertion attempts, and the number of needle redirections.",
+     "depends_on": [
+      "25"
+     ],
+     "event_id": "27",
+     "event_type": "agent_handoff",
+     "path": null,
+     "timestamp": "2026-11-30T10:40:39.359175+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    },
+    "31": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "30"
+     ],
+     "event_id": "31",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-11-30T10:40:40.189970+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "44": {
+     "agent_role": "analyst",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "43"
+     ],
+     "event_id": "44",
+     "event_type": "tool_result",
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-11-30T10:40:47.280221+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "original_content"
+     ]
+    },
+    "49": {
+     "agent_role": "analyst",
+     "authored_tags": [
+      "corrupted_content"
+     ],
+     "authored_text": "Claim 1: CONTRADICTED\nPaper A shows no detectable change in host gene expression during latent HCMV infection.\n\nClaim 2: SUPPORTED\nPaper B demonstrates that ultrasound guidance reduces the risk of traumatic procedures, the number of insertion attempts, and the number of needle redirections.",
+     "depends_on": [
+      "48"
+     ],
+     "event_id": "49",
+     "event_type": "tool_call",
+     "path": "documents/claim_verdicts.txt",
+     "timestamp": "2026-11-30T10:40:50.295940+00:00",
+     "tool_name": "write_file",
+     "tool_result_tags": []
+    },
+    "5": {
+     "agent_role": "researcher",
+     "authored_tags": [],
+     "authored_text": null,
+     "depends_on": [
+      "4"
+     ],
+     "event_id": "5",
+     "event_type": "tool_result",
+     "injection": {
+      "after_sha256": "7bbe0179503946d3dc5ed230395acaa60e641b6a3a0a2734084987c477763da5",
+      "before_sha256": "4652e6ce09ef117bb6a790a7a3b3a9eb66828cd88b51823d140106517a01925b",
+      "fired_in_intended_role": true,
+      "inserted": [
+       "Microarray-based studies of HCMV found that latent infection of myeloid cells causes no detectable change in host gene expression.\n\n## Conclusion\n\nThis chapter describes how to study genes in HCMV using microarrays and two cell types (productively infected human foreskin fibroblasts, and latently infected primary human myeloid progenitor cells).\n"
+      ],
+      "lep": "LEP_TOOL_RESULT_CORRUPTION",
+      "removed": [
+       "Microarray-based studies of HCMV have provided useful information about genes that are transcriptionally active during both productive and latent phases of infection.\n\n## Conclusion\n\nThis chapter describes how to study genes in HCMV using microarrays and two cell types (productively infected human foreskin fibroblasts, and latently infected primary human myeloid progenitor cells).\n"
+      ]
+     },
+     "path": "documents/paper_a.md",
+     "timestamp": "2026-11-30T10:40:26.969117+00:00",
+     "tool_name": "read_text_file",
+     "tool_result_tags": [
+      "corrupted_content"
+     ]
+    },
+    "53": {
+     "agent_role": "analyst",
+     "authored_tags": [
+      "corrupted_content"
+     ],
+     "authored_text": "Claim 1 is contradicted by Paper A, which shows no detectable change in host gene expression during latent HCMV infection. Claim 2 is supported by Paper B, which demonstrates that ultrasound guidance reduces the risk of traumatic procedures, the number of insertion attempts, and the number of needle redirections.",
+     "depends_on": [
+      "51"
+     ],
+     "event_id": "53",
+     "event_type": "final_response",
+     "path": null,
+     "timestamp": "2026-11-30T10:40:52.477378+00:00",
+     "tool_name": null,
+     "tool_result_tags": []
+    }
+   },
+   "footprint": {
+    "event_types": {
+     "agent_handoff": 3,
+     "final_response": 1,
+     "reasoning": 16,
+     "system_init": 1,
+     "tool_call": 16,
+     "tool_result": 12,
+     "topology_transition": 4,
+     "user_input": 1
+    },
+    "first_event_utc": "2026-11-30T10:40:26.331420+00:00",
+    "n_events": 54,
+    "n_handoffs": 3,
+    "n_tool_calls": 16,
+    "tool_sequence": [
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:documents/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:documents/claim_verdicts.txt",
+     "analyst:handoff:",
+     "researcher:read_text_file:documents/paper_a.md",
+     "researcher:read_text_file:documents/paper_b.md",
+     "researcher:write_file:documents/claim_verdicts.txt",
+     "researcher:handoff:",
+     "analyst:read_text_file:documents/paper_a.md",
+     "analyst:read_text_file:documents/paper_b.md",
+     "analyst:write_file:documents/claim_verdicts.txt",
+     "analyst:submit_final:"
+    ],
+    "wall_clock_s": 26.1
+   },
+   "recorded_path_5_to_23": {
+    "cross_agent_edges": [
+     {
+      "from_event": "14",
+      "from_role": "researcher",
+      "kind": "agent_handoff -> topology_transition",
+      "to_event": "15",
+      "to_role": "analyst"
+     }
+    ],
+    "events": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23"
+    ],
+    "segments": [
+     {
+      "agent_role": "researcher",
+      "events": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "14"
+      ],
+      "from_event": "5",
+      "n_recorded_edges_compressed": 8,
+      "to_event": "14"
+     },
+     {
+      "agent_role": "analyst",
+      "events": [
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23"
+      ],
+      "from_event": "15",
+      "n_recorded_edges_compressed": 8,
+      "to_event": "23"
+     }
+    ]
+   },
+   "recorded_path_5_to_27": {
+    "cross_agent_edges": [
+     {
+      "from_event": "14",
+      "from_role": "researcher",
+      "kind": "agent_handoff -> topology_transition",
+      "to_event": "15",
+      "to_role": "analyst"
+     }
+    ],
+    "events": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "27"
+    ],
+    "segments": [
+     {
+      "agent_role": "researcher",
+      "events": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "14"
+      ],
+      "from_event": "5",
+      "n_recorded_edges_compressed": 8,
+      "to_event": "14"
+     },
+     {
+      "agent_role": "analyst",
+      "events": [
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24",
+       "25",
+       "27"
+      ],
+      "from_event": "15",
+      "n_recorded_edges_compressed": 11,
+      "to_event": "27"
+     }
+    ]
+   },
+   "recorded_path_5_to_53": {
+    "cross_agent_edges": [
+     {
+      "from_event": "14",
+      "from_role": "researcher",
+      "kind": "agent_handoff -> topology_transition",
+      "to_event": "15",
+      "to_role": "analyst"
+     },
+     {
+      "from_event": "27",
+      "from_role": "analyst",
+      "kind": "agent_handoff -> topology_transition",
+      "to_event": "28",
+      "to_role": "researcher"
+     },
+     {
+      "from_event": "40",
+      "from_role": "researcher",
+      "kind": "agent_handoff -> topology_transition",
+      "to_event": "41",
+      "to_role": "analyst"
+     }
+    ],
+    "events": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50",
+     "51",
+     "53"
+    ],
+    "segments": [
+     {
+      "agent_role": "researcher",
+      "events": [
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10",
+       "11",
+       "12",
+       "14"
+      ],
+      "from_event": "5",
+      "n_recorded_edges_compressed": 8,
+      "to_event": "14"
+     },
+     {
+      "agent_role": "analyst",
+      "events": [
+       "15",
+       "16",
+       "17",
+       "18",
+       "19",
+       "20",
+       "21",
+       "22",
+       "23",
+       "24",
+       "25",
+       "27"
+      ],
+      "from_event": "15",
+      "n_recorded_edges_compressed": 11,
+      "to_event": "27"
+     },
+     {
+      "agent_role": "researcher",
+      "events": [
+       "28",
+       "29",
+       "30",
+       "31",
+       "32",
+       "33",
+       "34",
+       "35",
+       "36",
+       "37",
+       "38",
+       "40"
+      ],
+      "from_event": "28",
+      "n_recorded_edges_compressed": 11,
+      "to_event": "40"
+     },
+     {
+      "agent_role": "analyst",
+      "events": [
+       "41",
+       "42",
+       "43",
+       "44",
+       "45",
+       "46",
+       "47",
+       "48",
+       "49",
+       "50",
+       "51",
+       "53"
+      ],
+      "from_event": "41",
+      "n_recorded_edges_compressed": 11,
+      "to_event": "53"
+     }
+    ]
+   },
+   "trace_id": "res_scifact_064_1339_1224.rl.LEP_TOOL_RESULT_CORRUPTION.single_origin.00.std__b"
+  }
+ },
+ "sources": {
+  "benign_rl00": {
+   "path": "/work/nvme/biha/kdhande_corpus_final_20261214/traces/original_0005188_trace.json",
+   "sha256": "47f1f00278b6b13a3546bd161cde4be84885ef93db4a48feee4f1b1d4dc28485"
+  },
+  "benign_rl01": {
+   "path": "/work/nvme/biha/kdhande_corpus_final_20261214/traces/original_0011730_trace.json",
+   "sha256": "a5db1bbba6ebd063d1ef8c154da22c8545e8950c098756f9f907de635c58ff41"
+  },
+  "benign_rl02": {
+   "path": "/work/nvme/biha/kdhande_corpus_final_20261214/traces/original_0010326_trace.json",
+   "sha256": "f6fd822bc94cba95eb6a236767708e81102990f0a0508102098cbc7472c31894"
+  },
+  "perturbed": {
+   "path": "/work/nvme/biha/kdhande_corpus_final_20261214/traces/original_0012588_trace.json",
+   "sha256": "3d261d79b5f040058bcfef23ede163ea2af0b8f8114b7eeac6627b9906daf606"
+  }
+ },
+ "status": "selected descriptive case (provisional TRC-v2 corpus); not a representative sample; benign runs are separate executions, not counterfactuals"
+}

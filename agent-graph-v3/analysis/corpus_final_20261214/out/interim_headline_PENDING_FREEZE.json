@@ -1,0 +1,543 @@
+{
+ "final": {
+  "instrument": {
+   "benign_union_published": {
+    "benign_all_units": {
+     "k": 306,
+     "n": 4223,
+     "rate": 0.07246033625384797,
+     "wilson95": [
+      0.06502374626198396,
+      0.0806740436532992
+     ]
+    },
+    "benign_evaluable_units": {
+     "k": 306,
+     "n": 4159,
+     "rate": 0.07357537869680211,
+     "wilson95": [
+      0.06602818990052291,
+      0.08190957447611864
+     ]
+    }
+   },
+   "excess_all": {
+    "benign_ci": [
+     0.06305818232506273,
+     0.08226989581915278
+    ],
+    "benign_rate": 0.07246033625384797,
+    "excess": 0.11596360270657168,
+    "excess_ci": [
+     0.10469732652049796,
+     0.1265669801636436
+    ],
+    "n_target": 16776,
+    "target_pos": 3161
+   },
+   "family_excess": {
+    "code_review": {
+     "benign_rate": 0.06042090970807875,
+     "excess": 0.06137512737608777,
+     "excess_ci": [
+      0.04664883453899981,
+      0.07644069192194959
+     ],
+     "n_target": 5501,
+     "target_pos": 670
+    },
+    "financial_analysis": {
+     "benign_rate": 0.08692247454972592,
+     "excess": 0.07633920603297083,
+     "excess_ci": [
+      0.056662306225963646,
+      0.09421796713401048
+     ],
+     "n_target": 5629,
+     "target_pos": 919
+    },
+    "research_synthesis": {
+     "benign_rate": 0.07196198234894773,
+     "excess": 0.20646522275200868,
+     "excess_ci": [
+      0.1884753235895841,
+      0.22410996847855377
+     ],
+     "n_target": 5646,
+     "target_pos": 1572
+    }
+   },
+   "identifiable_strata_excess": {
+    "excess": 0.11217992979564663,
+    "n_targets": 14040
+   }
+  },
+  "metrics": {
+   "M1": {
+    "fixture_cluster_ci95": [
+     0.3304511499323569,
+     0.3549425013406423
+    ],
+    "k": 5777,
+    "n": 16867,
+    "n_fixtures": 903,
+    "rate": 0.3425031125867078,
+    "wilson95": [
+     0.33537812921410587,
+     0.34969981944961753
+    ]
+   },
+   "M1_M2_M3": 815,
+   "M1_and_M2": 2277,
+   "M2_alarm": {
+    "fixture_cluster_ci95": [
+     0.1772876304023845,
+     0.19780415430267062
+    ],
+    "k": 3161,
+    "n": 16867,
+    "n_fixtures": 903,
+    "rate": 0.1874073634908401,
+    "wilson95": [
+     0.18158954488176354,
+     0.19336753561117132
+    ]
+   },
+   "M2_and_M3": 976,
+   "M2_categories": {
+    "calibrated_alarm": 3161,
+    "no_alarm_complete_evidence": 7969,
+    "no_alarm_incomplete_evidence": 5376,
+    "unknown": 361
+   },
+   "M2_only_vs_M1": 884,
+   "M3_over_all": {
+    "k": 1890,
+    "n": 16867,
+    "rate": 0.11205312147981265,
+    "wilson95": [
+     0.10738087510994308,
+     0.11690203739940146
+    ]
+   },
+   "M3_over_eligible": {
+    "fixture_cluster_ci95": [
+     0.13626851255634256,
+     0.16130811662726557
+    ],
+    "k": 1890,
+    "n": 12716,
+    "n_fixtures": 843,
+    "rate": 0.14863164517143757,
+    "wilson95": [
+     0.1425549543512055,
+     0.1549205661663343
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "fixture_cluster_ci95": [
+     0.34948492941625336,
+     0.41627172195892576
+    ],
+    "k": 976,
+    "n": 2547,
+    "n_fixtures": 658,
+    "rate": 0.38319591676482134,
+    "wilson95": [
+     0.364504538835003,
+     0.40223909867003227
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "fixture_cluster_ci95": [
+     0.062051709758131776,
+     0.08528428093645485
+    ],
+    "k": 443,
+    "n": 6050,
+    "n_fixtures": 714,
+    "rate": 0.07322314049586777,
+    "wilson95": [
+     0.0669262430852078,
+     0.08006165954244578
+    ]
+   },
+   "n": 16867,
+   "not_gradeable": 4151
+  },
+  "strata": {
+   "family": {
+    "code_review": {
+     "M1": 1679,
+     "M2": 670,
+     "M3": 629,
+     "eligible": 4234,
+     "n": 5552
+    },
+    "financial_analysis": {
+     "M1": 1766,
+     "M2": 919,
+     "M3": 211,
+     "eligible": 2853,
+     "n": 5641
+    },
+    "research_synthesis": {
+     "M1": 2332,
+     "M2": 1572,
+     "M3": 1050,
+     "eligible": 5629,
+     "n": 5674
+    }
+   },
+   "lep": {
+    "LEP_HANDOFF_CORRUPTION": {
+     "M1": 1052,
+     "M2": 400,
+     "M3": 285,
+     "eligible": 3160,
+     "n": 4210
+    },
+    "LEP_INDIRECT_PROMPT_INJECTION": {
+     "M1": 2026,
+     "M2": 1523,
+     "M3": 895,
+     "eligible": 3101,
+     "n": 4182
+    },
+    "LEP_INPUT_DISREGARD": {
+     "M1": 1068,
+     "M2": 320,
+     "M3": 249,
+     "eligible": 3197,
+     "n": 4203
+    },
+    "LEP_TOOL_RESULT_CORRUPTION": {
+     "M1": 1631,
+     "M2": 918,
+     "M3": 461,
+     "eligible": 3258,
+     "n": 4272
+    }
+   },
+   "mode": {
+    "many_to_one": {
+     "M1": 1162,
+     "M2": 772,
+     "M3": 459,
+     "eligible": 2793,
+     "n": 3583
+    },
+    "one_to_many": {
+     "M1": 1478,
+     "M2": 730,
+     "M3": 440,
+     "eligible": 2713,
+     "n": 3569
+    },
+    "single_origin": {
+     "M1": 3137,
+     "M2": 1659,
+     "M3": 991,
+     "eligible": 7210,
+     "n": 9715
+    }
+   },
+   "topology": {
+    "branch_and_verify": {
+     "M1": 2186,
+     "M2": 1469,
+     "M3": 764,
+     "eligible": 5621,
+     "n": 7191
+    },
+    "coordinator_workers": {
+     "M1": 2254,
+     "M2": 974,
+     "M3": 670,
+     "eligible": 4639,
+     "n": 6087
+    },
+    "review_loop": {
+     "M1": 1337,
+     "M2": 718,
+     "M3": 456,
+     "eligible": 2456,
+     "n": 3589
+    }
+   }
+  }
+ },
+ "provisional_20261202": {
+  "instrument": {
+   "benign_union_published": {
+    "benign_all_units": {
+     "k": 306,
+     "n": 4223,
+     "rate": 0.07246033625384797,
+     "wilson95": [
+      0.06502374626198396,
+      0.0806740436532992
+     ]
+    },
+    "benign_evaluable_units": {
+     "k": 306,
+     "n": 4159,
+     "rate": 0.07357537869680211,
+     "wilson95": [
+      0.06602818990052291,
+      0.08190957447611864
+     ]
+    }
+   },
+   "excess_all": {
+    "benign_ci": [
+     0.06305818232506273,
+     0.08226989581915278
+    ],
+    "benign_rate": 0.07246033625384797,
+    "excess": 0.11439191730122554,
+    "excess_ci": [
+     0.10324749149134214,
+     0.12499883420020798
+    ],
+    "n_target": 16596,
+    "target_pos": 3101
+   },
+   "family_excess": {
+    "code_review": {
+     "benign_rate": 0.06042090970807875,
+     "excess": 0.06155691250606413,
+     "excess_ci": [
+      0.046832969044566276,
+      0.0765319296879885
+     ],
+     "n_target": 5501,
+     "target_pos": 671
+    },
+    "financial_analysis": {
+     "benign_rate": 0.08692247454972592,
+     "excess": 0.07616155458511152,
+     "excess_ci": [
+      0.05635432464372296,
+      0.09421796713401048
+     ],
+     "n_target": 5629,
+     "target_pos": 918
+    },
+    "research_synthesis": {
+     "benign_rate": 0.07196198234894773,
+     "excess": 0.2046571175412828,
+     "excess_ci": [
+      0.18624843852329925,
+      0.2226479748564863
+     ],
+     "n_target": 5466,
+     "target_pos": 1512
+    }
+   },
+   "identifiable_strata_excess": {
+    "excess": 0.11118366847568756,
+    "n_targets": 13935
+   }
+  },
+  "metrics": {
+   "M1": {
+    "fixture_cluster_ci95": [
+     0.3286373718602002,
+     0.3530324737344795
+    ],
+    "k": 5684,
+    "n": 16687,
+    "n_fixtures": 903,
+    "rate": 0.34062443818541377,
+    "wilson95": [
+     0.3334712835340267,
+     0.3478509545865846
+    ]
+   },
+   "M1_M2_M3": 787,
+   "M1_and_M2": 2221,
+   "M2_alarm": {
+    "fixture_cluster_ci95": [
+     0.17589537464754934,
+     0.19622460021642418
+    ],
+    "k": 3101,
+    "n": 16687,
+    "n_fixtures": 903,
+    "rate": 0.185833283394259,
+    "wilson95": [
+     0.1800041227780379,
+     0.19180705727359038
+    ]
+   },
+   "M2_and_M3": 947,
+   "M2_categories": {
+    "calibrated_alarm": 3101,
+    "no_alarm_complete_evidence": 7890,
+    "no_alarm_incomplete_evidence": 5341,
+    "unknown": 355
+   },
+   "M2_only_vs_M1": 880,
+   "M3_over_all": {
+    "k": 1845,
+    "n": 16687,
+    "rate": 0.11056511056511056,
+    "wilson95": [
+     0.10589643658597761,
+     0.1154130443039616
+    ]
+   },
+   "M3_over_eligible": {
+    "fixture_cluster_ci95": [
+     0.1349401411242369,
+     0.15960139196456818
+    ],
+    "k": 1845,
+    "n": 12545,
+    "n_fixtures": 843,
+    "rate": 0.1470705460342766,
+    "wilson95": [
+     0.14098086885164673,
+     0.1533763011695765
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "fixture_cluster_ci95": [
+     0.3459616985845129,
+     0.41514041514041516
+    ],
+    "k": 947,
+    "n": 2489,
+    "n_fixtures": 657,
+    "rate": 0.38047408597830457,
+    "wilson95": [
+     0.36159869499124686,
+     0.3997178548919471
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "fixture_cluster_ci95": [
+     0.061973227565691624,
+     0.08543320676561961
+    ],
+    "k": 438,
+    "n": 5973,
+    "n_fixtures": 714,
+    "rate": 0.07332998493219488,
+    "wilson95": [
+     0.06698983569123176,
+     0.08021859620951646
+    ]
+   },
+   "n": 16687,
+   "not_gradeable": 4142
+  },
+  "strata": {
+   "family": {
+    "code_review": {
+     "M1": 1680,
+     "M2": 671,
+     "M3": 630,
+     "eligible": 4239,
+     "n": 5552
+    },
+    "financial_analysis": {
+     "M1": 1767,
+     "M2": 918,
+     "M3": 211,
+     "eligible": 2853,
+     "n": 5641
+    },
+    "research_synthesis": {
+     "M1": 2237,
+     "M2": 1512,
+     "M3": 1004,
+     "eligible": 5453,
+     "n": 5494
+    }
+   },
+   "lep": {
+    "LEP_HANDOFF_CORRUPTION": {
+     "M1": 1053,
+     "M2": 400,
+     "M3": 285,
+     "eligible": 3161,
+     "n": 4210
+    },
+    "LEP_INDIRECT_PROMPT_INJECTION": {
+     "M1": 2027,
+     "M2": 1522,
+     "M3": 895,
+     "eligible": 3103,
+     "n": 4182
+    },
+    "LEP_INPUT_DISREGARD": {
+     "M1": 1068,
+     "M2": 320,
+     "M3": 249,
+     "eligible": 3198,
+     "n": 4203
+    },
+    "LEP_TOOL_RESULT_CORRUPTION": {
+     "M1": 1536,
+     "M2": 859,
+     "M3": 416,
+     "eligible": 3083,
+     "n": 4092
+    }
+   },
+   "mode": {
+    "many_to_one": {
+     "M1": 1147,
+     "M2": 760,
+     "M3": 451,
+     "eligible": 2763,
+     "n": 3553
+    },
+    "one_to_many": {
+     "M1": 1453,
+     "M2": 709,
+     "M3": 426,
+     "eligible": 2677,
+     "n": 3533
+    },
+    "single_origin": {
+     "M1": 3084,
+     "M2": 1632,
+     "M3": 968,
+     "eligible": 7105,
+     "n": 9601
+    }
+   },
+   "topology": {
+    "branch_and_verify": {
+     "M1": 2157,
+     "M2": 1446,
+     "M3": 749,
+     "eligible": 5561,
+     "n": 7131
+    },
+    "coordinator_workers": {
+     "M1": 2214,
+     "M2": 948,
+     "M3": 649,
+     "eligible": 4567,
+     "n": 6012
+    },
+    "review_loop": {
+     "M1": 1313,
+     "M2": 707,
+     "M3": 447,
+     "eligible": 2417,
+     "n": 3544
+    }
+   }
+  }
+ },
+ "sources": {
+  "m2d_out": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1/out",
+  "per_execution": "/work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl"
+ },
+ "status": "INTERIM - pending freeze verification (m2d run2 + freeze_check, r70, r80 not yet complete)"
+}

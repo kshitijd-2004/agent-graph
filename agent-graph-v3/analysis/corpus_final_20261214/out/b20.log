@@ -1,0 +1,30 @@
+0/26965 {'unchanged': 1}
+2000/26965 {'unchanged': 1952, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 23}
+4000/26965 {'unchanged': 3803, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 172}
+6000/26965 {'unchanged': 5635, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 340}
+8000/26965 {'unchanged': 7468, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 507}
+10000/26965 {'unchanged': 9300, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 675}
+12000/26965 {'unchanged': 11141, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 834}
+14000/26965 {'unchanged': 12986, 'trc_v2_recovered': 17, 'dup_resolved': 9, 'trc_v2_replaced': 989}
+16000/26965 {'unchanged': 14837, 'trc_v2_recovered': 100, 'dup_resolved': 9, 'trc_v2_replaced': 1055}
+18000/26965 {'unchanged': 16797, 'trc_v2_recovered': 138, 'dup_resolved': 9, 'trc_v2_replaced': 1055, 'pilot_sole_copy': 2}
+20000/26965 {'unchanged': 18788, 'trc_v2_recovered': 138, 'dup_resolved': 9, 'trc_v2_replaced': 1055, 'pilot_sole_copy': 7, 'superseded_pilot_duplicate': 4}
+22000/26965 {'unchanged': 20788, 'trc_v2_recovered': 138, 'dup_resolved': 9, 'trc_v2_replaced': 1055, 'pilot_sole_copy': 7, 'superseded_pilot_duplicate': 4}
+24000/26965 {'unchanged': 22680, 'trc_v2_recovered': 150, 'dup_resolved': 9, 'trc_v2_replaced': 1151, 'pilot_sole_copy': 7, 'superseded_pilot_duplicate': 4}
+26000/26965 {'unchanged': 24486, 'trc_v2_recovered': 180, 'dup_resolved': 9, 'trc_v2_replaced': 1310, 'pilot_sole_copy': 8, 'superseded_pilot_duplicate': 8}
+Traceback (most recent call last):
+  File "/u/kdhande/agent-graph/agent-graph-v3/analysis/corpus_final_20261214/b20_build_corpus.py", line 223, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/u/kdhande/agent-graph/agent-graph-v3/analysis/corpus_final_20261214/b20_build_corpus.py", line 198, in main
+    json.dump(result, open(os.path.join(FINAL, 'GATES.json'), 'w'), indent=1, sort_keys=True)
+  File "/usr/lib64/python3.11/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/usr/lib64/python3.11/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/usr/lib64/python3.11/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/usr/lib64/python3.11/json/encoder.py", line 354, in _iterencode_dict
+    items = sorted(dct.items())
+            ^^^^^^^^^^^^^^^^^^^
+TypeError: '<' not supported between instances of 'NoneType' and 'str'

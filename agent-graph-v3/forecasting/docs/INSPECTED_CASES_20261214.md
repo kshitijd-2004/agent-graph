@@ -91,5 +91,10 @@ executions; at most 178 executions (3.79% of that manifest's test set), mean 1.6
 all 45; integrity holds in all 45; all 45 remain feasible. Campaign settings are skipped until a strata table
 exists (as `make_splits` does); the same rule applies to them by construction.
 
-Final-corpus values: `analysis/corpus_final_20261214/out/ic_coverage_final.json` (generated on the final index;
-summary in that package's report).
+Final-corpus values (`analysis/corpus_final_20261214/out/ic_coverage_final.json`, sha256 `115504d3…`; final index
+`agentprop-corpus-final-20261214`, sha256 `f47ed6ce…`; train/validation labels from the frozen final M2 calls ledger
+`c5eefe8d…`): the excluded groups hold 12 fixtures and **359** executions (121 benign; 60 HC, 60 IPI, 60 ID, **58** TRC —
+three more than on the provisional index because the 180 recovered SciFact TRC executions include three in these
+groups). 45 manifests; 37 lose test executions; at most 178 executions (3.76% of that manifest's test set), mean
+1.68%; train / validation identical in all 45; integrity holds in all 45; all 45 remain feasible before and after.
+Salt unchanged; no excluded group was reassigned to train or validation.

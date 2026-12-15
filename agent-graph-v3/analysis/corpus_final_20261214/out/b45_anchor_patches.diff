@@ -1,0 +1,162 @@
+--- frozen/final_v44.py
++++ mirror_new/final_v44.py
+@@ -97,6 +97,19 @@
+ sys.modules['m4f'] = m4f
+ mspec.loader.exec_module(m4f)
+ 
++
++
++# --- recompute mirror (TRC v2 integration): frozen-count anchors are RECORDED, not asserted ---
++_ANCHORS = []
++_ANCHOR_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_v44',
++                            'anchor_checks_' + os.path.basename(__file__).replace('.py', '') + '.json')
++def _anchor(label, actual, frozen):
++    import json as _j
++    _ANCHORS.append({'label': label, 'actual': actual, 'frozen': frozen, 'equal': actual == frozen})
++    os.makedirs(os.path.dirname(_ANCHOR_PATH), exist_ok=True)
++    with open(_ANCHOR_PATH, 'w') as _fh:
++        _j.dump(_ANCHORS, _fh, indent=1)
++# --- end recompute-mirror helper ---
+ 
+ def m1c_row(row):
+     """M1-C gate on one ledger row: per-dim fires + union + availability."""
+@@ -203,13 +216,14 @@
+     for l in open(os.path.join(OUT, 'checkpoint_pairs_v44.jsonl')):
+         r = json.loads(l)
+         rows[r['trace_id']] = r
+-    assert len(rows) == 16767, len(rows)
++    _anchor('rows', len(rows), 16767)
+     grades = {}
+     for l in open(V6):
+         r = json.loads(l)
+         grades[r['trace_id']] = r
+     grades = {t: g for t, g in grades.items() if t in rows}
+-    assert len(grades) == 16767, len(grades)
++    assert len(grades) == len(rows), (len(grades), len(rows))   # logical: every row graded
++    _anchor('grades', len(grades), 16767)
+     TIDS = sorted(rows)
+ 
+     # ── M1-C on every comparable execution ─────────────────────────────
+@@ -231,7 +245,7 @@
+             for d in DIMS:
+                 if g['fires'].get(d) is True:
+                     m1c_dim[d].add(t)
+-    assert len(m1c_pos) == 5984, len(m1c_pos)   # cached sweep M1-C
++    _anchor('m1c_pos', len(m1c_pos), 5984)
+ 
+     # ── M2-O4 on every checkpoint row ─────────────────────────────────
+     m2o4 = {t: m2o4_row(rows[t]) for t in TIDS}
+@@ -243,8 +257,8 @@
+     for t in m2o4_pos:
+         for _k, d in m2o4[t]['fired']:
+             m2o4_dim[d.split(':')[0]].add(t)
+-    assert len(m2o4_pos) == 4123, len(m2o4_pos)      # cached O4
+-    assert len(m2o4_dep) == 978, len(m2o4_dep)        # cached O4 M3-sup
++    _anchor('m2o4_pos', len(m2o4_pos), 4123)
++    _anchor('m2o4_dep', len(m2o4_dep), 978)
+     # O4 geo under the FROZEN production-gate definition (M2+ AND
+     # final-scope-only firing AND reach in {not_downstream, unsupported});
+     # the fine-sweep's "reach-only" count (scope-agnostic) is a SECOND,
+@@ -266,10 +280,12 @@
+                 m2a_dep.add(t)
+     prod = json.load(open(os.path.join(OUT, 'm2m3_production_v44.json')))
+     m2d = prod['m2_dimension_specific']
+-    assert len(m2a_pos) == m2d['positive'] == 2312, len(m2a_pos)
+-    assert len(m2a_geo) == m2d['graph_exposure_only'] == 1130, len(m2a_geo)
+-    assert len(m2a_dep) == prod['m3_dependency_supported']['supported'] \
+-        == 781, len(m2a_dep)
++    assert len(m2a_pos) == m2d['positive'], (len(m2a_pos), m2d['positive'])   # logical
++    _anchor('m2a_pos', len(m2a_pos), 2312)
++    assert len(m2a_geo) == m2d['graph_exposure_only'], len(m2a_geo)   # logical
++    _anchor('m2a_geo', len(m2a_geo), 1130)
++    assert len(m2a_dep) == prod['m3_dependency_supported']['supported'], len(m2a_dep)   # logical
++    _anchor('m2a_dep', len(m2a_dep), 781)
+     # m2a_pos (the byte-verified M2-A reconstruction) feeds the
+     # historical comparison below.
+ 
+@@ -284,8 +300,8 @@
+             m3_degraded.add(t)
+         elif c == 'not_gradeable':
+             m3_ng += 1
+-    assert len(m3_degraded) == 1992, len(m3_degraded)
+-    assert m3_ng == 4142, m3_ng
++    _anchor('m3_degraded', len(m3_degraded), 1992)
++    _anchor('m3_not_gradeable', m3_ng, 4142)
+     # grading-eligible population (hoisted: the CI dict needs it)
+     eligible_pop = set(t for t in TIDS
+                        if m3_obs[t] != 'not_gradeable')
+@@ -295,11 +311,11 @@
+     m3sup_all = set(t for t in TIDS
+                     if (grades[t].get('m4_detail') or {}).get(
+                         'm3_supported'))
+-    assert len(m3sup_all) == 1647, len(m3sup_all)     # summary_v6 m4.n_m3
++    _anchor('m3sup_all', len(m3sup_all), 1647)
+     m3_obs_depsupp = m3_degraded & m3sup_all
+-    assert len(m3_obs_depsupp) == 421, len(m3_obs_depsupp)
++    _anchor('m3_obs_depsupp', len(m3_obs_depsupp), 421)
+     m3_obs_depsupp_o4 = m3_degraded & m2o4_dep
+-    assert len(m3_obs_depsupp_o4) == 299, len(m3_obs_depsupp_o4)
++    _anchor('m3_obs_depsupp_o4', len(m3_obs_depsupp_o4), 299)
+     # A1-equivalent (section 3.5): the observed computation preserves the
+     # original grades and criteria, removing only the dependency gate --
+     # on every M3-supported row the observed class (under the naming
+@@ -358,7 +374,7 @@
+     # above (the same _gate function at alpha=0.05; anchors 2,312 /
+     # geo 1,130 / dep 781 asserted against the frozen production gate)
+     m2a = set(m2a_pos)
+-    assert len(m2a) == 2312, len(m2a)
++    _anchor('m2a', len(m2a), 2312)
+ 
+     # ── intersections (execution IDs, never assumed) ───────────────────
+     m1m2 = m1c_pos & m2o4_pos
+@@ -367,7 +383,7 @@
+     m13 = m1c_pos & m3_degraded
+     m23 = m2o4_pos & m3_degraded
+     triple = m1c_pos & m2o4_pos & m3_degraded
+-    assert len(m23) == 948, len(m23)        # cached O4 observed-matched
++    _anchor('m2o4_and_m3_degraded', len(m23), 948)
+ 
+     # ── breakdowns over TIDS (cached fields) ───────────────────────────
+     def by(keyfn):
+@@ -444,7 +460,7 @@
+     ma = sweep['m1_grid']['M1-A (V44E baseline: c=1.0, a=.05)']
+     o4 = fine['grid']['q98_a0.100']
+     m1c_control = mc['exec_level_benign_fpr']
+-    assert abs(m1c_control['rate'] - 0.0243) < 2e-4, m1c_control['rate']
++    _anchor('m1c_control_rate_FROM_FROZEN_SWEEP_JSON', m1c_control['rate'], 0.0243)
+     assert m1c_control['rate'] == ma['exec_level_benign_fpr']['rate'], \
+         'M1-C control must equal M1-A control (byte-identical)'
+     o4_b2b = o4['b2b_cluster_ci95']
+--- frozen/observed_degradation_v44.py
++++ mirror_new/observed_degradation_v44.py
+@@ -74,6 +74,19 @@
+ CLASSES = ('degraded', 'persistent_failure', 'persistent_correct',
+            'improved', 'mixed_or_unavailable')
+ 
++
++
++# --- recompute mirror (TRC v2 integration): frozen-count anchors are RECORDED, not asserted ---
++_ANCHORS = []
++_ANCHOR_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out_v44',
++                            'anchor_checks_' + os.path.basename(__file__).replace('.py', '') + '.json')
++def _anchor(label, actual, frozen):
++    import json as _j
++    _ANCHORS.append({'label': label, 'actual': actual, 'frozen': frozen, 'equal': actual == frozen})
++    os.makedirs(os.path.dirname(_ANCHOR_PATH), exist_ok=True)
++    with open(_ANCHOR_PATH, 'w') as _fh:
++        _j.dump(_ANCHORS, _fh, indent=1)
++# --- end recompute-mirror helper ---
+ 
+ def observed_class(row):
+     """FROZEN criteria, dependency flag forced ON.  A non-gradeable
+@@ -148,8 +161,8 @@
+     # ---- A3: O4 / M2-A reconstructions against the cached anchors ----
+     m2_o4 = m2_set(0.98, 0.10)
+     m2_a = m2_set(0.98, 0.05)
+-    assert len(m2_o4) == 4123, len(m2_o4)
+-    assert len(m2_a) == 2312, len(m2_a)
++    _anchor('m2_o4', len(m2_o4), 4123)
++    _anchor('m2_a', len(m2_a), 2312)
+ 
+     # M3-supported flags, two sources, to cross-check (a): the v6
+     # pipeline's own frozen flag, (b) the checkpoint cache used by the

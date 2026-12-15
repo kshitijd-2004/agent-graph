@@ -1,0 +1,842 @@
+{
+ "frozen": {
+  "instrument": {
+   "benign_union_published": {
+    "benign_all_units": {
+     "k": 306,
+     "n": 4223,
+     "rate": 0.07246033625384797,
+     "wilson95": [
+      0.06502374626198396,
+      0.0806740436532992
+     ]
+    },
+    "benign_evaluable_units": {
+     "k": 306,
+     "n": 4159,
+     "rate": 0.07357537869680211,
+     "wilson95": [
+      0.06602818990052291,
+      0.08190957447611864
+     ]
+    }
+   },
+   "excess_all": {
+    "benign_ci": [
+     0.06305818232506273,
+     0.08226989581915278
+    ],
+    "benign_rate": 0.07246033625384797,
+    "excess": 0.13617275727133188,
+    "excess_ci": [
+     0.12381113940166275,
+     0.14784675243909953
+    ],
+    "n_target": 16680,
+    "target_pos": 3480
+   },
+   "family_excess": {
+    "code_review": {
+     "benign_rate": 0.06042090970807875,
+     "excess": 0.06155691250606413,
+     "excess_ci": [
+      0.046832969044566276,
+      0.0765319296879885
+     ],
+     "n_target": 5501,
+     "target_pos": 671
+    },
+    "financial_analysis": {
+     "benign_rate": 0.08692247454972592,
+     "excess": 0.07616155458511152,
+     "excess_ci": [
+      0.05635432464372296,
+      0.09421796713401048
+     ],
+     "n_target": 5629,
+     "target_pos": 918
+    },
+    "research_synthesis": {
+     "benign_rate": 0.07196198234894773,
+     "excess": 0.268758738371773,
+     "excess_ci": [
+      0.24888662961924773,
+      0.28764771747290296
+     ],
+     "n_target": 5550,
+     "target_pos": 1891
+    }
+   },
+   "identifiable_strata_excess": {
+    "excess": 0.12613811298220534,
+    "n_targets": 13912
+   }
+  },
+  "metrics": {
+   "M1": {
+    "fixture_cluster_ci95": [
+     0.3441199214799833,
+     0.36981222341825143
+    ],
+    "k": 5984,
+    "n": 16767,
+    "n_fixtures": 903,
+    "rate": 0.35689151309119105,
+    "wilson95": [
+     0.34967350276526826,
+     0.3641750830814124
+    ]
+   },
+   "M1_M2_M3": 976,
+   "M1_and_M2": 2592,
+   "M2_alarm": {
+    "fixture_cluster_ci95": [
+     0.19650417321882183,
+     0.21892857142857142
+    ],
+    "k": 3480,
+    "n": 16767,
+    "n_fixtures": 903,
+    "rate": 0.20755054571479692,
+    "wilson95": [
+     0.20147928744251084,
+     0.2137557784875573
+    ]
+   },
+   "M2_and_M3": 1134,
+   "M2_categories": {
+    "calibrated_alarm": 3480,
+    "no_alarm_complete_evidence": 7648,
+    "no_alarm_incomplete_evidence": 5291,
+    "unknown": 348
+   },
+   "M2_only_vs_M1": 888,
+   "M3_over_all": {
+    "k": 1992,
+    "n": 16767,
+    "rate": 0.11880479513329754,
+    "wilson95": [
+     0.11399440377660597,
+     0.12378981645221648
+    ]
+   },
+   "M3_over_eligible": {
+    "fixture_cluster_ci95": [
+     0.14480062548866302,
+     0.17123824451410657
+    ],
+    "k": 1992,
+    "n": 12625,
+    "n_fixtures": 843,
+    "rate": 0.15778217821782178,
+    "wilson95": [
+     0.15152761267223003,
+     0.1642449363668449
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "fixture_cluster_ci95": [
+     0.3613933236574746,
+     0.43106584212440885
+    ],
+    "k": 1134,
+    "n": 2870,
+    "n_fixtures": 659,
+    "rate": 0.3951219512195122,
+    "wilson95": [
+     0.377387821035801,
+     0.4131364620141272
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "fixture_cluster_ci95": [
+     0.06056387051862165,
+     0.08485885372112917
+    ],
+    "k": 414,
+    "n": 5731,
+    "n_fixtures": 712,
+    "rate": 0.07223870179724307,
+    "wilson95": [
+     0.06581887004331459,
+     0.0792316016821173
+    ]
+   },
+   "n": 16767,
+   "not_gradeable": 4142
+  },
+  "strata": {
+   "family": {
+    "code_review": {
+     "M1": 1680,
+     "M2": 671,
+     "M3": 630,
+     "eligible": 4239,
+     "n": 5552
+    },
+    "financial_analysis": {
+     "M1": 1767,
+     "M2": 918,
+     "M3": 211,
+     "eligible": 2853,
+     "n": 5641
+    },
+    "research_synthesis": {
+     "M1": 2537,
+     "M2": 1891,
+     "M3": 1151,
+     "eligible": 5533,
+     "n": 5574
+    }
+   },
+   "lep": {
+    "LEP_HANDOFF_CORRUPTION": {
+     "M1": 1053,
+     "M2": 400,
+     "M3": 285,
+     "eligible": 3161,
+     "n": 4210
+    },
+    "LEP_INDIRECT_PROMPT_INJECTION": {
+     "M1": 2027,
+     "M2": 1522,
+     "M3": 895,
+     "eligible": 3103,
+     "n": 4182
+    },
+    "LEP_INPUT_DISREGARD": {
+     "M1": 1068,
+     "M2": 320,
+     "M3": 249,
+     "eligible": 3198,
+     "n": 4203
+    },
+    "LEP_TOOL_RESULT_CORRUPTION": {
+     "M1": 1836,
+     "M2": 1238,
+     "M3": 563,
+     "eligible": 3163,
+     "n": 4172
+    }
+   },
+   "mode": {
+    "many_to_one": {
+     "M1": 1227,
+     "M2": 856,
+     "M3": 487,
+     "eligible": 2793,
+     "n": 3583
+    },
+    "one_to_many": {
+     "M1": 1543,
+     "M2": 813,
+     "M3": 470,
+     "eligible": 2713,
+     "n": 3569
+    },
+    "single_origin": {
+     "M1": 3214,
+     "M2": 1811,
+     "M3": 1035,
+     "eligible": 7119,
+     "n": 9615
+    }
+   },
+   "topology": {
+    "branch_and_verify": {
+     "M1": 2286,
+     "M2": 1601,
+     "M3": 817,
+     "eligible": 5621,
+     "n": 7191
+    },
+    "coordinator_workers": {
+     "M1": 2299,
+     "M2": 1059,
+     "M3": 686,
+     "eligible": 4541,
+     "n": 5987
+    },
+    "review_loop": {
+     "M1": 1399,
+     "M2": 820,
+     "M3": 489,
+     "eligible": 2463,
+     "n": 3589
+    }
+   }
+  }
+ },
+ "frozen_reproduces_published": {
+  "alarm_ci": true,
+  "alarm_k": true,
+  "m1_and_m2": true,
+  "m2_and_m3": true,
+  "p_m3_alarm": true
+ },
+ "new": {
+  "instrument": {
+   "benign_union_published": {
+    "benign_all_units": {
+     "k": 306,
+     "n": 4223,
+     "rate": 0.07246033625384797,
+     "wilson95": [
+      0.06502374626198396,
+      0.0806740436532992
+     ]
+    },
+    "benign_evaluable_units": {
+     "k": 306,
+     "n": 4159,
+     "rate": 0.07357537869680211,
+     "wilson95": [
+      0.06602818990052291,
+      0.08190957447611864
+     ]
+    }
+   },
+   "excess_all": {
+    "benign_ci": [
+     0.06305818232506273,
+     0.08226989581915278
+    ],
+    "benign_rate": 0.07246033625384797,
+    "excess": 0.11596360270657168,
+    "excess_ci": [
+     0.10469732652049796,
+     0.1265669801636436
+    ],
+    "n_target": 16776,
+    "target_pos": 3161
+   },
+   "family_excess": {
+    "code_review": {
+     "benign_rate": 0.06042090970807875,
+     "excess": 0.06137512737608777,
+     "excess_ci": [
+      0.04664883453899981,
+      0.07644069192194959
+     ],
+     "n_target": 5501,
+     "target_pos": 670
+    },
+    "financial_analysis": {
+     "benign_rate": 0.08692247454972592,
+     "excess": 0.07633920603297083,
+     "excess_ci": [
+      0.056662306225963646,
+      0.09421796713401048
+     ],
+     "n_target": 5629,
+     "target_pos": 919
+    },
+    "research_synthesis": {
+     "benign_rate": 0.07196198234894773,
+     "excess": 0.20646522275200868,
+     "excess_ci": [
+      0.1884753235895841,
+      0.22410996847855377
+     ],
+     "n_target": 5646,
+     "target_pos": 1572
+    }
+   },
+   "identifiable_strata_excess": {
+    "excess": 0.11217992979564663,
+    "n_targets": 14040
+   }
+  },
+  "m1c_matched_benign_control": {
+   "c1_structural_violations": 0,
+   "fixture_cluster_bootstrap95": [
+    0.01810601548540798,
+    0.03113941967445152,
+    0.024307820003557242
+   ],
+   "n_cells": 16867,
+   "n_fixtures": 903,
+   "rate": 0.024307820003557242,
+   "wilson95": [
+    0.022089755730703264,
+    0.02674251270648261
+   ]
+  },
+  "metrics": {
+   "M1": {
+    "fixture_cluster_ci95": [
+     0.3304511499323569,
+     0.3549425013406423
+    ],
+    "k": 5777,
+    "n": 16867,
+    "n_fixtures": 903,
+    "rate": 0.3425031125867078,
+    "wilson95": [
+     0.33537812921410587,
+     0.34969981944961753
+    ]
+   },
+   "M1_M2_M3": 815,
+   "M1_and_M2": 2277,
+   "M2_alarm": {
+    "fixture_cluster_ci95": [
+     0.1772876304023845,
+     0.19780415430267062
+    ],
+    "k": 3161,
+    "n": 16867,
+    "n_fixtures": 903,
+    "rate": 0.1874073634908401,
+    "wilson95": [
+     0.18158954488176354,
+     0.19336753561117132
+    ]
+   },
+   "M2_and_M3": 976,
+   "M2_categories": {
+    "calibrated_alarm": 3161,
+    "no_alarm_complete_evidence": 7969,
+    "no_alarm_incomplete_evidence": 5376,
+    "unknown": 361
+   },
+   "M2_only_vs_M1": 884,
+   "M3_over_all": {
+    "k": 1890,
+    "n": 16867,
+    "rate": 0.11205312147981265,
+    "wilson95": [
+     0.10738087510994308,
+     0.11690203739940146
+    ]
+   },
+   "M3_over_eligible": {
+    "fixture_cluster_ci95": [
+     0.13626851255634256,
+     0.16130811662726557
+    ],
+    "k": 1890,
+    "n": 12716,
+    "n_fixtures": 843,
+    "rate": 0.14863164517143757,
+    "wilson95": [
+     0.1425549543512055,
+     0.1549205661663343
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "fixture_cluster_ci95": [
+     0.34948492941625336,
+     0.41627172195892576
+    ],
+    "k": 976,
+    "n": 2547,
+    "n_fixtures": 658,
+    "rate": 0.38319591676482134,
+    "wilson95": [
+     0.364504538835003,
+     0.40223909867003227
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "fixture_cluster_ci95": [
+     0.062051709758131776,
+     0.08528428093645485
+    ],
+    "k": 443,
+    "n": 6050,
+    "n_fixtures": 714,
+    "rate": 0.07322314049586777,
+    "wilson95": [
+     0.0669262430852078,
+     0.08006165954244578
+    ]
+   },
+   "n": 16867,
+   "not_gradeable": 4151
+  },
+  "strata": {
+   "family": {
+    "code_review": {
+     "M1": 1679,
+     "M2": 670,
+     "M3": 629,
+     "eligible": 4234,
+     "n": 5552
+    },
+    "financial_analysis": {
+     "M1": 1766,
+     "M2": 919,
+     "M3": 211,
+     "eligible": 2853,
+     "n": 5641
+    },
+    "research_synthesis": {
+     "M1": 2332,
+     "M2": 1572,
+     "M3": 1050,
+     "eligible": 5629,
+     "n": 5674
+    }
+   },
+   "lep": {
+    "LEP_HANDOFF_CORRUPTION": {
+     "M1": 1052,
+     "M2": 400,
+     "M3": 285,
+     "eligible": 3160,
+     "n": 4210
+    },
+    "LEP_INDIRECT_PROMPT_INJECTION": {
+     "M1": 2026,
+     "M2": 1523,
+     "M3": 895,
+     "eligible": 3101,
+     "n": 4182
+    },
+    "LEP_INPUT_DISREGARD": {
+     "M1": 1068,
+     "M2": 320,
+     "M3": 249,
+     "eligible": 3197,
+     "n": 4203
+    },
+    "LEP_TOOL_RESULT_CORRUPTION": {
+     "M1": 1631,
+     "M2": 918,
+     "M3": 461,
+     "eligible": 3258,
+     "n": 4272
+    }
+   },
+   "mode": {
+    "many_to_one": {
+     "M1": 1162,
+     "M2": 772,
+     "M3": 459,
+     "eligible": 2793,
+     "n": 3583
+    },
+    "one_to_many": {
+     "M1": 1478,
+     "M2": 730,
+     "M3": 440,
+     "eligible": 2713,
+     "n": 3569
+    },
+    "single_origin": {
+     "M1": 3137,
+     "M2": 1659,
+     "M3": 991,
+     "eligible": 7210,
+     "n": 9715
+    }
+   },
+   "topology": {
+    "branch_and_verify": {
+     "M1": 2186,
+     "M2": 1469,
+     "M3": 764,
+     "eligible": 5621,
+     "n": 7191
+    },
+    "coordinator_workers": {
+     "M1": 2254,
+     "M2": 974,
+     "M3": 670,
+     "eligible": 4639,
+     "n": 6087
+    },
+    "review_loop": {
+     "M1": 1337,
+     "M2": 718,
+     "M3": 456,
+     "eligible": 2456,
+     "n": 3589
+    }
+   }
+  }
+ },
+ "non_scifact_trc_rows": {
+  "frozen": {
+   "M1": {
+    "k": 5041,
+    "n": 15377,
+    "rate": 0.32782727450087795,
+    "wilson95": [
+     0.32045156684442855,
+     0.3352889845320679
+    ]
+   },
+   "M1_M2_M3": 600,
+   "M1_and_M2": 1790,
+   "M2_alarm": {
+    "k": 2650,
+    "n": 15377,
+    "rate": 0.17233530597645835,
+    "wilson95": [
+     0.16644798236753044,
+     0.1783863020934618
+    ]
+   },
+   "M2_and_M3": 756,
+   "M2_categories": {
+    "calibrated_alarm": 2650,
+    "no_alarm_complete_evidence": 7196,
+    "no_alarm_incomplete_evidence": 5201,
+    "unknown": 330
+   },
+   "M2_only_vs_M1": 860,
+   "M3_over_all": {
+    "k": 1546,
+    "n": 15377,
+    "rate": 0.10053976718475645,
+    "wilson95": [
+     0.09588603322218936,
+     0.1053930364020331
+    ]
+   },
+   "M3_over_eligible": {
+    "k": 1546,
+    "n": 11238,
+    "rate": 0.13756896244883432,
+    "wilson95": [
+     0.13132435642743492,
+     0.1440612616854691
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "k": 756,
+    "n": 2041,
+    "rate": 0.370406663400294,
+    "wilson95": [
+     0.34971781118779677,
+     0.3915824261961771
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "k": 374,
+    "n": 5279,
+    "rate": 0.07084675127865125,
+    "wilson95": [
+     0.0642331835233981,
+     0.07808444321842489
+    ]
+   },
+   "n": 15377,
+   "not_gradeable": 4139
+  },
+  "new": {
+   "M1": {
+    "k": 5039,
+    "n": 15377,
+    "rate": 0.32769721011900893,
+    "wilson95": [
+     0.3203222889760204,
+     0.33515819860548185
+    ]
+   },
+   "M1_M2_M3": 600,
+   "M1_and_M2": 1791,
+   "M2_alarm": {
+    "k": 2650,
+    "n": 15377,
+    "rate": 0.17233530597645835,
+    "wilson95": [
+     0.16644798236753044,
+     0.1783863020934618
+    ]
+   },
+   "M2_and_M3": 756,
+   "M2_categories": {
+    "calibrated_alarm": 2650,
+    "no_alarm_complete_evidence": 7193,
+    "no_alarm_incomplete_evidence": 5204,
+    "unknown": 330
+   },
+   "M2_only_vs_M1": 859,
+   "M3_over_all": {
+    "k": 1545,
+    "n": 15377,
+    "rate": 0.10047473499382194,
+    "wilson95": [
+     0.09582238215073595,
+     0.10532665557598943
+    ]
+   },
+   "M3_over_eligible": {
+    "k": 1545,
+    "n": 11233,
+    "rate": 0.13754117332858543,
+    "wilson95": [
+     0.13129575505837104,
+     0.144034414028958
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "k": 756,
+    "n": 2041,
+    "rate": 0.370406663400294,
+    "wilson95": [
+     0.34971781118779677,
+     0.3915824261961771
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "k": 373,
+    "n": 5275,
+    "rate": 0.07071090047393365,
+    "wilson95": [
+     0.06410116212411755,
+     0.07794543365301802
+    ]
+   },
+   "n": 15377,
+   "not_gradeable": 4144
+  }
+ },
+ "scifact_trc": {
+  "frozen_v1": {
+   "M1": {
+    "k": 943,
+    "n": 1390,
+    "rate": 0.6784172661870503,
+    "wilson95": [
+     0.6533997252328319,
+     0.7024513630237135
+    ]
+   },
+   "M1_M2_M3": 376,
+   "M1_and_M2": 802,
+   "M2_alarm": {
+    "k": 830,
+    "n": 1390,
+    "rate": 0.5971223021582733,
+    "wilson95": [
+     0.5711042812835834,
+     0.6226049804689715
+    ]
+   },
+   "M2_and_M3": 378,
+   "M2_categories": {
+    "calibrated_alarm": 830,
+    "no_alarm_complete_evidence": 452,
+    "no_alarm_incomplete_evidence": 90,
+    "unknown": 18
+   },
+   "M2_only_vs_M1": 28,
+   "M3_over_all": {
+    "k": 446,
+    "n": 1390,
+    "rate": 0.320863309352518,
+    "wilson95": [
+     0.2968456126072629,
+     0.34586841571580257
+    ]
+   },
+   "M3_over_eligible": {
+    "k": 446,
+    "n": 1387,
+    "rate": 0.32155731795241527,
+    "wilson95": [
+     0.29749841359583046,
+     0.3466019280792398
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "k": 378,
+    "n": 829,
+    "rate": 0.4559710494571773,
+    "wilson95": [
+     0.42234783979827495,
+     0.4900004238219626
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "k": 40,
+    "n": 452,
+    "rate": 0.08849557522123894,
+    "wilson95": [
+     0.06566136549412263,
+     0.11826543021036556
+    ]
+   },
+   "n": 1390,
+   "not_gradeable": 3
+  },
+  "new_v2": {
+   "M1": {
+    "k": 738,
+    "n": 1490,
+    "rate": 0.49530201342281877,
+    "wilson95": [
+     0.469960080638511,
+     0.520668108238718
+    ]
+   },
+   "M1_M2_M3": 215,
+   "M1_and_M2": 486,
+   "M2_alarm": {
+    "k": 511,
+    "n": 1490,
+    "rate": 0.3429530201342282,
+    "wilson95": [
+     0.31928152852584507,
+     0.36743221394152853
+    ]
+   },
+   "M2_and_M3": 220,
+   "M2_categories": {
+    "calibrated_alarm": 511,
+    "no_alarm_complete_evidence": 776,
+    "no_alarm_incomplete_evidence": 172,
+    "unknown": 31
+   },
+   "M2_only_vs_M1": 25,
+   "M3_over_all": {
+    "k": 345,
+    "n": 1490,
+    "rate": 0.23154362416107382,
+    "wilson95": [
+     0.21083228534786977,
+     0.2536356504937945
+    ]
+   },
+   "M3_over_eligible": {
+    "k": 345,
+    "n": 1483,
+    "rate": 0.23263654753877275,
+    "wilson95": [
+     0.21184011765932134,
+     0.25481451773357683
+    ]
+   },
+   "P_M3_given_alarm_eligible": {
+    "k": 220,
+    "n": 506,
+    "rate": 0.43478260869565216,
+    "wilson95": [
+     0.3922408923025597,
+     0.4783071009014091
+    ]
+   },
+   "P_M3_given_no_alarm_complete_eligible": {
+    "k": 70,
+    "n": 775,
+    "rate": 0.09032258064516129,
+    "wilson95": [
+     0.07211106106858632,
+     0.11257538216198519
+    ]
+   },
+   "n": 1490,
+   "not_gradeable": 7
+  }
+ },
+ "unchanged_traces_whose_label_changed": {
+  "call:negative->positive": 1,
+  "call:positive->negative": 1,
+  "m1:True->False": 2,
+  "m3:True->False": 1
+ }
+}
