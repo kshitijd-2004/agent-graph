@@ -6,14 +6,14 @@ Generated 2026-12-14 by `forecasting/scripts/audit_manifest.py` (`python -m fore
 
 ## 1. Repository state
 
-* git HEAD: `2ee3261261495ad069165c16ebacd9e4b2e492fa` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
+* git HEAD: `d31ed7d650127b1c4be9ce426bde28f6ca4793a3` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
 * See package_tracked_files; uncommitted changes are identified by the per-file hashes.
-* files: 209; tree sha256 `b55252f809d1ecefdbb6738e29ff98dee90648ea24ba6d18b728f0afba16b042` (sha256 over "path\0sha256\n" of every listed file, in path order)
+* files: 209; tree sha256 `f9aa20ceb023db432cdb26e79e98a7ba8747cc2a050c978bef6ec44c70aa58ad` (sha256 over "path\0sha256\n" of every listed file, in path order)
 
 | role | files | lines | bytes |
 |---|---|---|---|
 | config | 35 | 1205 | 67707 |
-| doc | 28 | 8141 | 615233 |
+| doc | 28 | 8174 | 617524 |
 | slurm | 24 | 1343 | 75044 |
 | source | 81 | 21552 | 1146226 |
 | test | 41 | 10513 | 551752 |
@@ -876,12 +876,12 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/INSPECTED_CASES_20261214.md | doc | 95 | 6660 | 4635060be9f0c8028d95bde6d63d427d48954013bb0c0e448fa901068faeeee1 |
 | docs/LABELS.md | doc | 858 | 60416 | 7cce62bcd46517c0555df4c24c8ef09808b5bb25cd704207c83219f6da6c27ca |
 | docs/LEAKAGE_AUDIT.md | doc | 151 | 17310 | 5b6de8034bbee1653d8ef6e426b8ee020a4dbe70893a5b469e1684b6132cc1d5 |
-| docs/M2_AUTOMATED_VALIDATION_20261214.md | doc | 210 | 15916 | d963ccbfedcdad26a188be34c0637ad779a2b947c781bcfeaee87185e1fe956a |
+| docs/M2_AUTOMATED_VALIDATION_20261214.md | doc | 231 | 17124 | 9366178b278efad9a99ff896a692388a84918a7d21fb29929405d7782e68fea5 |
 | docs/MANUSCRIPT_CORRECTIONS.md | doc | 121 | 8337 | 7b890eeb613cee5d56bd6c8a82a8a6baab4e243d2ef679a6f5996a6ec0c9d431 |
 | docs/OBSERVATION_MODEL.md | doc | 134 | 7963 | a9c3beb549b0fd13c9587bb5ac42f3e69b5a5cd42c03f68a59076d13a2c7ce72 |
 | docs/PILOT.md | doc | 272 | 20416 | e6403fd345db0dbc34ee07349cd468738793994226bd3c373bd0c57f5da6ffbb |
 | docs/PILOT_RESULTS_20261213.md | doc | 114 | 8183 | 1a8199790885d8561fe01f26eb44d1528d4ed6a8ff806af38b634dabade0d26c |
-| docs/PREREGISTRATION.md | doc | 328 | 19103 | 4d172f614f57a4ef5189ead584bc8bbfb543e85e5b69ff5a80444787de9a7204 |
+| docs/PREREGISTRATION.md | doc | 340 | 20186 | 8ba60e70416a36cd07586a0589acf3a64e0a121c079e32bc7cee0b36350ac1ab |
 | docs/PROPHUNTER_SPEC.md | doc | 469 | 30004 | 815ac9daeec88b3345cb09a35ed42fd1668d8968998ec21405e6104f3bf6d016 |
 | docs/READINESS.md | doc | 414 | 32334 | 1fe2430cd845e0c9883639a56a3b7342a511a6c754878523a2ee479ad6b7ff3e |
 | docs/READINESS_REPORT_20261214.md | doc | 414 | 29060 | 376279a2b85951b4890c349b3b95b44f472838005a8945ebf304216cbc572e68 |

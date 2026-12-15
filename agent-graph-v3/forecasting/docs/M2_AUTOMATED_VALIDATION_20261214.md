@@ -1,6 +1,27 @@
 # Automated, model-assisted validation of the M2 instrument: recommendation (2026-12-14)
 
-**Status: RECOMMENDATION, awaiting the author's approval. Nothing here has been run.**
+**Status: APPROVED with modifications (2026-12-14) and implemented as tooling. Nothing has been adjudicated.**
+
+The author's modifications:
+* two reader families only (gpt-oss-120b, Gemma-4-31B);
+* M2 itself in the known-answer evaluation (K4: required, no longer optional);
+* mutations independent of M2's parser rules, covering semantic, paraphrase, negation, omission, numerical,
+  quotation versus endorsement and surface-only changes;
+* omissions M2 does not target distinguished from measurement failures;
+* everything frozen before real adjudication;
+* disagreements reported, not resolved;
+* no tuning of M2 on the validation sample.
+
+The binding version is the pre-specified plan
+`analysis/behavioral_divergence_final/m2_automated_validation_20261214/ANALYSIS_PLAN.md`, with its constants in
+`mav/plan.py`. It supersedes this recommendation wherever the two differ. In particular:
+* §1 is rebuilt as eight trace-level categories with truth and M2 scope fixed in advance, plus reference-support and
+  visibility eligibility;
+* qualification is one-shot on a cluster-disjoint k1_qual subset;
+* the gates are paired on the source reading;
+* escalation triggers E1–E5 come with a pause / continue recommendation rule.
+
+The text below is the original recommendation, kept for the record.
 
 The author decided on 2026-12-14 that no human-rater validation will be conducted, and that human validation no longer
 blocks forecasting training.

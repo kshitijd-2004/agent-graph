@@ -121,6 +121,18 @@ AUROC = Σ_c Σ_{a ∈ A_c, b ∈ B_c} [s_a > s_b + ½·1(s_a = s_b)] / Σ_c |A_
 - Alarm rows removed by evidence.
 - Expected single-method 95% CI half-width at test scale: about 0.03–0.036 (validation-scale simulation).
 
+**Two settings, two questions (approved 2026-12-14; reported in separately labelled tables, never pooled).**
+
+| | primary: retrospective, evidence-free | sensitivity: deployable, prospective landmarks |
+|---|---|---|
+| question | does the method rank executions that will alarm **before** the scored divergence is observable in the prefix? | how would a monitor deployed at the k-th handoff rank executions? |
+| row rule | handoff landmarks, with rows at or after the M2 evidence onset (t2) **removed with hindsight** | the k-th `agent_handoff` event, standard at-risk set, **no** evidence exclusion |
+| available at prediction time | no: the exclusion uses each execution's future M2 evidence | yes: one rule for both classes, no lookahead |
+| supports claims about | forecasting ahead of observable divergence (confirmatory, Holm) | deployment-time ranking, including recognition of already-visible divergence (descriptive) |
+
+A forecasting claim rests only on the primary column. A deployability claim rests only on the prospective column, and
+is never described as forecasting.
+
 **Sensitivities (secondary, reported, never selected on).**
 - **Prospectively identifiable landmarks** (approved 2026-12-14; `endpoint.PROSPECTIVE`).
   - Rows a deployed monitor could identify at prediction time, by one rule for both classes: the k-th
