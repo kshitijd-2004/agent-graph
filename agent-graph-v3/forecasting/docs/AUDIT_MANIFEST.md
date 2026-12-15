@@ -1,20 +1,20 @@
 # Implementation audit manifest — AgentProp forecasting
 
-Generated 2026-12-14 by `forecasting/scripts/audit_manifest.py` (`python -m forecasting.scripts.audit_manifest`). Machine-readable version: `docs/AUDIT_MANIFEST.json` (same content). Every entry below is extracted from the tree at generation time; re-run the generator after any change, and `--check` to detect changed files.
+Generated 2026-12-15 by `forecasting/scripts/audit_manifest.py` (`python -m forecasting.scripts.audit_manifest`). Machine-readable version: `docs/AUDIT_MANIFEST.json` (same content). Every entry below is extracted from the tree at generation time; re-run the generator after any change, and `--check` to detect changed files.
 
 **Scope.** implementation and lightweight verification only; no model trained, no results exist.
 
 ## 1. Repository state
 
-* git HEAD: `7eaf1f04710d9c8b3123ac0e90146824ac92994d` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
+* git HEAD: `6a9bffb900d440a8a7c9d8322a3b65b8b6bdaab0` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
 * See package_tracked_files; uncommitted changes are identified by the per-file hashes.
-* files: 211; tree sha256 `e62d24b11c58a779b59fb2497f5fb73f339c3bb42ef2d98e5f62a9d29b08ddd9` (sha256 over "path\0sha256\n" of every listed file, in path order)
+* files: 211; tree sha256 `c3ad286bd8a2815b953edc926e30c547ce3fcbdd19dfff69bff286941bfdc9d4` (sha256 over "path\0sha256\n" of every listed file, in path order)
 
 | role | files | lines | bytes |
 |---|---|---|---|
-| config | 36 | 1245 | 70731 |
-| doc | 28 | 8174 | 617524 |
-| slurm | 25 | 1466 | 84127 |
+| config | 36 | 1245 | 70765 |
+| doc | 28 | 8179 | 618152 |
+| slurm | 25 | 1467 | 84244 |
 | source | 81 | 21554 | 1146544 |
 | test | 41 | 10514 | 551822 |
 
@@ -821,7 +821,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | configs/content/hashing.yaml | config | 4 | 124 | b7cdd4b2e44f6c01b6d0370a5a20f267052807e156011f1b39d41e1bc3438e57 |
 | configs/content/null.yaml | config | 3 | 88 | ccaed36cc88d3d58e36f372f7d8f449de670e11b32d2f3548ce57fd9d08729ba |
 | configs/content/qwen3_cached.yaml | config | 10 | 606 | 37349e435ec4f256164d76126c7a2071d574ebda7e791db6404dadf0562a5d79 |
-| configs/data.yaml | config | 209 | 16381 | 8fd3bf54441dd956431c1e6f9bf948a7763fc310ab93c558d1ea004abec83c4c |
+| configs/data.yaml | config | 209 | 16415 | 682eb7e98d1253bfa1f21f85df7bd971552b72ab943375b6621eb75c5a2e9ccf |
 | configs/dygformer.yaml | config | 75 | 3845 | b49dedc5e9303535f28a2b6d064881cd3305e33cc78bb990f3d66d2bb76d9c2c |
 | configs/embed/dryrun_dummy.yaml | config | 14 | 641 | 35c595c51017bd090fab2ce9d47cbbe2f8c80ff08589178aad069f7ea4e0f406 |
 | configs/embed/gte_modernbert_base.yaml | config | 21 | 1335 | ee4dfe2f193b054026a66e61dc16af2e4e098133dca0edec91a6366eba6bb339 |
@@ -875,7 +875,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/EXPERIMENTS.md | doc | 249 | 16546 | 4df6f313b1d4c217cdca7bfae81eed5a536f85303c9dd5f73172a80b41c8936e |
 | docs/FIDELITY.md | doc | 171 | 20504 | c2bc3742e9abe49170915acbb0665fce26e482a377b0675bf64fa9c485fb75ec |
 | docs/GRAPH.md | doc | 150 | 10254 | 04b87b2d1e64e65c63792dd94a7c2e22f4cf87a6733dbaa3ff69a9fbc24afb78 |
-| docs/INSPECTED_CASES_20261214.md | doc | 95 | 6660 | 4635060be9f0c8028d95bde6d63d427d48954013bb0c0e448fa901068faeeee1 |
+| docs/INSPECTED_CASES_20261214.md | doc | 100 | 7288 | fb93b3cca412d1d9133af64d7e9febdeb0b53da4c919dd2f420769acbaa14b01 |
 | docs/LABELS.md | doc | 858 | 60416 | 7cce62bcd46517c0555df4c24c8ef09808b5bb25cd704207c83219f6da6c27ca |
 | docs/LEAKAGE_AUDIT.md | doc | 151 | 17310 | 5b6de8034bbee1653d8ef6e426b8ee020a4dbe70893a5b469e1684b6132cc1d5 |
 | docs/M2_AUTOMATED_VALIDATION_20261214.md | doc | 231 | 17124 | 9366178b278efad9a99ff896a692388a84918a7d21fb29929405d7782e68fea5 |
@@ -961,7 +961,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | slurm/eval.sbatch | slurm | 26 | 1145 | eee71b347a7f79cda367d00723c23307ad72bdf2aea71f9129bd384cadaf380e |
 | slurm/export_benign_pseudotargets.sbatch | slurm | 41 | 2336 | 06da2c15396715d54a576be4d3b47864a1e84f278ab1c14359f47e9048f588d1 |
 | slurm/export_benign_pseudotargets_interactive.sbatch | slurm | 36 | 1908 | 81607218657151d9eb9bcf486e9eee6f9446f6ec1d58c2632944ae92aea4f525 |
-| slurm/final_login_chain.sh | slurm | 123 | 9083 | f9eabdcff2b41b290a8b85cea671786dac2da9f657f4ec9d43a3b3db4a1d3083 |
+| slurm/final_login_chain.sh | slurm | 124 | 9200 | d5b9e98dfca07938f1d78d710ffc2a8a8b298b9333989817d8c0469895b646b1 |
 | slurm/hpo_array.sbatch | slurm | 61 | 3142 | 3b535961f4005fc757ef97e3130afdccc4509817794e0e934f9566505540d0d6 |
 | slurm/hpo_interactive.sbatch | slurm | 49 | 2285 | cb4b86a1de57f1de7ac0baeb09b37e22e1df1fc08aa24a16de312f09adac36c1 |
 | slurm/launch.sh | slurm | 135 | 9512 | 72d3a7879613a65052eea87fad71b14766759f60de847d62a854cee383dba63b |
