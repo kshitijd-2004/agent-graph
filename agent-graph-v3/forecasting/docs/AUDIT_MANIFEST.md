@@ -6,14 +6,14 @@ Generated 2026-12-15 by `forecasting/scripts/audit_manifest.py` (`python -m fore
 
 ## 1. Repository state
 
-* git HEAD: `6a9bffb900d440a8a7c9d8322a3b65b8b6bdaab0` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
+* git HEAD: `7cf2f9db71b14fe95b8a27c7271e15608aa5cf9c` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
 * See package_tracked_files; uncommitted changes are identified by the per-file hashes.
-* files: 211; tree sha256 `c3ad286bd8a2815b953edc926e30c547ce3fcbdd19dfff69bff286941bfdc9d4` (sha256 over "path\0sha256\n" of every listed file, in path order)
+* files: 212; tree sha256 `f9bfe86596327356082decc1c30c2e7cbfbf9032d80f7eb33fae73b1d8b5e5bd` (sha256 over "path\0sha256\n" of every listed file, in path order)
 
 | role | files | lines | bytes |
 |---|---|---|---|
 | config | 36 | 1245 | 70765 |
-| doc | 28 | 8179 | 618152 |
+| doc | 29 | 8498 | 636843 |
 | slurm | 25 | 1467 | 84244 |
 | source | 81 | 21554 | 1146544 |
 | test | 41 | 10514 | 551822 |
@@ -805,6 +805,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/PROPHUNTER_SPEC.md | PropHunter: specification | 1. Inputs and graph representation  [HET]; 2. Memory  [TGN]; 4. Temporal embedding  [TGN]; 5. Readout and objective  [FORECAST]; 6. Event-processing order (re-derived) and prefix safety; 7. Execution-local memory and batching; 8. Complexity and measured cost; 9. Ablations; 10. Component provenance; 11. Decision on a vanilla-TGN control; 12. Hyperparameters, HPO and size; 13. Verification; 14. Limitations, open points, requested changes |
 | docs/READINESS.md | Implementation readiness report — AgentProp forecasting framework | Status 2026-12-14 (supersedes everything below where they differ); Status 2026-12-13 (supersedes §0 and §4 where they differ); 0. Bottom line; 1. Approved decisions and requirements: how each is implemented; 2. Findings that affect interpretation (provisional data; no model results); 3. Decisions; 4. Remaining blockers (in order; commands in `docs/EXPERIMENTS.md`); 5. Implemented but untested, or only partially verified; 6. Verification summary; 7. Environment |
 | docs/READINESS_REPORT_20261214.md | Consolidated readiness report before full training (B8): 2026-12-14 | 12 (first). Assessment: are we ready for full training?; 1. Final decisions and every deviation from DECISIONS_20261214.md; 2. Implementation changes and test results; 3. Final corpus and measurement-label status; 4. Split integrity and contamination; 5. M2 validation and calibration status; 6. Primary endpoint and statistical analysis plan; 7. Baselines, diagnostics and exact ablation specifications; 8. Updated experiment matrix; 9. GPU packing, OOM mitigation and GPU validation; 10. Remaining methodological risks, limitations and blockers; 11. Identifiers |
+| docs/READINESS_REPORT_FINAL_20261214.md | Final readiness report before full training (B8): 2026-12-14, post-freeze | 1. Assessment; 2. What ran where (cluster policy); 3. Frozen artifacts and hashes; 4. Final dataset statistics; 5. Integrity checks; 6. Known-answer validation (K1/K4); 7. Estimated B8 compute budget; 8. Binding pre-registration; 9. Operational fixes and deviations (no methodological change); 10. Decisions for you |
 | docs/REFERENCES.md | AgentProp forecasting: references, pinned revisions, licensing | 1. Papers; 2. Official code and pinned revisions; 3. Software register (as installed); 4. Discrepancies and corrections; 5. Manuscript bibliography audit (read-only); 6. Not verified; 7. Audit-preparation checks (2026-12-02); Content encoders |
 | docs/SPLITS.md | Splits | Unit of assignment; Assignment; Settings; Manifest format; Interaction with label calibration; 2026-12-14 changes (approved D-d, D-i, N4; author sections 5 and 12) |
 | README.md | AgentProp forecasting framework | Methods; Layout; Documents; Tests (login-node safe); The one contract every method obeys |
@@ -887,6 +888,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/PROPHUNTER_SPEC.md | doc | 469 | 30004 | 815ac9daeec88b3345cb09a35ed42fd1668d8968998ec21405e6104f3bf6d016 |
 | docs/READINESS.md | doc | 414 | 32334 | 1fe2430cd845e0c9883639a56a3b7342a511a6c754878523a2ee479ad6b7ff3e |
 | docs/READINESS_REPORT_20261214.md | doc | 414 | 29060 | 376279a2b85951b4890c349b3b95b44f472838005a8945ebf304216cbc572e68 |
+| docs/READINESS_REPORT_FINAL_20261214.md | doc | 319 | 18691 | 6dd3dab9701114ed8ea9685fada8dfae377b79f6e0f47d51886ed4755eb1e3ff |
 | docs/REFERENCES.md | doc | 202 | 27837 | d737976ea0326c52767422aa5bbcace9d1bc601a0e7a54bdf4fa89d6b81bb2f4 |
 | docs/SPLITS.md | doc | 123 | 9989 | f149af2077cd518e6f43c3becd5434143c31a02e6312eb798ad8e13db87329c6 |
 | env/ENVIRONMENT.md | doc | 108 | 6927 | 9d2ee5db826d6749488b369d811ffeac7a40ab2f875cc0182799f85a8277f325 |
