@@ -1,0 +1,532 @@
+{
+ "arms": {
+  "A->B": "one change (file scope).",
+  "B->I1": "declared a bridge: evidence, comparator, calibration and alpha all change.",
+  "C->D": "one change (grounding units).",
+  "D->E": "bundles four changes: coherence rule (consensus count -> min over references of pairwise count), missing-evidence intervals, numeric equivalence (0.5% relative -> rounding interval), and speech-act sensitivity (the legacy canonical form drops the act).",
+  "E->F": "bundles three changes: reference pair and eligibility mask (frozen references and frozen usable keys -> early shape-matched pair and prefix-local keys), pseudo-target construction, and pool granularity.",
+  "E->F_decomposition_from_recorded_designs": {
+   "E (frozen refs/mask, global pool)": 422,
+   "F_family": 912,
+   "F_family_topology": 768,
+   "F_global (early refs/mask, global pool)": 569,
+   "F_template": 758
+  },
+  "I1->C": "evidence representation AND the treatment of non-applicable dimensions change (I1 counts a non-final decision/outcome dimension as unknown; C..F exclude it from the OR)."
+ },
+ "engine_parity": {
+  "F_calls_compared": 16680,
+  "F_calls_identical": 16680,
+  "bounded": {
+   "identical": true,
+   "mine": [
+    724,
+    12742,
+    3214,
+    85,
+    4243
+   ],
+   "recorded": [
+    724,
+    12742,
+    3214,
+    85,
+    4243
+   ]
+  },
+  "contra": {
+   "identical": true,
+   "mine": [
+    1018,
+    12390,
+    3272,
+    73,
+    4243
+   ],
+   "recorded": [
+    1018,
+    12390,
+    3272,
+    73,
+    4243
+   ]
+  },
+  "pair_differential_test": {
+   "mismatches": 0,
+   "pairs": 34334
+  },
+  "targets_without_early_reference_pair": 87
+ },
+ "gates": {
+  "G1_prefix_invariance": {
+   "corpus_exposure": {
+    "traces": 26965,
+    "traces_ending_with_handoff_or_transition": 0,
+    "traces_with_events_after_final_response": 0,
+    "traces_with_reused_tool_call_id": 0
+   },
+   "gate_as_run": "appends a write call/result, a corrupted handoff and a transition to 300 traces; never a final response",
+   "probe_append_second_final_response": {
+    "final_checkpoint_changed": 60,
+    "handoff_checkpoints_changed": 0,
+    "reading": "the key `final` is bound to the LAST final_response of the event list, so the view under that key is not prefix-invariant; every handoff checkpoint is.  The repaired unit test skips the `final` key for exactly this reason.",
+    "traces": 60
+   },
+   "verdict": "holds on the corpus: no trace has a second final response, events after it, a trailing handoff, or a reused tool_call_id (first-call-wins pairing would otherwise leave later writes pending).  The gate does not establish the property for those shapes."
+  },
+  "G2_reference_permutation": {
+   "gate_as_run": "1,500 legacy-design target rows; no benign rows, no early-design rows",
+   "rows_recomputed_with_references_reversed": 30114,
+   "statistic_mismatches": 0
+  },
+  "G5_artifact_versions": {
+   "of_which_a_case_or_prefix_variant_was_written": 0,
+   "of_which_a_file_with_the_same_basename_was_written_elsewhere": 0,
+   "of_which_name_a_declared_or_previously_read_input_file": 7104,
+   "reading": "parity with the audit shows two implementations of the same path rule agree; this probe checks the rule itself",
+   "unresolved_final_submission_pointers": 7295
+  },
+  "G7_missing_is_not_agreement": {
+   "dropped_unavailable_slots": {
+    "F_negatives": 12671,
+    "by_family:code_review:n": 2282,
+    "by_family:code_review:with_na": 1164,
+    "by_family:financial_analysis:n": 5404,
+    "by_family:financial_analysis:with_na": 3040,
+    "by_family:research_synthesis:n": 4985,
+    "by_family:research_synthesis:with_na": 883,
+    "negatives_with_a_dropped_unavailable_slot": 5087
+   },
+   "gate_as_run": "a negative is flagged only if a required dimension has an infinite upper bound, which happens only when EVERY slot of a pair is unavailable; \"resting on joint silence\" is tested for all dimensions simultaneously",
+   "joint_silence": {
+    "all_dimensions_rest_only_on_joint_silence": 0,
+    "dimension:assertions": 1740,
+    "dimension:decisions": 663,
+    "negatives": 12671,
+    "negatives_with_a_dimension_resting_only_on_joint_silence": 1871
+   },
+   "structurally_powerless_negative_tests": {
+    "code|actions": {
+     "dead": 0,
+     "n": 5501,
+     "share": 0.0
+    },
+    "code|assertions": {
+     "dead": 5482,
+     "n": 5501,
+     "share": 0.996546082530449
+    },
+    "code|decisions": {
+     "dead": 5482,
+     "n": 5501,
+     "share": 0.996546082530449
+    },
+    "code|outcomes": {
+     "dead": 0,
+     "n": 4165,
+     "share": 0.0
+    },
+    "fin|actions": {
+     "dead": 0,
+     "n": 5629,
+     "share": 0.0
+    },
+    "fin|assertions": {
+     "dead": 0,
+     "n": 5629,
+     "share": 0.0
+    },
+    "fin|decisions": {
+     "dead": 0,
+     "n": 5629,
+     "share": 0.0
+    },
+    "fin|outcomes": {
+     "dead": 0,
+     "n": 4405,
+     "share": 0.0
+    },
+    "res|actions": {
+     "dead": 0,
+     "n": 5550,
+     "share": 0.0
+    },
+    "res|assertions": {
+     "dead": 0,
+     "n": 5550,
+     "share": 0.0
+    },
+    "res|decisions": {
+     "dead": 1962,
+     "n": 5550,
+     "share": 0.3535135135135135
+    },
+    "res|outcomes": {
+     "dead": 0,
+     "n": 4354,
+     "share": 0.0
+    }
+   },
+   "verdict": "not established at unit level: unavailable (na) slots are skipped inside a pair whenever any other slot is comparable or jointly silent, so they are scored as non-discrepant"
+  },
+  "G8_related_fixture_leakage": {
+   "clusters": 860,
+   "code_repositories": 12,
+   "code_repositories_spanning_several_clusters": 10,
+   "financial_companies": 123,
+   "financial_companies_spanning_several_clusters": 91,
+   "fixtures": 903,
+   "reading": "the gate verifies the implemented cluster key (same company-year filing, shared paper, same issue).  Fixtures of the same company in different years, or of the same repository, sit in different clusters and can fall on both sides of the cross-fit."
+  },
+  "G9_support_and_compatibility": {
+   "compatibility_campaign": {
+    "contra": {
+     "campaign": {
+      "fisher_p_benign_rates_differ": 8.103776092156782e-05,
+      "mixed_month": {
+       "benign_n": 621,
+       "benign_pos": 21,
+       "benign_rate": 0.033816425120772944,
+       "benign_wilson95": [
+        0.022222749309858316,
+        0.05114219507678602
+       ],
+       "target_n": 5717,
+       "target_pos": 352,
+       "target_rate": 0.06157075389190135
+      },
+      "same_month": {
+       "benign_n": 3622,
+       "benign_pos": 40,
+       "benign_rate": 0.011043622308117063,
+       "benign_wilson95": [
+        0.00812079853240965,
+        0.015002512244439412
+       ],
+       "target_n": 10963,
+       "target_pos": 626,
+       "target_rate": 0.05710115844203229
+      }
+     },
+     "target_shape_matched": {
+      "False": {
+       "benign_n": 1115,
+       "benign_pos": 12,
+       "benign_rate": 0.010762331838565023,
+       "benign_wilson95": [
+        0.006167096806522763,
+        0.018717089116596353
+       ],
+       "target_n": 1217,
+       "target_pos": 10,
+       "target_rate": 0.008216926869350863
+      },
+      "True": {
+       "benign_n": 3128,
+       "benign_pos": 49,
+       "benign_rate": 0.015664961636828643,
+       "benign_wilson95": [
+        0.011869700140983985,
+        0.020648375955267098
+       ],
+       "target_n": 15463,
+       "target_pos": 968,
+       "target_rate": 0.06260104766216129
+      },
+      "fisher_p_benign_rates_differ": 0.3045353412799256
+     },
+     "workflow_and_admission_identical": {
+      "False": {
+       "benign_n": 621,
+       "benign_pos": 8,
+       "benign_rate": 0.01288244766505636,
+       "benign_wilson95": [
+        0.006541877818191176,
+        0.025212511394105595
+       ],
+       "target_n": 2141,
+       "target_pos": 153,
+       "target_rate": 0.07146193367585241
+      },
+      "True": {
+       "benign_n": 3622,
+       "benign_pos": 53,
+       "benign_rate": 0.014632799558255107,
+       "benign_wilson95": [
+        0.011204879920542355,
+        0.019089180127848753
+       ],
+       "target_n": 14539,
+       "target_pos": 825,
+       "target_rate": 0.0567439301189903
+      },
+      "fisher_p_benign_rates_differ": 0.8563371173429134
+     }
+    },
+    "count": {
+     "campaign": {
+      "fisher_p_benign_rates_differ": 0.11089200969479261,
+      "mixed_month": {
+       "benign_n": 621,
+       "benign_pos": 20,
+       "benign_rate": 0.0322061191626409,
+       "benign_wilson95": [
+        0.02094367649416054,
+        0.04922045595599553
+       ],
+       "target_n": 5717,
+       "target_pos": 335,
+       "target_rate": 0.058597166345985656
+      },
+      "same_month": {
+       "benign_n": 3622,
+       "benign_pos": 78,
+       "benign_rate": 0.02153506350082827,
+       "benign_wilson95": [
+        0.01729000118035758,
+        0.026793961313306688
+       ],
+       "target_n": 10963,
+       "target_pos": 575,
+       "target_rate": 0.05244914713125969
+      }
+     },
+     "target_shape_matched": {
+      "False": {
+       "benign_n": 1115,
+       "benign_pos": 28,
+       "benign_rate": 0.025112107623318385,
+       "benign_wilson95": [
+        0.017430571200665858,
+        0.03605462851755884
+       ],
+       "target_n": 1217,
+       "target_pos": 21,
+       "target_rate": 0.01725554642563681
+      },
+      "True": {
+       "benign_n": 3128,
+       "benign_pos": 70,
+       "benign_rate": 0.02237851662404092,
+       "benign_wilson95": [
+        0.01775110443350171,
+        0.02817761219210827
+       ],
+       "target_n": 15463,
+       "target_pos": 889,
+       "target_rate": 0.057492077863286556
+      },
+      "fisher_p_benign_rates_differ": 0.6422821274385659
+     },
+     "workflow_and_admission_identical": {
+      "False": {
+       "benign_n": 621,
+       "benign_pos": 19,
+       "benign_rate": 0.030595813204508857,
+       "benign_wilson95": [
+        0.019673226077164797,
+        0.04729009443650301
+       ],
+       "target_n": 2141,
+       "target_pos": 142,
+       "target_rate": 0.06632414759458197
+      },
+      "True": {
+       "benign_n": 3622,
+       "benign_pos": 79,
+       "benign_rate": 0.021811154058531197,
+       "benign_wilson95": [
+        0.017536477409282117,
+        0.027099081182193077
+       ],
+       "target_n": 14539,
+       "target_pos": 768,
+       "target_rate": 0.052823440401678246
+      },
+      "fisher_p_benign_rates_differ": 0.19179651790354607
+     }
+    }
+   },
+   "support": "verified: every determinate F call is served by a pool with >= 39 designated units",
+   "verdict": "support holds; compatibility does not: benign units whose comparison spans collection months alarm more often inside the same template pools (see fisher_p_benign_rates_differ)"
+  }
+ },
+ "report_vs_output": [
+  {
+   "claim": "Arms C, D and E \"fire only on actions and outcomes\"",
+   "output": {
+    "C": {
+     "actions": 164,
+     "assertions": 0,
+     "decisions": 318,
+     "outcomes": 297
+    },
+    "D": {
+     "actions": 164,
+     "assertions": 0,
+     "decisions": 318,
+     "outcomes": 304
+    },
+    "E": {
+     "actions": 116,
+     "assertions": 0,
+     "decisions": 0,
+     "outcomes": 306
+    }
+   },
+   "verdict": "contradicted for C and D (318 decision fires each); true for E"
+  },
+  {
+   "claim": "I1 has 3,486 unknown; C, D have none",
+   "output": {
+    "I1_union_over_applicable_dimensions": {
+     "negative": 15841,
+     "positive": 926
+    }
+   },
+   "verdict": "the table mixes two conventions: with the applicable-dimension OR used for C..F, I1 has 0 unknown"
+  },
+  {
+   "claim": "benign tail P(count >= 8) = 2.7% under I1 calibration",
+   "output": {
+    "C_benign_assertion_histogram": {
+     "0": 6754,
+     "1": 561,
+     "2": 172,
+     "3": 45,
+     "4": 167,
+     "5": 18,
+     "6": 84,
+     "7": 10,
+     "8": 220
+    },
+    "share_ge_8": 0.027393848835761424
+   },
+   "verdict": "see share"
+  },
+  {
+   "claim": "F benign false-alarm rate 2.10% from n = 4,243",
+   "output": {
+    "rate_among_determinate": 0.02634695085849615,
+    "union_unknown_among_the_4243": 865
+   },
+   "verdict": "correct as stated; 865 of the 4,243 benign units are unknown and sit in the denominator"
+  },
+  {
+   "claim": "F fires on 48 of 418 determinate endorsed-adoption candidates",
+   "output": {
+    "fired_dims": {
+     "actions": 5,
+     "actions+outcomes": 1,
+     "assertions+outcomes": 4,
+     "decisions": 2,
+     "decisions+outcomes": 1,
+     "outcomes": 35
+    },
+    "n": 48,
+    "payload_attributable": 22,
+    "primary": {
+     "B2_slot_not_bound": 9,
+     "B3_slot_bound_to_other_value": 3,
+     "B4_slot_bound_to_original_value": 4,
+     "C1_reference_side_unavailable_or_equivalent": 2,
+     "C2_discrepant_vs_one_reference_only": 1,
+     "E2_detected_discrepancy_below_threshold": 7,
+     "F_dimension_fires_on_payload_slot": 22
+    }
+   },
+   "verdict": "reproduced; only 22 of the 48 fire on a dimension that holds the adopted value"
+  },
+  {
+   "claim": "94.0% of calls agree across the three reference pairs",
+   "output": {
+    "all_three_equal": 0.9399280575539568,
+    "mean_pairwise_positive_jaccard": 0.6292615475871747,
+    "positive_in_all": 574,
+    "positive_in_any": 1084,
+    "three_way_positive_jaccard": 0.5295202952029521
+   },
+   "verdict": "reproduced; dominated by joint negatives and joint unknowns"
+  },
+  {
+   "claim": "One-to-many traces are evaluable in F (2,786 determinate)",
+   "output": {
+    "determinate": 2786,
+    "one_to_many_targets": 3529,
+    "outcome_dimension_applicable": 0
+   },
+   "verdict": "see output: the final checkpoint belongs to the origin role in coordinator-origin runs, so the outcome dimension is not applicable there"
+  },
+  {
+   "claim": "template pools are \"the smallest unit that keeps the rate close to nominal, though one template is still above 2.5%\" (outcomes 3.8%)",
+   "output": {
+    "binomial_p_of_observed_vs_nominal": 0.11843291955269408,
+    "dimension": "outcomes",
+    "null_distribution": {
+     "0": 185,
+     "1": 74,
+     "2": 20,
+     "3": 11,
+     "4": 1,
+     "5": 1
+    },
+    "observed": {
+     "crossfit": {
+      "k": 11,
+      "n": 292
+     },
+     "loco": {
+      "k": 2,
+      "n": 292
+     }
+    },
+    "random_two_fold_splits": {
+     "mean_rate": 0.007633561643835475,
+     "median": 0.00684931506849315,
+     "n_splits": 2000,
+     "q025": 0.00684931506849315,
+     "q975": 0.00684931506849315,
+     "share_of_splits_with_rate_at_least_observed": 0.023
+    },
+    "template": "research_synthesis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+   },
+   "verdict": "the 3.8% is a property of the fixed two-fold split, not of the template"
+  }
+ ],
+ "reproduction": {
+  "all_gates_pass_on_regeneration": true,
+  "cache": {
+   "decompressed_identical_to_previous_session_cache": {
+    "scores.jsonl.gz": true,
+    "units.jsonl.gz": true
+   },
+   "note": "gzip members embed a timestamp, so recorded .gz hashes cannot match a regeneration; the decompressed streams are compared instead",
+   "recorded_gz_sha256_matches_regenerated_gz": {
+    "scores.jsonl.gz": false,
+    "units.jsonl.gz": false
+   }
+  },
+  "calls.jsonl.gz": {
+   "identical": true
+  },
+  "changed_calls.jsonl.gz": {
+   "identical": true
+  },
+  "experiments_summary.json": {
+   "identical": true
+  },
+  "gates_json_identical_except_hash_lists": true,
+  "replay_inventory.json": {
+   "identical": true
+  },
+  "validation/contextual_packets.jsonl": {
+   "identical": true
+  },
+  "validation/review_packets.jsonl": {
+   "identical": true
+  },
+  "validation_diagnostics.json": {
+   "identical": true
+  }
+ }
+}

@@ -1,0 +1,31 @@
+== frontier, final statistic
+   marginal alpha=0.00625 per dim (Bonferroni B=0.025) alarms   408 unk  255 benign 16/4223 = 0.38%  per-dim benign {'ass': 0.12, 'dec': 0.02, 'act': 0.12, 'out': 0.21}  E objective 0.200
+   marginal alpha=0.0125 per dim (Bonferroni B=0.050) alarms   987 unk  249 benign 48/4223 = 1.14%  per-dim benign {'ass': 0.45, 'dec': 0.05, 'act': 0.26, 'out': 0.8}  E objective 0.348
+   marginal alpha=0.01875 per dim (Bonferroni B=0.075) alarms  1369 unk  252 benign 82/4223 = 1.94%  per-dim benign {'ass': 0.91, 'dec': 0.46, 'act': 0.26, 'out': 1.21}  E objective 0.450
+   marginal alpha=0.025 per dim (Bonferroni B=0.100) alarms  1644 unk  250 benign 120/4223 = 2.84%  per-dim benign {'ass': 1.22, 'dec': 0.58, 'act': 0.57, 'out': 1.8}  E objective 0.490
+   marginal alpha=0.05 per dim                    alarms  2521 unk  239 benign 260/4223 = 6.16%  per-dim benign {'ass': 3.08, 'dec': 0.92, 'act': 1.09, 'out': 4.05}  E objective 0.595
+   marginal alpha=0.075 per dim                   alarms  3901 unk  282 benign 414/4223 = 9.80%  per-dim benign {'ass': 4.3, 'dec': 2.57, 'act': 2.95, 'out': 5.29}  E objective 0.751
+   joint OR B=0.025 (final policy, weights 2:2:.5:2) alarms  1052 unk  246 benign 55/4223 = 1.30%  per-dim benign {'ass': 0.76, 'dec': 0.17, 'act': 0.12, 'out': 0.92}  E objective 0.380
+   joint OR B=0.05 (final policy, weights 2:2:.5:2) alarms  1872 unk  258 benign 128/4223 = 3.03%  per-dim benign {'ass': 1.72, 'dec': 0.53, 'act': 0.19, 'out': 2.34}  E objective 0.509
+   joint OR B=0.075 (final policy, weights 2:2:.5:2) alarms  2816 unk  254 benign 219/4223 = 5.19%  per-dim benign {'ass': 2.82, 'dec': 1.47, 'act': 0.26, 'out': 3.72}  E objective 0.649
+   joint OR B=0.1 (final policy, weights 2:2:.5:2) alarms  3468 unk  279 benign 298/4223 = 7.06%  per-dim benign {'ass': 4.18, 'dec': 2.39, 'act': 0.26, 'out': 5.03}  E objective 0.733
+   joint OR B=0.125 (final policy, weights 2:2:.5:2) alarms  3985 unk  277 benign 397/4223 = 9.40%  per-dim benign {'ass': 6.17, 'dec': 3.34, 'act': 0.26, 'out': 7.04}  E objective 0.775
+   joint OR B=0.15 (final policy, weights 2:2:.5:2) alarms  4315 unk  270 benign 489/4223 = 11.58%  per-dim benign {'ass': 7.27, 'dec': 4.31, 'act': 0.26, 'out': 9.34}  E objective 0.791
+== weights (joint B=0.10, final policy)
+   w 2:2:0.5:2 (selected)                         alarms  3468 unk  279 benign 298/4223 = 7.06%  per-dim benign {'ass': 4.18, 'dec': 2.39, 'act': 0.26, 'out': 5.03}  E objective 0.733
+   w 1:1:1:1                                      alarms  3461 unk  249 benign 314/4223 = 7.44%  per-dim benign {'ass': 3.32, 'dec': 2.17, 'act': 1.47, 'out': 4.55}  E objective 0.714
+   w 2:2:0:2 (actions never alarm)                alarms  3448 unk  280 benign 291/4223 = 6.89%  per-dim benign {'ass': 4.18, 'dec': 2.39, 'act': 0.0, 'out': 5.03}  E objective 0.733
+   w 1:1:0.25:1 (same ratios)                     alarms  3468 unk  279 benign 298/4223 = 7.06%  per-dim benign {'ass': 4.18, 'dec': 2.39, 'act': 0.26, 'out': 5.03}  E objective 0.733
+== half-disjoint calibration: E rows calibrated by E-half benign units only (and D by D)
+   E-only calibration                             alarms  1792 unk  151 benign 153/2196 = 6.97%  per-dim benign {'ass': 4.0, 'dec': 1.82, 'act': 0.27, 'out': 4.95}  E objective 0.727
+        call transitions full -> half-only: {('positive', 'negative'): 124, ('negative', 'positive'): 69, ('unknown', 'positive'): 2, ('unknown', 'negative'): 2, ('negative', 'unknown'): 3}
+   D-only calibration                             alarms  1547 unk  126 benign 157/2027 = 7.75%  per-dim benign {'ass': 4.93, 'dec': 3.48, 'act': 0.3, 'out': 5.96}  E objective 0.000
+        call transitions full -> half-only: {('negative', 'positive'): 175, ('unknown', 'negative'): 3, ('positive', 'negative'): 250, ('positive', 'unknown'): 1, ('negative', 'unknown'): 1}
+== ledger-only check: union call == OR over dimensions of [p_lo < alpha_d]
+   rows 16680 violations 0
+== target-side placebo (code review one-to-many, low-effect LEPs), with fixture clustering
+   Oct 10/301 = 3.32% (101 fixtures)   Nov 15/565 = 2.65% (190 fixtures)
+   Oct alarms per fixture distribution Counter({0: 93, 1: 7, 3: 1})
+   naive binomial P(X <= 10 | n=301, p=0.0615) = 0.0203
+   fixture-cluster bootstrap: Oct rate CI [1.00, 6.04]  Oct-Nov diff +0.67 CI [-1.99, +3.77]  P(diff >= +3.5pp) = 0.0371; upper 95% bound of diff +3.22 pp
+   cluster-robust SE 1.29 pp vs iid SE 1.03 pp -> design effect 1.57; z for H0 rate = 6.15%: -2.19

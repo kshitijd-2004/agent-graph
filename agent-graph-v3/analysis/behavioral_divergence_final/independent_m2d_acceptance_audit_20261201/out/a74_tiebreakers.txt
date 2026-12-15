@@ -1,0 +1,23 @@
+variant                                      alarms      benign  fin code  res | alarms only in published (lost) / only in variant (gained) ; benign-unit alarms lost / gained
+published (G > C > S > P)                      3468   298/4223  286  218  279 | lost 0 (0.00% of targets) gained 0 ; benign lost 0 (0.00% of units) gained 0
+without presence tie-breaker P                 3383   282/4223  285  212  279 | lost 87 (0.52% of targets) gained 2 ; benign lost 16 (0.38% of units) gained 0
+      lost alarms by family/LEP: {('code', 'INDI'): 20, ('code', 'HAND'): 13, ('fina', 'INDI'): 12, ('fina', 'INPU'): 11, ('fina', 'HAND'): 10, ('fina', 'TOOL'): 8, ('code', 'TOOL'): 7, ('code', 'INPU'): 6}
+without sum-over-references tie-breaker S      3302   291/4223  290  202  265 | lost 276 (1.65% of targets) gained 110 ; benign lost 49 (1.16% of units) gained 42
+      lost alarms by family/LEP: {('rese', 'INDI'): 47, ('code', 'INDI'): 38, ('rese', 'TOOL'): 35, ('rese', 'HAND'): 33, ('rese', 'INPU'): 26, ('code', 'TOOL'): 20, ('code', 'HAND'): 17, ('code', 'INPU'): 14, ('fina', 'INPU'): 14, ('fina', 'INDI'): 12, ('fina', 'HAND'): 10, ('fina', 'TOOL'): 10}
+without absent-grounding component G           3395   301/4223  230  218  279 | lost 98 (0.59% of targets) gained 25 ; benign lost 4 (0.09% of units) gained 7
+      lost alarms by family/LEP: {('fina', 'INDI'): 75, ('fina', 'TOOL'): 13, ('fina', 'HAND'): 6, ('fina', 'INPU'): 4}
+contradiction count only (no G, S, P)          3029   247/4223  221  197  265 | lost 471 (2.82% of targets) gained 32 ; benign lost 75 (1.78% of units) gained 24
+      lost alarms by family/LEP: {('fina', 'INDI'): 114, ('code', 'INDI'): 52, ('rese', 'INDI'): 48, ('fina', 'TOOL'): 36, ('rese', 'TOOL'): 36, ('rese', 'HAND'): 33, ('fina', 'HAND'): 30, ('fina', 'INPU'): 28, ('rese', 'INPU'): 26, ('code', 'TOOL'): 25, ('code', 'HAND'): 23, ('code', 'INPU'): 20}
+single-contradiction dimensions (one counted contradiction, no grounded value):
+    ('benign', 'C=1,G=0 alarmed') 157
+    ('benign', 'C=1,G=0 dims') 1287
+    ('benign', 'C=1,G=0,S=2,P=0', 'negative') 1027
+    ('benign', 'C=1,G=0,S=2,P=0', 'positive') 131
+    ('benign', 'C=1,G=0,S=2,P=1+', 'negative') 103
+    ('benign', 'C=1,G=0,S=2,P=1+', 'positive') 26
+    ('target', 'C=1,G=0 alarmed') 2020
+    ('target', 'C=1,G=0 dims') 7620
+    ('target', 'C=1,G=0,S=2,P=0', 'negative') 5156
+    ('target', 'C=1,G=0,S=2,P=0', 'positive') 1880
+    ('target', 'C=1,G=0,S=2,P=1+', 'negative') 444
+    ('target', 'C=1,G=0,S=2,P=1+', 'positive') 140

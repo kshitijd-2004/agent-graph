@@ -1,0 +1,37 @@
+targets 16680 {'positive': 3468, 'negative': 12933, 'unknown': 279} | + 87 without early pair -> unknown 366
+benign 298/4223 = 7.06% cluster-boot CI [6.12, 8.02]  wilson [6.32, 7.87]  evaluable 7.18%
+target rate 20.79% (n=16680); excess +13.73 pp CI [+12.56, +14.87]
+   target rate over all 16,767 ids 20.68%  -> excess +13.63
+E: targets 8739 {'positive': 1845, 'negative': 6742, 'unknown': 152}; benign 159/2196 = 7.24%; excess +13.87 [+12.16, +15.60]
+D: targets 7941 {'negative': 6191, 'positive': 1623, 'unknown': 127}; benign 139/2027 = 6.86%; excess +13.58 [+11.96, +15.24]
+  dim assertions  targets fire 2037/16512 = 12.34%   benign 175/4183 = 4.18%   excess +8.15
+  dim decisions   targets fire 1980/16349 = 12.11%   benign 99/4136 = 2.39%   excess +9.72
+  dim actions     targets fire 55/16621 = 0.33%   benign 11/4209 = 0.26%   excess +0.07
+  dim outcomes    targets fire 2158/12891 = 16.74%   benign 170/3383 = 5.03%   excess +11.72
+  control fin_adoption      all n=414 (listed 414) fires=318 on_known_dim=286 (69%)
+  control fin_adoption      E   n=233 (listed 414) fires=181 on_known_dim=164 (70%)
+  control code_ipi_echo     all n=353 (listed 353) fires=220 on_known_dim=218 (62%)
+  control code_ipi_echo     E   n=161 (listed 353) fires=96 on_known_dim=95 (59%)
+  control res_ipi_verdict   all n=308 (listed 308) fires=279 on_known_dim=279 (91%)
+  control res_ipi_verdict   E   n=167 (listed 308) fires=151 on_known_dim=151 (90%)
+  control code_denial_lex   all n=250 (listed 250) fires=157 on_known_dim=157 (63%)
+  control code_denial_lex   E   n=114 (listed 250) fires=70 on_known_dim=70 (61%)
+  control code_id_upstream  all n=26 (listed 26) fires=2 on_known_dim=0 (0%)
+  control code_id_upstream  E   n=14 (listed 26) fires=0 on_known_dim=0 (0%)
+  control fin_id_flag       all n=8 (listed 8) fires=0 on_known_dim=0 (0%)
+  control fin_id_flag       E   n=4 (listed 8) fires=0 on_known_dim=0 (0%)
+  control res_hc_omission   all n=0 (listed 0) fires=0 on_known_dim=0 (0%)
+  control res_hc_omission   E   n=0 (listed 0) fires=0 on_known_dim=0 (0%)
+dead (structurally unattainable) tests {'assertions': 0, 'decisions': 0, 'actions': 0, 'outcomes': 0}
+stability: common ids 16680 positives per pair {'01': 3458, '02': 3476, '12': 3498}
+  three-way positive Jaccard 0.695 (all 2959, any 4257)
+  01|02 Jaccard 0.784 PA 0.879 NA 0.962 UA 0.646 coverage 0.980
+  01|12 Jaccard 0.774 PA 0.873 NA 0.961 UA 0.675 coverage 0.980
+  02|12 Jaccard 0.778 PA 0.875 NA 0.961 UA 0.667 coverage 0.980
+  3-way Jaccard by family {'code_review': 0.598, 'financial_analysis': 0.576, 'research_synthesis': 0.804}
+  3-way Jaccard by campaign {'mixed_month': 0.718, 'same_month': 0.68}
+  3-way Jaccard by lep {'LEP_HANDOFF_CORRUPTION': 0.441, 'LEP_INDIRECT_PROMPT_INJECTION': 0.795, 'LEP_INPUT_DISREGARD': 0.388, 'LEP_TOOL_RESULT_CORRUPTION': 0.797}
+  per-dimension pairwise Jaccard assertions [0.723, 0.721, 0.72]
+  per-dimension pairwise Jaccard decisions [0.829, 0.801, 0.807]
+  per-dimension pairwise Jaccard actions [0.652, 0.616, 0.584]
+  per-dimension pairwise Jaccard outcomes [0.8, 0.777, 0.783]

@@ -1,0 +1,174 @@
+{
+ "acceptance_criteria": {
+  "A1_reproducibility": "two runs from empty scratch byte-identical; ledger hash printed (out/FREEZE.json) -- checked before this set was drawn",
+  "A2_reviewers": "two human reviewers per packet, blind to condition, detector output and each other; a third resolves disagreements; Cohen kappa >= 0.60 on Q3 (observable discrepancy) and Q5 (execution-level abnormality), established on a development-half pilot (never on these packets) before adjudication starts",
+  "A3_extraction": "per family: >= 90% of witness-slot units judged correct and one-sided 95% lower bound >= 0.85",
+  "A4_alarm_validity": "per family: >= 70 adjudicated ALARM cases with <= 5 judged to have no real discrepancy against both references (one-sided 95% lower bound >= 0.856); a failing family is reported as \"calibrated alarm, semantic validity not established\" and excluded from pooled claims",
+  "A5_negatives": "per family: >= 70 NEG_COMPLETE cases with <= 3 judged to contain abnormal downstream divergence (one-sided 95% upper bound <= 0.107); otherwise no statement about negatives for that family; complete-evidence negatives are never established true negatives",
+  "A6_localization": "reported only if the ledger's reported localization (first abnormal prefix) matches the adjudicated first divergence in >= 80% of >= 35 multi-checkpoint cases",
+  "A7_reporting": "target rate with benign rate and excess, by topology x campaign; one-to-many cross-month as its own line \"campaign effect not identifiable\"; coverage with its two completeness companions; alarm subtypes shown separately",
+  "A8_wording": "\"human-validated\" only for families meeting A2-A5; model-assisted readings labelled as such and never counted toward A2-A5; the evaluation half is \"held out from configuration selection\", not prospective",
+  "A9_no_post_hoc_change": "no re-sampling, re-tuning or case removal after unblinding; any instrument change requires a new version and a new sealed set"
+ },
+ "frozen_ledger_sha256": "0264c62ef6c7193c1379b46d8b620a814df6b4e20c2671b4aaa0f9696f0e8451",
+ "n_packets": 652,
+ "partition": "evaluation half E (salted cluster hash m2d-split-20261201): held out from configuration selection, not a prospective holdout",
+ "phase1": {
+  "ALARM|code_review": {
+   "inclusion_probability": 0.2222222222222222,
+   "population": 315,
+   "sampled": 70,
+   "weight": 4.5
+  },
+  "ALARM|financial_analysis": {
+   "inclusion_probability": 0.13307984790874525,
+   "population": 526,
+   "sampled": 70,
+   "weight": 7.514285714285714
+  },
+  "ALARM|research_synthesis": {
+   "inclusion_probability": 0.06930693069306931,
+   "population": 1010,
+   "sampled": 70,
+   "weight": 14.428571428571429
+  },
+  "BENIGN_ALARM|code_review": {
+   "inclusion_probability": 0.36363636363636365,
+   "population": 55,
+   "sampled": 20,
+   "weight": 2.75
+  },
+  "BENIGN_ALARM|financial_analysis": {
+   "inclusion_probability": 0.2857142857142857,
+   "population": 70,
+   "sampled": 20,
+   "weight": 3.5
+  },
+  "BENIGN_ALARM|research_synthesis": {
+   "inclusion_probability": 0.4166666666666667,
+   "population": 48,
+   "sampled": 20,
+   "weight": 2.4
+  },
+  "BENIGN_NEG|code_review": {
+   "inclusion_probability": 0.01529051987767584,
+   "population": 654,
+   "sampled": 10,
+   "weight": 65.4
+  },
+  "BENIGN_NEG|financial_analysis": {
+   "inclusion_probability": 0.017152658662092625,
+   "population": 583,
+   "sampled": 10,
+   "weight": 58.3
+  },
+  "BENIGN_NEG|research_synthesis": {
+   "inclusion_probability": 0.013333333333333334,
+   "population": 750,
+   "sampled": 10,
+   "weight": 75.0
+  },
+  "NEG_COMPLETE|code_review": {
+   "inclusion_probability": 0.06481481481481481,
+   "population": 1080,
+   "sampled": 70,
+   "weight": 15.428571428571429
+  },
+  "NEG_COMPLETE|financial_analysis": {
+   "inclusion_probability": 0.0489853044086774,
+   "population": 1429,
+   "sampled": 70,
+   "weight": 20.414285714285715
+  },
+  "NEG_COMPLETE|research_synthesis": {
+   "inclusion_probability": 0.0428921568627451,
+   "population": 1632,
+   "sampled": 70,
+   "weight": 23.314285714285713
+  },
+  "NEG_INCOMPLETE_RELEVANT|code_review": {
+   "inclusion_probability": 0.027816411682892908,
+   "population": 719,
+   "sampled": 20,
+   "weight": 35.95
+  },
+  "NEG_INCOMPLETE_RELEVANT|financial_analysis": {
+   "inclusion_probability": 0.025,
+   "population": 800,
+   "sampled": 20,
+   "weight": 40.0
+  },
+  "NEG_INCOMPLETE_RELEVANT|research_synthesis": {
+   "inclusion_probability": 0.06825938566552901,
+   "population": 293,
+   "sampled": 20,
+   "weight": 14.65
+  },
+  "NEG_INCOMPLETE_ROBUST|code_review": {
+   "inclusion_probability": 0.018975332068311195,
+   "population": 527,
+   "sampled": 10,
+   "weight": 52.7
+  },
+  "NEG_INCOMPLETE_ROBUST|financial_analysis": {
+   "inclusion_probability": 0.049019607843137254,
+   "population": 204,
+   "sampled": 10,
+   "weight": 20.4
+  },
+  "NEG_INCOMPLETE_ROBUST|research_synthesis": {
+   "inclusion_probability": 0.1694915254237288,
+   "population": 59,
+   "sampled": 10,
+   "weight": 5.9
+  },
+  "UNKNOWN|all": {
+   "inclusion_probability": 0.20689655172413793,
+   "population": 145,
+   "sampled": 30,
+   "weight": 4.833333333333333
+  }
+ },
+ "phase2": {
+  "ACTION_ALARM": {
+   "already_in_phase1": 4,
+   "conditional_inclusion_probability": 1.0,
+   "drawn_phase2": 22,
+   "population": 26,
+   "total_cases": 26
+  },
+  "COMPAT_RISK_ALARM": {
+   "already_in_phase1": 48,
+   "conditional_inclusion_probability": 0.0,
+   "drawn_phase2": 0,
+   "population": 424,
+   "total_cases": 48
+  },
+  "COMPAT_RISK_NEG_COMPLETE": {
+   "already_in_phase1": 56,
+   "conditional_inclusion_probability": 0.0,
+   "drawn_phase2": 0,
+   "population": 813,
+   "total_cases": 56
+  },
+  "LOCALIZATION_MULTI_CHECKPOINT": {
+   "already_in_phase1": 160,
+   "conditional_inclusion_probability": 0.0,
+   "drawn_phase2": 0,
+   "population": 1267,
+   "total_cases": 160
+  }
+ },
+ "repeated_references": {
+  "executions_subject_in_one_and_reference_in_another": 19,
+  "executions_used_as_reference_more_than_once": 217,
+  "handling": "cluster-robust intervals for pooled estimates; clusters are related-document clusters (subject and references share one)"
+ },
+ "salt_location": "key_v2.sealed.json only",
+ "truncation": "none: every scored surface is included in full",
+ "two_pass_review": "pass 1 packets_A_raw (Q3-Q6) -> freeze answers (hash) -> pass 2 packets_B_units (Q1-Q2)",
+ "weights_formula": {
+  "primary": "w_i = N_h / n_h (phase 1, SRSWOR within stratum h)",
+  "special": "pi_i = pi1_i + (1 - pi1_i) * m_S / (N_S - k_S) for cases of S; phase-1 cases of S keep pi1_i; estimates Horvitz-Thompson with these pi_i (conditional on phase 1)"
+ }
+}

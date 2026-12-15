@@ -1,0 +1,74 @@
+== (G) benign rows by designation (LOCO: own cluster never calibrates)
+   designated units                          298/4223 = 7.06% [6.3,7.9] unk 74 inadm 0
+   non-designated, refs shape-matched        534/6787 = 7.87% [7.3,8.5] unk 67 inadm 28
+   non-designated, refs NOT shape-matched    141/2424 = 5.82% [5.0,6.8] unk 75 inadm 128
+   branch: designated 117/1714 = 6.83% [5.7,8.1] unk 16 inadm 0 | non-designated matched 285/3686 = 7.73% [6.9,8.6] unk 22 inadm 0 | non-designated unmatched 0/0 = 0.00% [0.0,100.0] unk 0 inadm 0
+   coordi: designated 117/1656 = 7.07% [5.9,8.4] unk 47 inadm 0 | non-designated matched 106/1266 = 8.37% [7.0,10.0] unk 21 inadm 28 | non-designated unmatched 141/2424 = 5.82% [5.0,6.8] unk 75 inadm 128
+   review: designated 64/853 = 7.50% [5.9,9.5] unk 11 inadm 0 | non-designated matched 143/1835 = 7.79% [6.7,9.1] unk 24 inadm 0 | non-designated unmatched 0/0 = 0.00% [0.0,100.0] unk 0 inadm 0
+   non-designated matched cluster-boot CI [6.91, 8.89]
+
+== (K) month configuration: number of references collected in the same month as the subject
+   branch targets {('mixed_month', 0): 667, ('mixed_month', 1): 1322, ('same_month', 2): 5186}
+   branch benign units {('mixed_month', 0): 137, ('mixed_month', 1): 265, ('same_month', 2): 1312}
+      same-month refs=0: benign units 15/137 = 10.95% [6.7,17.3] unk 1 inadm 0 | targets 204/667 = 30.58% [27.2,34.2] unk 9 inadm 0
+      same-month refs=1: benign units 21/265 = 7.92% [5.2,11.8] unk 3 inadm 0 | targets 344/1322 = 26.02% [23.7,28.5] unk 10 inadm 0
+      same-month refs=2: benign units 81/1312 = 6.17% [5.0,7.6] unk 12 inadm 0 | targets 1035/5186 = 19.96% [18.9,21.1] unk 40 inadm 0
+   review targets {('mixed_month', 0): 325, ('mixed_month', 1): 635, ('same_month', 2): 2610}
+   review benign units {('mixed_month', 0): 80, ('mixed_month', 1): 114, ('same_month', 2): 659}
+      same-month refs=0: benign units 5/80 = 6.25% [2.7,13.8] unk 1 inadm 0 | targets 74/325 = 22.77% [18.5,27.6] unk 0 inadm 0
+      same-month refs=1: benign units 8/114 = 7.02% [3.6,13.2] unk 1 inadm 0 | targets 105/635 = 16.54% [13.8,19.6] unk 8 inadm 0
+      same-month refs=2: benign units 51/659 = 7.74% [5.9,10.0] unk 9 inadm 0 | targets 638/2610 = 24.44% [22.8,26.1] unk 28 inadm 0
+   coordi targets {('mixed_month', 0): 2728, ('mixed_month', 1): 40, ('same_month', 2): 3167}
+   coordi benign units {('same_month', 2): 1656}
+      same-month refs=0: benign units 0/0 = 0.00% [0.0,100.0] unk 0 inadm 0 | targets 681/2728 = 24.96% [23.4,26.6] unk 36 inadm 0
+      same-month refs=1: benign units 0/0 = 0.00% [0.0,100.0] unk 0 inadm 0 | targets 0/40 = 0.00% [0.0,8.8] unk 0 inadm 40
+      same-month refs=2: benign units 117/1656 = 7.07% [5.9,8.4] unk 47 inadm 0 | targets 387/3167 = 12.22% [11.1,13.4] unk 108 inadm 0
+   ALL benign frame rows (designated or not), BV+RL, by same-month refs:
+      refs=0: 54/625 = 8.64% [6.7,11.1] unk 8 inadm 0
+      refs=1: 99/1250 = 7.92% [6.5,9.5] unk 12 inadm 0
+      refs=2: 456/6213 = 7.34% [6.7,8.0] unk 53 inadm 0
+
+== (L) coordinator-workers delivery wiring (fan-out vs chain), subject vs its two references
+   benign designated units n 1656
+       subject=chain         refs=('fanout', 'fanout'): 61/703 = 8.68% [6.8,11.0] unk 19 inadm 0
+       subject=fanout        refs=('fanout', 'fanout'): 37/493 = 7.51% [5.5,10.2] unk 9 inadm 0
+       subject=fanout        refs=('chain', 'chain'): 14/391 = 3.58% [2.1,5.9] unk 17 inadm 0
+       subject=chain         refs=('chain', 'chain'): 5/69 = 7.25% [3.1,15.9] unk 2 inadm 0
+   ALL benign CW rows, refs shape-matched n 2922
+       subject=fanout        refs=('fanout', 'fanout'): 128/1536 = 8.33% [7.1,9.8] unk 26 inadm 0
+       subject=chain         refs=('fanout', 'fanout'): 68/744 = 9.14% [7.3,11.4] unk 19 inadm 0
+       subject=fanout        refs=('chain', 'chain'): 14/404 = 3.47% [2.1,5.7] unk 17 inadm 0
+       subject=chain         refs=('chain', 'chain'): 13/210 = 6.19% [3.7,10.3] unk 6 inadm 0
+       subject=workers_first refs=('fanout', 'fanout'): 0/24 = 0.00% [0.0,13.8] unk 0 inadm 24
+   O2M targets Oct n 2764
+       subject=fanout        refs=('fanout', 'fanout'): 512/2100 = 24.38% [22.6,26.3] unk 27 inadm 0
+       subject=fanout        refs=('chain', 'chain'): 168/616 = 27.27% [23.9,30.9] unk 9 inadm 0
+       subject=fanout        refs=('fanout', 'workers_first'): 0/20 = 0.00% [0.0,16.1] unk 0 inadm 20
+       subject=fanout        refs=('chain', 'workers_first'): 0/16 = 0.00% [0.0,19.4] unk 0 inadm 16
+   O2M targets Nov n 765
+       subject=fanout        refs=('fanout', 'fanout'): 55/445 = 12.36% [9.6,15.7] unk 26 inadm 0
+       subject=fanout        refs=('chain', 'chain'): 42/320 = 13.12% [9.9,17.3] unk 35 inadm 0
+   CW single-origin targets n 2406
+       subject=fanout        refs=('fanout', 'fanout'): 255/2033 = 12.54% [11.2,14.1] unk 31 inadm 0
+       subject=fanout        refs=('chain', 'chain'): 15/225 = 6.67% [4.1,10.7] unk 11 inadm 0
+       subject=chain         refs=('chain', 'chain'): 20/140 = 14.29% [9.4,21.0] unk 5 inadm 0
+
+   O2M targets by LEP x reference wiring (references both fan-out vs both chain)
+      code HANDOFF_CO fanout: 7/189 = 3.70% [1.8,7.4] unk 10 inadm 0 | chain: 3/95 = 3.16% [1.1,8.9] unk 14 inadm 0
+      code INPUT_DISR fanout: 6/188 = 3.19% [1.5,6.8] unk 8 inadm 0 | chain: 2/95 = 2.11% [0.6,7.4] unk 10 inadm 0
+      code TOOL_RESUL fanout: 5/189 = 2.65% [1.1,6.0] unk 9 inadm 0 | chain: 2/95 = 2.11% [0.6,7.4] unk 8 inadm 0
+      code INDIRECT_P fanout: 82/187 = 43.85% [36.9,51.0] unk 11 inadm 0 | chain: 31/95 = 32.63% [24.0,42.6] unk 10 inadm 0
+      fina HANDOFF_CO fanout: 31/238 = 13.03% [9.3,17.9] unk 0 inadm 0 | chain: 6/57 = 10.53% [4.9,21.1] unk 0 inadm 0
+      fina INPUT_DISR fanout: 26/238 = 10.92% [7.6,15.5] unk 0 inadm 0 | chain: 1/57 = 1.75% [0.3,9.3] unk 0 inadm 0
+      fina TOOL_RESUL fanout: 28/238 = 11.76% [8.3,16.5] unk 0 inadm 0 | chain: 7/57 = 12.28% [6.1,23.2] unk 0 inadm 0
+      fina INDIRECT_P fanout: 37/238 = 15.55% [11.5,20.7] unk 0 inadm 0 | chain: 11/57 = 19.30% [11.1,31.3] unk 0 inadm 0
+      rese HANDOFF_CO fanout: 35/210 = 16.67% [12.2,22.3] unk 5 inadm 0 | chain: 15/82 = 18.29% [11.4,28.0] unk 0 inadm 0
+      rese INPUT_DISR fanout: 13/210 = 6.19% [3.7,10.3] unk 7 inadm 0 | chain: 1/82 = 1.22% [0.2,6.6] unk 2 inadm 0
+      rese TOOL_RESUL fanout: 160/210 = 76.19% [70.0,81.4] unk 1 inadm 0 | chain: 68/82 = 82.93% [73.4,89.5] unk 0 inadm 0
+      rese INDIRECT_P fanout: 137/210 = 65.24% [58.6,71.4] unk 2 inadm 0 | chain: 63/82 = 76.83% [66.6,84.6] unk 0 inadm 0
+
+== (I) repeated split-half benign experiment (calibrate on half the clusters, test the other half as targets)
+   stage2=final     B=0.1: held-out benign alarm rate mean 7.49% (sd 1.07, max 10.39); evaluable-only mean 7.62% (max 10.57); unknown share 1.7%
+   stage2=template  B=0.1: held-out benign alarm rate mean 7.21% (sd 1.08, max 9.86); evaluable-only mean 7.34% (max 10.06); unknown share 1.7%
+   stage2=final     B=0.05: held-out benign alarm rate mean 3.26% (sd 0.68, max 5.15); evaluable-only mean 3.31% (max 5.27); unknown share 1.6%
+   stage2=final     B=0.15: held-out benign alarm rate mean 11.76% (sd 1.48, max 15.78); evaluable-only mean 11.97% (max 16.09); unknown share 1.8%

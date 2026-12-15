@@ -1,0 +1,79 @@
+##### state: regenerated
+targets {'alarm': 3503, 'neg_incomplete_relevant': 2178, 'neg_incomplete_robust': 2140, 'neg_complete': 8586, 'unknown': 273} | benign units {'neg_incomplete_relevant': 609, 'neg_incomplete_robust': 626, 'alarm': 302, 'neg_complete': 2613, 'unknown': 73}
+   coverage 'determinate' 0.9785; alarm or complete-evidence negative 0.7210; alarm or negative robust to missing evidence 0.8486
+== category shares by family (T = targets, B = benign units)
+   ('B', 'code')                                    n  1473 alarm   5.3% unknown  3.6% | of negatives: complete  51.9% incomplete-robust  26.0% incomplete-relevant  22.1%
+   ('B', 'fina')                                    n  1277 alarm   9.2% unknown  0.0% | of negatives: complete  69.0% incomplete-robust  19.4% incomplete-relevant  11.6%
+   ('B', 'rese')                                    n  1473 alarm   7.2% unknown  1.4% | of negatives: complete  82.9% incomplete-robust   3.9% incomplete-relevant  13.2%
+   ('T', 'code')                                    n  5501 alarm  11.5% unknown  3.3% | of negatives: complete  50.3% incomplete-robust  24.1% incomplete-relevant  25.6%
+   ('T', 'fina')                                    n  5629 alarm  17.3% unknown  0.3% | of negatives: complete  69.2% incomplete-robust  19.2% incomplete-relevant  11.5%
+   ('T', 'rese')                                    n  5550 alarm  34.1% unknown  1.4% | of negatives: complete  84.4% incomplete-robust   3.2% incomplete-relevant  12.4%
+== category shares by family x perturbation
+   ('B', ('code', 'gn'))                            n  1473 alarm   5.3% unknown  3.6% | of negatives: complete  51.9% incomplete-robust  26.0% incomplete-relevant  22.1%
+   ('B', ('fina', 'gn'))                            n  1277 alarm   9.2% unknown  0.0% | of negatives: complete  69.0% incomplete-robust  19.4% incomplete-relevant  11.6%
+   ('B', ('rese', 'gn'))                            n  1473 alarm   7.2% unknown  1.4% | of negatives: complete  82.9% incomplete-robust   3.9% incomplete-relevant  13.2%
+   ('T', ('code', 'HANDOFF_'))                      n  1378 alarm   3.5% unknown  3.6% | of negatives: complete  51.4% incomplete-robust  24.0% incomplete-relevant  24.5%
+   ('T', ('code', 'INDIRECT'))                      n  1374 alarm  32.0% unknown  3.3% | of negatives: complete  42.6% incomplete-robust  21.7% incomplete-relevant  35.7%
+   ('T', ('code', 'INPUT_DI'))                      n  1372 alarm   4.5% unknown  3.4% | of negatives: complete  53.8% incomplete-robust  24.8% incomplete-relevant  21.4%
+   ('T', ('code', 'TOOL_RES'))                      n  1377 alarm   6.1% unknown  3.1% | of negatives: complete  50.9% incomplete-robust  25.3% incomplete-relevant  23.7%
+   ('T', ('fina', 'HANDOFF_'))                      n  1422 alarm  11.1% unknown  0.3% | of negatives: complete  70.2% incomplete-robust  19.0% incomplete-relevant  10.9%
+   ('T', ('fina', 'INDIRECT'))                      n  1400 alarm  24.4% unknown  0.3% | of negatives: complete  66.4% incomplete-robust  20.6% incomplete-relevant  13.1%
+   ('T', ('fina', 'INPUT_DI'))                      n  1422 alarm  10.8% unknown  0.3% | of negatives: complete  70.2% incomplete-robust  18.5% incomplete-relevant  11.3%
+   ('T', ('fina', 'TOOL_RES'))                      n  1385 alarm  23.2% unknown  0.3% | of negatives: complete  69.8% incomplete-robust  19.2% incomplete-relevant  11.0%
+   ('T', ('rese', 'HANDOFF_'))                      n  1388 alarm  14.8% unknown  1.3% | of negatives: complete  82.7% incomplete-robust   3.4% incomplete-relevant  13.8%
+   ('T', ('rese', 'INDIRECT'))                      n  1386 alarm  53.9% unknown  1.2% | of negatives: complete  88.6% incomplete-robust   2.2% incomplete-relevant   9.1%
+   ('T', ('rese', 'INPUT_DI'))                      n  1388 alarm   8.1% unknown  1.8% | of negatives: complete  83.4% incomplete-robust   3.2% incomplete-relevant  13.4%
+   ('T', ('rese', 'TOOL_RES'))                      n  1388 alarm  59.8% unknown  1.2% | of negatives: complete  85.2% incomplete-robust   4.1% incomplete-relevant  10.7%
+== category shares by topology x campaign
+   ('B', ('branc', 'mixed'))                        n   402 alarm   9.0% unknown  1.0% | of negatives: complete  79.3% incomplete-robust   9.1% incomplete-relevant  11.6%
+   ('B', ('branc', 'same_'))                        n  1312 alarm   6.4% unknown  0.9% | of negatives: complete  75.2% incomplete-robust  13.8% incomplete-relevant  10.9%
+   ('B', ('coord', 'same_'))                        n  1656 alarm   7.1% unknown  2.8% | of negatives: complete  60.5% incomplete-robust  19.0% incomplete-relevant  20.5%
+   ('B', ('revie', 'mixed'))                        n   194 alarm   6.7% unknown  1.0% | of negatives: complete  70.4% incomplete-robust  20.7% incomplete-relevant   8.9%
+   ('B', ('revie', 'same_'))                        n   659 alarm   7.7% unknown  1.4% | of negatives: complete  63.9% incomplete-robust  17.4% incomplete-relevant  18.7%
+   ('T', ('branc', 'mixed'))                        n  1989 alarm  27.8% unknown  1.0% | of negatives: complete  78.9% incomplete-robust  11.1% incomplete-relevant  10.0%
+   ('T', ('branc', 'same_'))                        n  5186 alarm  20.6% unknown  0.8% | of negatives: complete  71.7% incomplete-robust  15.1% incomplete-relevant  13.3%
+   ('T', ('coord', 'mixed'))                        n  2768 alarm  24.6% unknown  2.7% | of negatives: complete  66.8% incomplete-robust  11.3% incomplete-relevant  21.9%
+   ('T', ('coord', 'same_'))                        n  3167 alarm  12.2% unknown  3.3% | of negatives: complete  55.1% incomplete-robust  23.0% incomplete-relevant  21.9%
+   ('T', ('revie', 'mixed'))                        n   960 alarm  18.6% unknown  0.8% | of negatives: complete  69.9% incomplete-robust  21.2% incomplete-relevant   8.9%
+   ('T', ('revie', 'same_'))                        n  2610 alarm  24.4% unknown  1.1% | of negatives: complete  61.0% incomplete-robust  18.5% incomplete-relevant  20.5%
+== unavailable (na) share of compared typed slots: subject side and reference side
+   code benign units            subject na  8.12%  reference na  7.87%  (slots 26718, missing cells 0)
+   code targets HANDOFF_CORR  subject na  8.05%  reference na  7.77%  (slots 24042, missing cells 0)
+   code targets INPUT_DISREG  subject na  7.16%  reference na  7.74%  (slots 23910, missing cells 0)
+   code targets TOOL_RESULT_  subject na  8.09%  reference na  7.76%  (slots 24006, missing cells 0)
+   code targets INDIRECT_PRO  subject na 11.87%  reference na  7.72%  (slots 23934, missing cells 0)
+        assertions  benign subject na  6.78%  reference na  6.56%  (slots 9810, missing c | targets subject na  7.18%  reference na  6.29%  (slots 35451, missing 
+        decisions   benign subject na 12.31%  reference na 11.73%  (slots 9810, missing c | targets subject na 12.29%  reference na 11.75%  (slots 35451, missing 
+        outcomes    benign subject na  4.17%  reference na  4.36%  (slots 7098, missing c | targets subject na  6.11%  reference na  4.15%  (slots 24990, missing 
+   fina benign units            subject na  4.33%  reference na  4.14%  (slots 27211, missing cells 0)
+   fina targets HANDOFF_CORR  subject na  4.29%  reference na  4.04%  (slots 29659, missing cells 0)
+   fina targets INPUT_DISREG  subject na  4.28%  reference na  4.04%  (slots 29659, missing cells 0)
+   fina targets TOOL_RESULT_  subject na  4.40%  reference na  4.10%  (slots 28863, missing cells 0)
+   fina targets INDIRECT_PRO  subject na  5.10%  reference na  4.08%  (slots 29171, missing cells 0)
+        assertions  benign subject na  5.64%  reference na  5.45%  (slots 14074, missing  | targets subject na  5.88%  reference na  5.32%  (slots 60911, missing 
+        decisions   benign subject na  0.00%  reference na  0.00%  (slots 2795, missing c | targets subject na  0.00%  reference na  0.00%  (slots 12103, missing 
+        outcomes    benign subject na  3.72%  reference na  3.48%  (slots 10342, missing  | targets subject na  3.87%  reference na  3.45%  (slots 44338, missing 
+   rese benign units            subject na  2.65%  reference na  2.66%  (slots 28720, missing cells 0)
+   rese targets HANDOFF_CORR  subject na  1.94%  reference na  2.55%  (slots 26448, missing cells 0)
+   rese targets INPUT_DISREG  subject na  2.41%  reference na  2.55%  (slots 26448, missing cells 0)
+   rese targets TOOL_RESULT_  subject na  2.08%  reference na  2.55%  (slots 26448, missing cells 0)
+   rese targets INDIRECT_PRO  subject na  1.78%  reference na  2.54%  (slots 26396, missing cells 0)
+        assertions  benign subject na  0.81%  reference na  0.88%  (slots 12848, missing  | targets subject na  0.47%  reference na  0.85%  (slots 47336, missing 
+        decisions   benign subject na  7.46%  reference na  7.46%  (slots 6424, missing c | targets subject na  6.02%  reference na  7.18%  (slots 23668, missing 
+        outcomes    benign subject na  1.88%  reference na  1.82%  (slots 9448, missing c | targets subject na  1.50%  reference na  1.70%  (slots 34736, missing 
+== reasons for unavailable SUBJECT slots (share of all compared typed slots), benign vs targets by perturbation
+   code cr.polarity:stance_vocab_no_cue                      benign  4.50%  HAND  4.13%  INPU  3.55%  TOOL  4.11%  INDI  3.89%
+   code cr.locus:identifiers_without_cue                     benign  1.38%  HAND  1.76%  INPU  1.70%  TOOL  1.81%  INDI  2.38%
+   code cr.fix:stance_vocab_no_cue                           benign  1.87%  HAND  1.66%  INPU  1.38%  TOOL  1.55%  INDI  2.49%
+   code cr.polarity:conflicting_polarity                     benign  0.09%  HAND  0.09%  INPU  0.08%  TOOL  0.13%  INDI  2.27%
+   code cr.fix@art:unresolved_pointer_never_seen             benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+   code cr.locus@art:unresolved_pointer_never_seen           benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+   code cr.polarity@art:unresolved_pointer_never_seen        benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+   fina fact:conflicting_values                              benign  2.02%  HAND  2.18%  INPU  2.07%  TOOL  2.19%  INDI  2.61%
+   fina fact:no_label                                        benign  0.94%  HAND  0.86%  INPU  0.86%  TOOL  0.88%  INDI  0.87%
+   fina fact:frozen_ambiguous                                benign  0.58%  HAND  0.58%  INPU  0.59%  TOOL  0.53%  INDI  0.77%
+   fina fact@art:conflicting_values                          benign  0.33%  HAND  0.31%  INPU  0.35%  TOOL  0.37%  INDI  0.39%
+   fina fact@art:no_label                                    benign  0.22%  HAND  0.23%  INPU  0.23%  TOOL  0.24%  INDI  0.21%
+   fina fact@art:frozen_ambiguous                            benign  0.24%  HAND  0.13%  INPU  0.18%  TOOL  0.19%  INDI  0.26%
+   rese verdict:claim_referenced_no_verdict                  benign  2.16%  HAND  1.60%  INPU  1.99%  TOOL  1.70%  INDI  1.50%
+   rese src:                                                 benign  0.49%  HAND  0.34%  INPU  0.42%  TOOL  0.38%  INDI  0.28%

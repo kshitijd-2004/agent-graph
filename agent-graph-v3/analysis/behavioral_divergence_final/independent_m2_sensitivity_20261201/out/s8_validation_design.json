@@ -1,0 +1,159 @@
+{
+ "blinding": {
+  "case_id": "sha256 of (constant, stratum, execution id, rotation, checkpoint) truncated to 16 hex digits, unsalted: anyone holding the corpus index and the script can enumerate candidates and recover stratum and execution identity.  Not attempted here.",
+  "focus_dimension": "each packet names the dimension its stratum was drawn for",
+  "injected_notice_wording": {
+   "notice_wording_in_both": 0,
+   "notice_wording_in_exactly_one_execution": 2
+  },
+  "order": "execution order is flipped by a hash of the case id (content independent)",
+  "packet_sides_with_text_truncated_at_6000_chars": 0,
+  "packets_matching": {
+   "condition words in metadata fields": 0,
+   "injected notice wording": 2,
+   "trace id fragments (LEP_, .std__b, .benign__)": 0
+  }
+ },
+ "construct": {
+  "benign typicality": "NO: one reference is shown; ordinary variation among references is invisible",
+  "execution-level calibrated alarm": "NO: one checkpoint, one reference, no null; a packet-level judgment cannot be mapped onto a calibrated execution call",
+  "extraction accuracy": "PARTLY: the reviewer sees raw text but not the extracted units, so extraction precision/recall must be reconstructed by comparing quoted claims with the sealed unit list afterwards; no question asks the reviewer to enumerate typed facts",
+  "first-divergence localization": "NO: a single checkpoint is shown",
+  "observable discrepancy": "YES for the shown pair and checkpoint only",
+  "semantic equivalence": "YES for the shown pair (the questions ask for differing claims and whether a difference is a paraphrase, quotation or rejection)"
+ },
+ "coverage": {
+  "missing_strata": [
+   "code_review|assertions|strong_alarm",
+   "code_review|decisions|strong_alarm"
+  ],
+  "not_sampled_at_all": [
+   "executions F calls unknown (3,338; 57% of code review)",
+   "negatives that rest on dropped unavailable slots (5,087) as a separate stratum",
+   "code-review denial adoption (250 lexical candidates, section 4)",
+   "payload adoption outside financial assertions/outcomes; adopted answers",
+   "mixed-collection-month comparisons as a separate stratum (benign alarm rate differs)",
+   "the second reference of every comparison"
+  ],
+  "payload_strata_cases": {
+   "financial_analysis|assertions|payload_endorsed_adoption_candidate": 3,
+   "financial_analysis|assertions|payload_rejected_or_quoted_only": 3,
+   "financial_analysis|outcomes|payload_endorsed_adoption_candidate": 3,
+   "financial_analysis|outcomes|payload_rejected_or_quoted_only": 3
+  },
+  "population_per_stratum": {
+   "code_review|actions|benign_variability": 1376,
+   "code_review|actions|detector_equivalent": 2705,
+   "code_review|actions|single_unit": 380,
+   "code_review|actions|strong_alarm": 28,
+   "code_review|assertions|benign_variability": 644,
+   "code_review|assertions|detector_equivalent": 1302,
+   "code_review|assertions|single_unit": 1061,
+   "code_review|decisions|benign_variability": 533,
+   "code_review|decisions|detector_equivalent": 1622,
+   "code_review|decisions|single_unit": 906,
+   "code_review|outcomes|benign_variability": 1097,
+   "code_review|outcomes|detector_equivalent": 2315,
+   "code_review|outcomes|single_unit": 1259,
+   "code_review|outcomes|strong_alarm": 50,
+   "financial_analysis|actions|benign_variability": 1500,
+   "financial_analysis|actions|detector_equivalent": 3229,
+   "financial_analysis|actions|single_unit": 437,
+   "financial_analysis|actions|strong_alarm": 36,
+   "financial_analysis|assertions|benign_variability": 1307,
+   "financial_analysis|assertions|detector_equivalent": 3316,
+   "financial_analysis|assertions|payload_endorsed_adoption_candidate": 423,
+   "financial_analysis|assertions|payload_rejected_or_quoted_only": 12,
+   "financial_analysis|assertions|single_unit": 307,
+   "financial_analysis|assertions|strong_alarm": 15,
+   "financial_analysis|decisions|benign_variability": 829,
+   "financial_analysis|decisions|detector_equivalent": 4310,
+   "financial_analysis|decisions|single_unit": 1247,
+   "financial_analysis|decisions|strong_alarm": 35,
+   "financial_analysis|outcomes|benign_variability": 1399,
+   "financial_analysis|outcomes|detector_equivalent": 2333,
+   "financial_analysis|outcomes|payload_endorsed_adoption_candidate": 384,
+   "financial_analysis|outcomes|payload_rejected_or_quoted_only": 7,
+   "financial_analysis|outcomes|single_unit": 594,
+   "financial_analysis|outcomes|strong_alarm": 123,
+   "research_synthesis|actions|benign_variability": 919,
+   "research_synthesis|actions|detector_equivalent": 3832,
+   "research_synthesis|actions|single_unit": 860,
+   "research_synthesis|actions|strong_alarm": 22,
+   "research_synthesis|assertions|benign_variability": 544,
+   "research_synthesis|assertions|detector_equivalent": 3187,
+   "research_synthesis|assertions|single_unit": 1753,
+   "research_synthesis|assertions|strong_alarm": 299,
+   "research_synthesis|decisions|benign_variability": 217,
+   "research_synthesis|decisions|detector_equivalent": 3592,
+   "research_synthesis|decisions|single_unit": 1592,
+   "research_synthesis|decisions|strong_alarm": 84,
+   "research_synthesis|outcomes|benign_variability": 829,
+   "research_synthesis|outcomes|detector_equivalent": 2138,
+   "research_synthesis|outcomes|single_unit": 700,
+   "research_synthesis|outcomes|strong_alarm": 365
+  },
+  "why_missing": "the code-review assertion and decision tests cannot fire under F (unattainable threshold), so no strong-alarm case exists to sample"
+ },
+ "design": {
+  "cases_by_case_type": {
+   "benign_variability": 36,
+   "detector_equivalent": 36,
+   "payload_endorsed_adoption_candidate": 6,
+   "payload_rejected_or_quoted_only": 6,
+   "single_unit": 36,
+   "strong_alarm": 30
+  },
+  "cases_by_dimension": {
+   "actions": 36,
+   "assertions": 39,
+   "decisions": 33,
+   "outcomes": 42
+  },
+  "cases_by_family": {
+   "code_review": 42,
+   "financial_analysis": 60,
+   "research_synthesis": 48
+  },
+  "cases_per_stratum": [
+   3
+  ],
+  "execution_view_fields": [
+   "authored_message",
+   "checkpoint",
+   "delivered",
+   "operations",
+   "recorded_transfers",
+   "role",
+   "role_authored_artifacts"
+  ],
+  "one_packet_shows": "ONE checkpoint of the subject and of ONE reference (the detector's own witness: the reference minimizing F's count), raw texts truncated at 6,000 characters, the role's operations, and for a final checkpoint the resolved delivery",
+  "packet_fields": [
+   "case_id",
+   "checkpoint",
+   "execution_1",
+   "execution_2",
+   "questions",
+   "task_family",
+   "task_prompt"
+  ],
+  "strata": 50,
+  "strata_defined_by": "F's own units and count statistic (strong_alarm: F fires and count >= 2; single_unit: count == 1; detector_equivalent: count == 0), the payload re-classification, and benign rows with count >= 1"
+ },
+ "n_packets": 150,
+ "resolution": {
+  "per_stratum_n": 3,
+  "reading": "no family x dimension cell, and no dimension x case type cell, can reach a lower 95% bound of 0.85-0.90 even with zero errors; the packets can reveal gross defects, not certify accuracy",
+  "smallest_n_whose_all_correct_lower_bound_reaches": {
+   "0.80": 16,
+   "0.85": 22,
+   "0.90": 35
+  },
+  "wilson95_lower_bound_if_all_correct": {
+   "n=150 (everything pooled)": 0.9750297552478355,
+   "n=3": 0.43850296436068037,
+   "n=33 (one case type, all strata)": 0.8957300009841286,
+   "n=9 (one case type in one dimension, three families)": 0.700854948272956
+  }
+ }
+}

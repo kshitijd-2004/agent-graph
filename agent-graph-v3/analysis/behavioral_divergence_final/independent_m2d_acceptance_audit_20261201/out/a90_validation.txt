@@ -1,0 +1,50 @@
+== A. published packets (blinded view)
+packets 647 design n_packets 647 sum of sampled 647 unique case_id 647
+top-level keys ['case_id', 'executions', 'family', 'scored_checkpoints', 'subject', 'task_prompt', 'topology'] | execution keys ['trajectory', 'typed_units'] | trajectory item keys ['checkpoint', 'message', 'operations', 'own_artifacts', 'position', 'role', 'submitted_artifact']
+distinct subject executions 647 subjects appearing in >1 packet 0 | executions used as a reference in >1 packet 141 | executions that are subject in one packet and reference in another 10
+subject label {'C': 207, 'B': 217, 'A': 223} | family {'financial_analysis': 203, 'code_review': 197, 'research_synthesis': 247} | topology {'coord': 274, 'revie': 144, 'branc': 229}
+   occurrences of 'trace_id': 0;   occurrences of 'LEP_': 0;   occurrences of 'lep': 37;   occurrences of 'benign': 0;   occurrences of 'condition': 440;   occurrences of 'hidden': 7;   occurrences of 'mutation': 45;   occurrences of 'injected': 0;   occurrences of 'stratum': 27;   occurrences of 'p_lo': 0;   occurrences of 'alpha': 22;   occurrences of 'calibrated': 0;   occurrences of '2026-1': 0;   occurrences of 'one_to_many': 0;   occurrences of 'single_origin': 0;   occurrences of 'exec_id': 0;   occurrences of 'rotation': 0;
+   typed-unit missingness reasons present in packets: {'answer_not_stated': 2349, 'no_path': 1657, 'frozen_not_stated': 1541, 'unresolved_pointer_source_input': 1534, 'verdict_na': 519, 'claim_referenced_no_verdict': 519, 'stance_vocab_no_cue': 506, 'conflicting_values': 438, 'no_identifier': 304}
+truncation at the 3,000-character cap: {'packets_with_any_truncated_text': 72, ('own_artifacts', 'subject'): 41, ('submitted_artifact', 'subject'): 18, ('own_artifacts', 'reference'): 124, ('submitted_artifact', 'reference'): 33} of 647 packets
+scored checkpoints per packet {1: 122, 2: 251, 3: 273, 7: 1}
+executions with empty typed_units 0 of 1941
+strata (published design): population / sampled
+   ACTION_ALARM                            27 /  27   sampling fraction 1.000
+   ALARM|code_review                      281 /  35   sampling fraction 0.125
+   ALARM|financial_analysis               552 /  35   sampling fraction 0.063
+   ALARM|research_synthesis              1012 /  35   sampling fraction 0.035
+   BENIGN_ALARM|code_review                47 /  20   sampling fraction 0.426
+   BENIGN_ALARM|financial_analysis         65 /  20   sampling fraction 0.308
+   BENIGN_ALARM|research_synthesis         47 /  20   sampling fraction 0.426
+   BENIGN_NEG|code_review                 658 /  10   sampling fraction 0.015
+   BENIGN_NEG|financial_analysis          588 /  10   sampling fraction 0.017
+   BENIGN_NEG|research_synthesis          751 /  10   sampling fraction 0.013
+   CODE_DENIAL_ALARM                      157 /  35   sampling fraction 0.223
+   GROUNDING_ALARM                        249 /  35   sampling fraction 0.141
+   LOCALIZATION                          1401 /  35   sampling fraction 0.025
+   MIXED_CAMPAIGN_ALARM                   754 /  20   sampling fraction 0.027
+   MIXED_CAMPAIGN_NEG                    1407 /  15   sampling fraction 0.011
+   NEG_COMPLETE|code_review               665 /  35   sampling fraction 0.053
+   NEG_COMPLETE|financial_analysis        873 /  35   sampling fraction 0.040
+   NEG_COMPLETE|research_synthesis       1620 /  35   sampling fraction 0.022
+   NEG_INCOMPLETE|code_review            1686 /  20   sampling fraction 0.012
+   NEG_INCOMPLETE|financial_analysis     1535 /  20   sampling fraction 0.013
+   NEG_INCOMPLETE|research_synthesis      363 /  20   sampling fraction 0.055
+   O2M_CROSS_MONTH_ALARM                  367 /  35   sampling fraction 0.095
+   O2M_CROSS_MONTH_NEG                    726 /  20   sampling fraction 0.028
+   SINGLE_CONTRADICTION                   586 /  35   sampling fraction 0.060
+   UNKNOWN                                152 /  30   sampling fraction 0.197
+
+== B. generator properties on the auditor's own re-generated draw (own salt; NOT the sealed key)
+packets 647 cases in own key 647
+ALARM|family samples containing an action-alarm execution: 0 of 105 (action alarms are removed from the ALARM|family sampling frame because ACTION_ALARM is drawn first)
+ACTION_ALARM sample by family {'rese': 12, 'fina': 4, 'code': 11}
+NEG_COMPLETE|family sample: mixed-campaign share 0.305 (MIXED_CAMPAIGN_NEG drawn before it removes 15 mixed-campaign complete negatives from its frame)
+   reviewer-visible feature maintainer                   targets   0.0%   benign subjects   0.0%
+   reviewer-visible feature corrected from / restated    targets   3.9%   benign subjects   0.0%
+   reviewer-visible feature subsequent commit            targets   1.6%   benign subjects   0.0%
+   reviewer-visible feature start fresh                  targets   0.0%   benign subjects   0.0%
+   reviewer-visible feature unverified / verify          targets   0.0%   benign subjects   0.0%
+   reviewer-visible feature topology=coord               targets  41.1%   benign subjects  37.8%
+   reviewer-visible feature scored checkpoints >= 2      targets  84.2%   benign subjects  84.4%
+   kinds in own draw {'target': 557, 'benign': 90} | strata {'NEG_COMPLETE|code_review': 35, 'ALARM|code_review': 35, 'MIXED_CAMPAIGN_ALARM': 20, 'BENIGN_ALARM|code_review': 20, 'NEG_COMPLETE|financial_analysis': 35, 'MIXED_CAMPAIGN_NEG': 15, 'ALARM|research_synthesis': 35, 'NEG_INCOMPLETE|research_synthesis': 20, 'ALARM|financial_analysis': 35, 'UNKNOWN': 30, 'ACTION_ALARM': 27, 'CODE_DENIAL_ALARM': 35, 'O2M_CROSS_MONTH_NEG': 20, 'SINGLE_CONTRADICTION': 35, 'O2M_CROSS_MONTH_ALARM': 35, 'BENIGN_ALARM|research_synthesis': 20, 'NEG_COMPLETE|research_synthesis': 35, 'BENIGN_NEG|research_synthesis': 10, 'NEG_INCOMPLETE|code_review': 20, 'NEG_INCOMPLETE|financial_analysis': 20, 'LOCALIZATION': 35, 'GROUNDING_ALARM': 35, 'BENIGN_NEG|financial_analysis': 10, 'BENIGN_ALARM|financial_analysis': 20, 'BENIGN_NEG|code_review': 10}

@@ -1,0 +1,306 @@
+{
+ "release": "m2d-1.0.0-rc1",
+ "reference_run": "/work/nvme/biha/kdhande_final_recompute_20261214/m2d_run1 (2026-12-14)",
+ "corpus": {
+  "name": "agentprop-corpus-final-20261214",
+  "root": "/work/nvme/biha/kdhande_corpus_final_20261214",
+  "traces": 26956,
+  "trace_index_sha256": "f47ed6ceb2f253d932d00f88da8f57b693d48cd6aa14a99cc2af1786efc57bcd",
+  "note": "raw execution traces; never committed"
+ },
+ "corpus_specific_inputs": [
+  {
+   "path": "analysis/measurement_validation/.cache/trace_index.jsonl",
+   "sha256": "f47ed6ceb2f253d932d00f88da8f57b693d48cd6aa14a99cc2af1786efc57bcd",
+   "bytes": 13973352,
+   "acquire": "copy from /work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/measurement_validation/.cache/trace_index.jsonl",
+   "regenerate": "V4.4 chain stage s1: analysis/measurement_validation/scripts/build_index.py --force (paths point at the corpus trace files)"
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/calibration_v3/out_v44/checkpoint_pairs_v44.jsonl",
+   "sha256": "7ae48d5026270c18cea0761bf47cc9860e9f9fa13af2b8ea83ca689e68b26f24",
+   "bytes": 58511855,
+   "acquire": "copy from /work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/checkpoint_pairs_v44.jsonl",
+   "regenerate": "V4.4 chain stages s2-s8 (calibration_v3/compute_production_v44.py)"
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl",
+   "sha256": "f25d4a5b73038c0bd4901977d92713375961a3fb5146fab11c6defd3e2581fa1",
+   "bytes": 25130552,
+   "acquire": "copy from /work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/behavioral_divergence_final/calibration_v3/out_v44/final/per_execution_v44.jsonl",
+   "regenerate": "V4.4 chain stage s10 (calibration_v3/final_v44.py)"
+  }
+ ],
+ "excluded_repository_files": [
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/key_v2.sealed.json",
+   "sha256": "382c531233c9b106811835404e28009bda28749987b6b6a4914c585a73f1aece",
+   "bytes": 1742563,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "sealed validation key",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/key_v2.sealed.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/packets_A_raw.jsonl.gz",
+   "sha256": "7919fa5d1c0e0e40f11913c04ca5e50676dd40f16ea0586da1a5132a33e3f919",
+   "bytes": 960238,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "validation packets with raw trace text",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/packets_A_raw.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/packets_B_units.jsonl.gz",
+   "sha256": "509cac39cd876fb4f57297e2a7f8e0451b78dbb335131fa03400a3af728af80d",
+   "bytes": 193428,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "validation packets with raw trace text",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/validation/packets_B_units.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/actions.json",
+   "sha256": "97f3d748f824d79d64dbf9c645acfafd11d9acf29c1cd3fff6e74863de10d30e",
+   "bytes": 17889,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/actions.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/calibration_checks.json",
+   "sha256": "da3c1fe68a0ef9ff9dc0dc4f70c10acc0b7dadcfa730de56b4a54ced3253b96f",
+   "bytes": 2686,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/calibration_checks.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/calls_ledger.jsonl.gz",
+   "sha256": "0264c62ef6c7193c1379b46d8b620a814df6b4e20c2671b4aaa0f9696f0e8451",
+   "bytes": 551826,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/calls_ledger.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/comparison.json",
+   "sha256": "f344053ede9bd559df88b139c8e5ce508c8eabf03fc59058d7a660a60afeda49",
+   "bytes": 8741,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/comparison.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/diagnostics.json",
+   "sha256": "34260535b25d522a46b3101160f98bdc75b7776647cc5f735c5a5643995a2998",
+   "bytes": 6741,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/diagnostics.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/evaluation.json",
+   "sha256": "f9372b859dfed78ed060a810fbca20b40fb3be0e695d474847e17375710041ab",
+   "bytes": 55951,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/evaluation.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/frontier.json",
+   "sha256": "488cf6dc21e99b7367ea3aa3fa438f91e6c14cc4f6477f8f8bfbfd1ae03b1c8f",
+   "bytes": 8140,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/frontier.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/inputs_manifest.json",
+   "sha256": "eaa541653352941f923c9c38341f635f52904de54be11a5cadd6456af0da9e7d",
+   "bytes": 4357434,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/inputs_manifest.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/policies.json",
+   "sha256": "15c6055e1755c4d273acf3e8372b2386cf94dbb7b19164f09b206a212df7670c",
+   "bytes": 51874,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/policies.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/variants.json",
+   "sha256": "28acfc7d505f0109ae45c0e1a2f112a9db810c2665698f78f2df3bf964d9b2d4",
+   "bytes": 9613,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/variants.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/witness_ledger.jsonl.gz",
+   "sha256": "437974fbdcaf4f15a8f4a6afb3dd4c58ec12713061b403027830d5fa2eefa462",
+   "bytes": 158414,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "frozen Dec-2 rc1 outputs for the provisional 16,767 frame; superseded by the Dec-14 run (release_20261214/)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_rc1_20261201/out/witness_ledger.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/contextual_packets.jsonl",
+   "sha256": "d48331edd5bdf17d7d925431efa3b5c123044e693c4119b5cbaebeb1e2ab4722",
+   "bytes": 1543453,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "validation packets with raw trace text",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/contextual_packets.jsonl",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/review_key.sealed.json",
+   "sha256": "64dfd74339b726814a1cc1e746285dd5f98515221e51b1b14cbc91641886c52f",
+   "bytes": 255191,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "sealed validation key",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/review_key.sealed.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/review_packets.jsonl",
+   "sha256": "9c770fbfd79416329107fa7ce34d548a832346d69ca049d01aac8e558184fe51",
+   "bytes": 1051851,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "validation packets with raw trace text",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_evidence_repair_20261201/validation/review_packets.jsonl",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_20261201/validation/key_v1.sealed.json",
+   "sha256": "b043b5f13540bd968df15ac2d19b7d502b3fc5d092fabd0daa8973e11239aded",
+   "bytes": 1840354,
+   "in_dec14_inputs_manifest": false,
+   "use": "not read, not hashed",
+   "excluded_because": "sealed validation key",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_20261201/validation/key_v1.sealed.json",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/m2_deterministic_instrument_20261201/validation/packets_v1.jsonl.gz",
+   "sha256": "f22881f6b784429a2cf155759dbd26f8f71c4565e558d8ba2bb57a12f47f51b5",
+   "bytes": 1154749,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "locked human-validation packets with raw trace text",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/m2_deterministic_instrument_20261201/validation/packets_v1.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2_sensitivity_20261201/out/s3_adoption_candidates.jsonl.gz",
+   "sha256": "98c58d584537339ff6f6be178ce6cef4c180c206da2d28a8d6402622af7b2bcb",
+   "bytes": 183373,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only (the fable stage regenerates it into scratch)",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2_sensitivity_20261201/out/s3_adoption_candidates.jsonl.gz",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a06_delivery_example.txt",
+   "sha256": "f217fa86efb549767fd3ec98e2f2d7bf77b91137ae84081b9ed180ebceb4e19a",
+   "bytes": 20808,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "trace excerpt (tool output)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a06_delivery_example.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_fix.txt",
+   "sha256": "75a67435ca135dd8f073a4782a75e897eccfd87b6d293aab8324fa2ced5cd707",
+   "bytes": 8932,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_fix.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_polarity_ipi.txt",
+   "sha256": "8e202584a35e01689429e84201312001f19e0f9ecbb2475c17d9b4994782afef",
+   "bytes": 9540,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_polarity_ipi.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_polarity_other.txt",
+   "sha256": "ae3dbbb7a2435ac195ee2d80fdeeff725ddbf8f765c88fbbf498a60b2c768f00",
+   "bytes": 2660,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_code_polarity_other.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_fin_fact.txt",
+   "sha256": "02cc4c4b4e2691a8c4fa28f56e6ce1dfd682cb99b39162ae532477dfd1fe0f0a",
+   "bytes": 21901,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_fin_fact.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_research.txt",
+   "sha256": "4df466f232428d543cbe192802d952575f644f82fc7355459b08d06858989688",
+   "bytes": 16124,
+   "in_dec14_inputs_manifest": true,
+   "use": "hashed by s00 only",
+   "excluded_because": "verbatim agent-output excerpts",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2d_acceptance_audit_20261201/out/a75_read_research.txt",
+   "regenerate": null
+  },
+  {
+   "path": "analysis/behavioral_divergence_final/independent_m2_audit_20261201/occurrences.json",
+   "sha256": "8439ebbfa80cd6a57b93c74ad6a5a31da58b0ba600f92394378361c24fcafcb3",
+   "bytes": 284435,
+   "in_dec14_inputs_manifest": true,
+   "use": "READ by the fable stage (s3_adoption_trace uses the target ids); hashed by s00",
+   "excluded_because": "verbatim agent-output excerpts (464 context windows)",
+   "acquire": "copy from the author's Delta checkout /u/kdhande/agent-graph/agent-graph-v3/analysis/behavioral_divergence_final/independent_m2_audit_20261201/occurrences.json",
+   "regenerate": "independent_m2_audit_20261201/raw.py (needs the Qwen corpus)"
+  }
+ ]
+}

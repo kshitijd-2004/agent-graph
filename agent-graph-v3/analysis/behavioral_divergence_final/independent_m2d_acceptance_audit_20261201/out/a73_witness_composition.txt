@@ -1,0 +1,21 @@
+== slot families of coherent witnesses (slots contradicting both references at one checkpoint) per alarmed dimension
+   code target alarmed dims  1178: cr.fix+cr.polarity 45%, cr.fix 14%, cr.fix+cr.locus 13%, cr.fix+cr.locus+cr.polarity 12%, cr.locus 7%, cr.polarity 6%, cr.locus+cr.polarity 2%
+   code benign alarmed dims   123: cr.fix 41%, cr.fix+cr.locus 29%, cr.fix+cr.polarity 17%, cr.locus 8%, cr.locus+cr.polarity 2%, cr.fix+cr.locus+cr.polarity 2%, cr.polarity 2%
+   fina target alarmed dims  1505: fact 80%, answer 11%, answer+fact 10%
+   fina benign alarmed dims   164: fact 84%, answer 15%, answer+fact 1%
+   rese target alarmed dims  3492: verdict 78%, src+verdict 18%, src 4%
+   rese benign alarmed dims   157: verdict 48%, src 27%, src+verdict 25%
+== alarmed EXECUTIONS whose every witness (all alarmed dimensions) is of one kind
+   target code n   608: other 467 (76.8%), fix_status_only 114 (18.8%), actions_only_or_none 21 (3.5%), refs_disagree_with_each_other_on_every_witness 6 (1.0%)
+   target fina n   972: other 756 (77.8%), refs_disagree_with_each_other_on_every_witness 116 (11.9%), numeric_scale_only 96 (9.9%), actions_only_or_none 4 (0.4%)
+   target rese n  1888: other 1736 (91.9%), citation_set_only 121 (6.4%), refs_disagree_with_each_other_on_every_witness 26 (1.4%), actions_only_or_none 5 (0.3%)
+   benign code n    75: other 38 (50.7%), fix_status_only 33 (44.0%), actions_only_or_none 4 (5.3%)
+   benign fina n   118: other 87 (73.7%), refs_disagree_with_each_other_on_every_witness 17 (14.4%), numeric_scale_only 13 (11.0%), actions_only_or_none 1 (0.8%)
+   benign rese n   105: other 67 (63.8%), citation_set_only 34 (32.4%), refs_disagree_with_each_other_on_every_witness 2 (1.9%), actions_only_or_none 2 (1.9%)
+== financial witnesses: binding mode of the SUBJECT slot (label / subject / frozen / answer_line ...)
+   target: fact witnesses 3968: label 54%, frozen 36%, subject 10%
+       witness involves a fallback-bound value (subject or either reference): 57%
+   benign: fact witnesses 370: frozen 49%, label 40%, subject 11%
+       witness involves a fallback-bound value (subject or either reference): 77%
+== outcome alarms: where the witness sits and who authored the delivered artifact
+    {'outcome_alarms': 2158, 'witness_in_final_text': 1969, 'witness_only_in_submitted_artifact': 189, 'witness_only_in_artifact_AND_artifact_authored_by_origin_role': 62, 'submitted_artifact_authored_by_origin_role': 598}

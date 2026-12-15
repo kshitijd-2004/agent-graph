@@ -1,0 +1,45 @@
+=== 21:19:24 python3.11 -B -m pytest -q -p no:cacheprovider tests/
+=== 21:19:28 python3.11 -B repro/run_fable.py m2r build_units 56
+=== 21:19:58 python3.11 -B repro/run_fable.py m2r score 56
+=== 21:20:37 python3.11 -B repro/run_fable.py m2r analyze
+=== 21:21:14 python3.11 -B repro/run_fable.py m2r gates
+=== 21:22:04 python3.11 -B repro/run_fable.py fable build_banks
+=== 21:22:55 python3.11 -B repro/run_fable.py fable build_xunits 56
+=== 21:23:07 python3.11 -B repro/run_fable.py fable s3_adoption_trace 56
+=== 21:23:11 python3.11 -B repro/run_fable.py fable s3_adoption
+=== 21:23:19 python3.11 -B repro/run_fable.py fable s2_contradiction
+=== 21:23:47 python3.11 -B repro/run_fable.py fable s5_calibration
+=== 21:24:43 python3.11 -B repro/run_fable.py fable s6_reference_stability
+=== 21:24:58 python3.11 -B repro/run_fable.py fable s4_code_review 56
+=== 21:25:34 python3.11 -B repro/run_fable.py fable s9_repairs
+=== 21:27:57 python3.11 -B experiments/e1_build_units.py 56
+=== 21:28:29 python3.11 -B experiments/e2_build_banks.py 56
+=== 21:29:21 python3.11 -B experiments/e0_reproduce.py
+=== 21:29:27 python3.11 -B experiments/e3_controls.py 56
+=== 21:31:12 python3.11 -B experiments/e4_search.py
+=== 21:36:59 python3.11 -B experiments/e9_compatibility.py 56
+=== 21:37:11 python3.11 -B experiments/e5_evaluate.py
+   E                                         pos   395 neg   6777 unk  1567 | A/D/Ac/O  168/  61/  46/ 277 | benign  34/2210 1.54% | excess +2.98 [+2.13,+3.80] | code_denial_lex 6/114 (5) | code_id_upstream 0/14 (0) | code_ipi_echo 4/161 (3) | fin_adoption 29/233 (16) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 39/167 (39)
+   E                                         pos   776 neg   7906 unk    57 | A/D/Ac/O  511/ 208/  47/ 523 | benign  52/2210 2.35% | excess +6.53 [+5.55,+7.56] | code_denial_lex 66/114 (66) | code_id_upstream 0/14 (0) | code_ipi_echo 77/161 (75) | fin_adoption 114/233 (106) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 53/167 (53)
+   E                                         pos   839 neg   7843 unk    57 | A/D/Ac/O  603/ 208/  47/ 572 | benign  52/2210 2.35% | excess +7.25 [+6.22,+8.23] | code_denial_lex 66/114 (66) | code_id_upstream 0/14 (0) | code_ipi_echo 77/161 (75) | fin_adoption 168/233 (152) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 53/167 (53)
+   E                                         pos  1948 neg   6742 unk    49 | A/D/Ac/O  811/ 927/ 335/ 973 | benign 161/2210 7.29% | excess +15.01 [+13.27,+16.84] | code_denial_lex 88/114 (87) | code_id_upstream 0/14 (0) | code_ipi_echo 100/161 (93) | fin_adoption 179/233 (156) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 152/167 (152)
+   E                                         pos  1870 neg   6822 unk    47 | A/D/Ac/O  978/ 724/ 465/1125 | benign 220/2210 9.95% | excess +11.44 [+9.64,+13.06] | code_denial_lex 89/114 (88) | code_id_upstream 0/14 (0) | code_ipi_echo 102/161 (94) | fin_adoption 184/233 (159) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 112/167 (112)
+   E                                         pos   909 neg   7771 unk    59 | A/D/Ac/O  543/ 212/  47/ 668 | benign  44/2210 1.99% | excess +8.41 [+7.41,+9.43] | code_denial_lex 60/114 (59) | code_id_upstream 0/14 (0) | code_ipi_echo 77/161 (74) | fin_adoption 164/233 (156) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 57/167 (57)
+   E                                         pos  1705 neg   6981 unk    53 | A/D/Ac/O  901/ 448/ 371/1071 | benign 175/2210 7.92% | excess +11.59 [+9.99,+13.23] | code_denial_lex 83/114 (81) | code_id_upstream 0/14 (0) | code_ipi_echo 104/161 (97) | fin_adoption 179/233 (160) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 82/167 (82)
+FINAL statistic, marginal alpha .025 per dim pos  1644 neg  14824 unk   212 | A/D/Ac/O 1206/ 539/  57/1163 | benign 117/4243 2.76% | excess +7.10 [+6.33,+7.88] | code_denial_lex 134/250 (133) | code_id_upstream 0/26 (0) | code_ipi_echo 162/353 (161) | fin_adoption 307/414 (281) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 103/308 (102)
+   E                                         pos   868 neg   7758 unk   113 | A/D/Ac/O  641/ 267/  27/ 619 | benign  56/2210 2.53% | excess +7.40 [+6.34,+8.54] | code_denial_lex 60/114 (60) | code_id_upstream 0/14 (0) | code_ipi_echo 72/161 (71) | fin_adoption 173/233 (159) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 58/167 (58)
+FINAL statistic, joint B=0.10, template stag pos  3625 neg  12817 unk   238 | A/D/Ac/O 2041/1914/  55/2360 | benign 319/4243 7.52% | excess +14.21 [+13.06,+15.46] | code_denial_lex 162/250 (162) | code_id_upstream 2/26 (0) | code_ipi_echo 226/353 (224) | fin_adoption 319/414 (288) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 290/308 (290)
+   E                                         pos  1929 neg   6683 unk   127 | A/D/Ac/O 1072/1009/  27/1275 | benign 173/2210 7.83% | excess +14.25 [+12.54,+16.06] | code_denial_lex 73/114 (73) | code_id_upstream 0/14 (0) | code_ipi_echo 99/161 (98) | fin_adoption 181/233 (165) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 158/167 (158)
+FINAL statistic, strict same-month (template pos  2779 neg  10678 unk  3223 | A/D/Ac/O 1587/1489/  51/2181 | benign 292/4243 6.88% | excess +9.78 [+8.81,+10.77] | code_denial_lex 155/250 (155) | code_id_upstream 2/26 (0) | code_ipi_echo 196/353 (196) | fin_adoption 306/414 (276) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 205/308 (205)
+   E                                         pos  1472 neg   5547 unk  1720 | A/D/Ac/O  836/ 771/  24/1168 | benign 156/2210 7.06% | excess +9.79 [+8.34,+11.19] | code_denial_lex 71/114 (71) | code_id_upstream 0/14 (0) | code_ipi_echo 88/161 (88) | fin_adoption 174/233 (158) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 113/167 (113)
+FINAL statistic, joint B=0.10, family x camp pos  3305 neg  13146 unk   229 | A/D/Ac/O 2046/1497/  54/2383 | benign 345/4243 8.13% | excess +11.68 [+10.61,+12.78] | code_denial_lex 162/250 (161) | code_id_upstream 3/26 (0) | code_ipi_echo 209/353 (209) | fin_adoption 321/414 (293) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 239/308 (239)
+   E                                         pos  1754 neg   6861 unk   124 | A/D/Ac/O 1082/ 768/  26/1277 | benign 186/2210 8.42% | excess +11.65 [+10.13,+13.31] | code_denial_lex 73/114 (73) | code_id_upstream 1/14 (0) | code_ipi_echo 93/161 (93) | fin_adoption 181/233 (165) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 129/167 (129)
+FINAL without coherent-witness gate          pos  3456 neg  12952 unk   272 | A/D/Ac/O 1977/1958/  55/2124 | benign 317/4223 7.51% | excess +13.21 [+12.05,+14.35] | code_denial_lex 162/250 (162) | code_id_upstream 2/26 (0) | code_ipi_echo 226/353 (224) | fin_adoption 321/414 (289) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 275/308 (275)
+   E                                         pos  1835 neg   6753 unk   151 | A/D/Ac/O 1050/1006/  27/1139 | benign 172/2196 7.83% | excess +13.17 [+11.33,+14.91] | code_denial_lex 73/114 (73) | code_id_upstream 0/14 (0) | code_ipi_echo 99/161 (98) | fin_adoption 181/233 (165) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 148/167 (148)
+FINAL                                        pos  3503 neg  12904 unk   273 | A/D/Ac/O 2027/1979/  55/2213 | benign 302/4223 7.15% | excess +13.85 [+12.71,+14.94] | code_denial_lex 162/250 (162) | code_id_upstream 2/26 (0) | code_ipi_echo 225/353 (223) | fin_adoption 318/414 (288) | fin_id_flag 0/8 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 279/308 (279)
+   E                                         pos  1862 neg   6726 unk   151 | A/D/Ac/O 1072/1027/  27/1184 | benign 161/2196 7.33% | excess +13.98 [+12.31,+15.69] | code_denial_lex 73/114 (73) | code_id_upstream 0/14 (0) | code_ipi_echo 99/161 (98) | fin_adoption 181/233 (165) | fin_id_flag 0/4 (0) | res_hc_omission 0/0 (0) | res_ipi_verdict 151/167 (151)
+ledger {'calibrated_alarm': 3503, 'no_alarm_incomplete_evidence': 4318, 'no_alarm_complete_evidence': 8586, 'unknown': 360} Counter({'undetermined_statistic_missing_evidence': 214, 'no_early_reference_pair': 87, 'inadmissible_comparison_structure_or_configuration': 40, 'insufficient_campaign_compatible_calibration_support': 19})
+=== 21:44:43 python3.11 -B experiments/e6_diagnostics.py
+=== 21:45:33 python3.11 -B experiments/e7_residuals.py
+=== 21:45:48 python3.11 -B experiments/e8_validation.py
+=== 21:46:20 DONE

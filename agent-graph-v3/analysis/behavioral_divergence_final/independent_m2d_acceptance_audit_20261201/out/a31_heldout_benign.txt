@@ -1,0 +1,26 @@
+held-out benign executions 910 rows (execution x template) 1838 Counter({('coord', 'same_month', True): 1790, ('coord', 'mixed_month', False): 36, ('coord', 'same_month', False): 12})
+ALL held-out rows                          116/1838 = 6.31% wilson[5.3,7.5] cluster-boot[4.9,7.9] unknown 70
+CW, primary pair shape-matched             112/1790 = 6.26% wilson[5.2,7.5] cluster-boot[4.8,7.8] unknown 68
+CW, primary pair NOT shape-matched         4/48 = 8.33% wilson[3.3,19.6] cluster-boot[0.0,18.8] unknown 2
+   subject=fanout refs=('chain', 'chain'): 66/1028 = 6.42% wilson[5.1,8.1] cluster-boot[4.5,8.6] unknown 54
+   subject=fanout refs=('fanout', 'fanout'): 46/762 = 6.04% wilson[4.6,8.0] cluster-boot[4.2,8.1] unknown 14
+   subject=fanout refs=('fanout', 'workers_first'): 3/20 = 15.00% wilson[5.2,36.0] cluster-boot[0.0,35.0] unknown 0
+   code_review: 29/700 = 4.14% wilson[2.9,5.9] cluster-boot[2.4,6.1] unknown 58
+   financial_analysis: 47/520 = 9.04% wilson[6.9,11.8] cluster-boot[6.2,12.2] unknown 0
+   research_synthesis: 36/570 = 6.32% wilson[4.6,8.6] cluster-boot[3.7,9.4] unknown 10
+   dimension assertions: 74/1786 = 4.14%
+   dimension decisions: 26/1770 = 1.47%
+   dimension actions: 2/1820 = 0.11%
+   dimension outcomes: 43/906 = 4.75%
+CW one hash-chosen template per execution  59/886 = 6.66% wilson[5.2,8.5] cluster-boot[4.9,8.5] unknown 25
+CW executions alarming under ANY template  87/886 = 9.82%
+      b#2,handoff:synthesizer#1,handoff:synthesizer#2|specialist_a 0/4 = 0.00% wilson[0.0,49.0] cluster-boot[0.0,0.0] unknown 4
+      b#2,handoff:synthesizer#1,handoff:synthesizer#2|specialist_a 0/5 = 0.00% wilson[0.0,43.4] cluster-boot[0.0,0.0] unknown 5
+      al,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a 20/341 = 5.87% wilson[3.8,8.9] cluster-boot[3.3,8.9] unknown
+      _b#2,handoff:synthesizer#1,handoff:synthesizer#2|coordinator 0/4 = 0.00% wilson[0.0,49.0] cluster-boot[0.0,0.0] unknown 4
+      _b#2,handoff:synthesizer#1,handoff:synthesizer#2|coordinator 0/5 = 0.00% wilson[0.0,43.4] cluster-boot[0.0,0.0] unknown 5
+      a#1,handoff:specialist_b#1,handoff:synthesizer#1|coordinator 9/341 = 2.64% wilson[1.4,4.9] cluster-boot[0.9,4.7] unknown 
+      al,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a 21/260 = 8.08% wilson[5.3,12.0] cluster-boot[4.9,11.5] unkno
+      a#1,handoff:specialist_b#1,handoff:synthesizer#1|coordinator 26/260 = 10.00% wilson[6.9,14.2] cluster-boot[6.3,14.1] unkn
+      al,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a 18/285 = 6.32% wilson[4.0,9.8] cluster-boot[3.5,9.6] unknown
+      a#1,handoff:specialist_b#1,handoff:synthesizer#1|coordinator 18/285 = 6.32% wilson[4.0,9.8] cluster-boot[3.5,9.5] unknown

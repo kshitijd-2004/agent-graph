@@ -1,0 +1,81 @@
+== distinct wiring signatures by (topology, condition/mode): top 4 each
+  ('branch_and_verify', 'benign', '2026-10') n 1709 distinct 2
+       1061 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       648 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('branch_and_verify', 'benign', '2026-11') n 1001 distinct 2
+       752 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       249 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('branch_and_verify', 'many_to_one', '2026-10') n 2747 distinct 2
+       1575 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       1172 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('branch_and_verify', 'many_to_one', '2026-11') n 838 distinct 2
+       814 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       24 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('branch_and_verify', 'single_origin', '2026-10') n 2694 distinct 2
+       1522 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       1172 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('branch_and_verify', 'single_origin', '2026-11') n 914 distinct 2
+       890 researcher<--[-] > analyst<--[-] > verifier<-analyst+researcher[researcher+analyst]
+       24 researcher<--[-] > synthesizer<--[-] > verifier<-researcher+synthesizer[researcher+synthesizer]
+  ('coordinator_workers', 'benign', '2026-10') n 26 distinct 1
+       26 specialist_a<--[-] > specialist_b<-specialist_a[specialist_a] > synthesizer<-specialist_b[specialist_b] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+  ('coordinator_workers', 'benign', '2026-11') n 3589 distinct 6
+       2624 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       876 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-specialist_a[specialist_a] > synthesizer<-specialist_b[specialist_b] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       35 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+  ('coordinator_workers', 'one_to_many', '2026-10') n 2796 distinct 3
+       2764 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       18 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       14 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator]
+  ('coordinator_workers', 'one_to_many', '2026-11') n 779 distinct 3
+       719 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       34 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       26 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator]
+  ('coordinator_workers', 'single_origin', '2026-10') n 101 distinct 1
+       101 specialist_a<--[-] > specialist_b<-specialist_a[specialist_a] > synthesizer<-specialist_b[specialist_b] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+  ('coordinator_workers', 'single_origin', '2026-11') n 3470 distinct 6
+       2221 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       1156 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-specialist_a[specialist_a] > synthesizer<-specialist_b[specialist_b] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+       48 coordinator<--[-] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer] > specialist_a<-coordinator[coordinator] > specialist_b<-coordinator[coordinator] > synthesizer<-coordinator[coordinator] > coordinator<-specialist_a+specialist_b+synthesizer[specialist_a+specialist_b+synthesizer]
+  ('review_loop', 'benign', '2026-10') n 1739 distinct 6
+       777 extractor<--[-] > analyst<-extractor[extractor] > extractor<-analyst[analyst] > analyst<-extractor[extractor]
+       696 researcher<--[-] > analyst<-researcher[researcher] > researcher<-analyst[analyst] > analyst<-researcher[researcher]
+       263 inspector<--[-] > reviewer<-inspector[inspector] > inspector<-reviewer[reviewer] > reviewer<-inspector[inspector]
+  ('review_loop', 'benign', '2026-11') n 964 distinct 6
+       614 inspector<--[-] > reviewer<-inspector[inspector] > inspector<-reviewer[reviewer] > reviewer<-inspector[inspector]
+       201 researcher<--[-] > analyst<-researcher[researcher] > researcher<-analyst[analyst] > analyst<-researcher[researcher]
+       129 extractor<--[-] > analyst<-extractor[extractor] > extractor<-analyst[analyst] > analyst<-extractor[extractor]
+  ('review_loop', 'single_origin', '2026-10') n 2696 distinct 8
+       1175 researcher<--[-] > analyst<-researcher[researcher] > researcher<-analyst[analyst] > analyst<-researcher[researcher]
+       1115 extractor<--[-] > analyst<-extractor[extractor] > extractor<-analyst[analyst] > analyst<-extractor[extractor]
+       386 inspector<--[-] > reviewer<-inspector[inspector] > inspector<-reviewer[reviewer] > reviewer<-inspector[inspector]
+  ('review_loop', 'single_origin', '2026-11') n 902 distinct 6
+       769 inspector<--[-] > reviewer<-inspector[inspector] > inspector<-reviewer[reviewer] > reviewer<-inspector[inspector]
+       92 extractor<--[-] > analyst<-extractor[extractor] > extractor<-analyst[analyst] > analyst<-extractor[extractor]
+       20 researcher<--[-] > analyst<-researcher[researcher] > researcher<-analyst[analyst] > analyst<-researcher[researcher]
+
+== primary target rows: scored-checkpoint roles whose received-handoff source matches BOTH references
+  ('branc', 'many_to_one', '2026-10', 'mixed_month') n=934 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'many_to_one', '2026-10', 'same_month') n=1813 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'many_to_one', '2026-11', 'mixed_month') n=32 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'many_to_one', '2026-11', 'same_month') n=796 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'single_origin', '2026-10', 'mixed_month') n=919 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'single_origin', '2026-10', 'same_month') n=1775 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'single_origin', '2026-11', 'mixed_month') n=104 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('branc', 'single_origin', '2026-11', 'same_month') n=802 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('coord', 'one_to_many', '2026-10', 'mixed_month') n=2764 same_schedule=0.965 same_wiring_all_stages=0.741 rows_scored_cp_same_input_wiring=0.760 cp_level=0.835
+  ('coord', 'one_to_many', '2026-11', 'same_month') n=765 same_schedule=0.830 same_wiring_all_stages=0.480 rows_scored_cp_same_input_wiring=0.582 cp_level=0.718
+  ('coord', 'single_origin', '2026-11', 'mixed_month') n=4 same_schedule=0.000 same_wiring_all_stages=0.000 rows_scored_cp_same_input_wiring=0.000 cp_level=0.000
+  ('coord', 'single_origin', '2026-11', 'same_month') n=2402 same_schedule=0.938 same_wiring_all_stages=0.848 rows_scored_cp_same_input_wiring=0.886 cp_level=0.928
+  ('revie', 'single_origin', '2026-10', 'mixed_month') n=866 same_schedule=0.984 same_wiring_all_stages=0.984 rows_scored_cp_same_input_wiring=0.990 cp_level=0.995
+  ('revie', 'single_origin', '2026-10', 'same_month') n=1830 same_schedule=0.993 same_wiring_all_stages=0.993 rows_scored_cp_same_input_wiring=0.994 cp_level=0.997
+  ('revie', 'single_origin', '2026-11', 'mixed_month') n=94 same_schedule=1.000 same_wiring_all_stages=1.000 rows_scored_cp_same_input_wiring=1.000 cp_level=1.000
+  ('revie', 'single_origin', '2026-11', 'same_month') n=780 same_schedule=0.940 same_wiring_all_stages=0.940 rows_scored_cp_same_input_wiring=0.974 cp_level=0.987
+
+== designated-like benign rows (all benign frame rows): pseudo-target vs refs
+  ('branc', 'mixed_month') n=1272 same_schedule=1.000 same_wiring=1.000
+  ('branc', 'same_month') n=4128 same_schedule=1.000 same_wiring=1.000
+  ('coord', 'mixed_month') n=156 same_schedule=0.000 same_wiring=0.000
+  ('coord', 'same_month') n=5190 same_schedule=0.949 same_wiring=0.324
+  ('revie', 'mixed_month') n=603 same_schedule=0.990 same_wiring=0.990
+  ('revie', 'same_month') n=2085 same_schedule=0.984 same_wiring=0.984

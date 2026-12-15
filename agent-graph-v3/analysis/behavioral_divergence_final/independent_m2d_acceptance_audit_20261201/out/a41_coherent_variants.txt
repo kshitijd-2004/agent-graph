@@ -1,0 +1,9 @@
+   published: min-ref of max-cp + tie-breakers, gate    alarms  3468 unk  279 benign 298/4223 = 7.06% controls(payload dim) fin 286/414 code 218/353 res 279/308 | same call as published 16680/16680, alarm overlap 3468
+   checkpoint-coherent (max-cp of min-ref) + tie-breakers, gate alarms  3471 unk  269 benign 302/4223 = 7.15% controls(payload dim) fin 286/414 code 220/353 res 279/308 | same call as published 16640/16680, alarm overlap 3457
+   slot-coherent only (slots contradicting both refs)   alarms  2837 unk  450 benign 229/4223 = 5.42% controls(payload dim) fin 219/414 code 148/353 res 261/308 | same call as published 15851/16680, alarm overlap 2806
+   published without gate                               alarms  3426 unk  278 benign 305/4223 = 7.22% controls(payload dim) fin 288/414 code 219/353 res 275/308 | same call as published 16402/16680, alarm overlap 3308
+   primary contradiction count only (no tie-breakers), gate alarms  3029 unk  217 benign 247/4223 = 5.85% controls(payload dim) fin 221/414 code 197/353 res 265/308 | same call as published 16109/16680, alarm overlap 2997
+cross-pair localization: {'jointly_alarmed': 16264, 'same_earliest_witness': 15628, 'same_earliest_observed': 15951, 'witness_equals_observed': 15492, 'no_alarm_level_checkpoint': 136, 'multi_cp': 7790, 'multi_cp_same_witness': 7154}
+   same earliest witness 96.1%  same earliest observed 98.1%  coincide 95.3%  none 136
+   restricted to dimensions with >= 2 scored checkpoints (where localization is not trivial): n 7790  same earliest witness 91.8%
+scored checkpoints per alarmed typed dimension (primary pair): {1: 3137, 2: 1740, 3: 1298}

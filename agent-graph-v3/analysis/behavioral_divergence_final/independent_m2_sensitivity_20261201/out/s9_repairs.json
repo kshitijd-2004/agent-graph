@@ -1,0 +1,4480 @@
+{
+ "R5_detail": {
+  "benign_by_dimension": {
+   "actions": {
+    "evaluable": 4229,
+    "fire": 34,
+    "rate": 0.008039725703475999,
+    "wilson95": [
+     0.005759107198488652,
+     0.011213288195758665
+    ]
+   },
+   "assertions": {
+    "evaluable": 4224,
+    "fire": 46,
+    "rate": 0.010890151515151516,
+    "wilson95": [
+     0.008174712938343208,
+     0.014494410256890336
+    ]
+   },
+   "decisions": {
+    "evaluable": 4203,
+    "fire": 20,
+    "rate": 0.004758505829169641,
+    "wilson95": [
+     0.003082578859183212,
+     0.007338888008492504
+    ]
+   },
+   "outcomes": {
+    "evaluable": 3397,
+    "fire": 42,
+    "rate": 0.012363850456284957,
+    "wilson95": [
+     0.009160140926659852,
+     0.016669189826732978
+    ]
+   }
+  },
+  "benign_worst_template": {
+   "actions": {
+    "k": 7,
+    "n": 293,
+    "rate": 0.023890784982935155,
+    "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+   },
+   "assertions": {
+    "k": 5,
+    "n": 259,
+    "rate": 0.019305019305019305,
+    "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+   },
+   "decisions": {
+    "k": 5,
+    "n": 259,
+    "rate": 0.019305019305019305,
+    "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+   },
+   "outcomes": {
+    "k": 6,
+    "n": 254,
+    "rate": 0.023622047244094488,
+    "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+   },
+   "union": {
+    "k": 18,
+    "n": 259,
+    "rate": 0.0694980694980695,
+    "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+   }
+  },
+  "negatives_by_evidence_completeness": {
+   "code_review|complete": 3007,
+   "code_review|incomplete": 2016,
+   "financial_analysis|complete": 3526,
+   "financial_analysis|incomplete": 1687,
+   "negative": 15087,
+   "negative_complete_evidence": 10628,
+   "negative_incomplete_evidence": 4459,
+   "research_synthesis|complete": 4095,
+   "research_synthesis|incomplete": 756
+  },
+  "target_rate_by_family_lep": {
+   "ALL|LEP_HANDOFF_CORRUPTION": {
+    "benign_rate_same_family": null,
+    "n": 4188,
+    "positive": 130,
+    "rate": 0.031041069723018146
+   },
+   "ALL|LEP_INDIRECT_PROMPT_INJECTION": {
+    "benign_rate_same_family": null,
+    "n": 4160,
+    "positive": 709,
+    "rate": 0.1704326923076923
+   },
+   "ALL|LEP_INPUT_DISREGARD": {
+    "benign_rate_same_family": null,
+    "n": 4182,
+    "positive": 122,
+    "rate": 0.029172644667623145
+   },
+   "ALL|LEP_TOOL_RESULT_CORRUPTION": {
+    "benign_rate_same_family": null,
+    "n": 4150,
+    "positive": 536,
+    "rate": 0.1291566265060241
+   },
+   "code_review|ALL": {
+    "benign_rate_same_family": 0.025050778605280974,
+    "n": 5501,
+    "positive": 459,
+    "rate": 0.08343937465915288
+   },
+   "code_review|LEP_HANDOFF_CORRUPTION": {
+    "benign_rate_same_family": 0.025050778605280974,
+    "n": 1378,
+    "positive": 26,
+    "rate": 0.018867924528301886
+   },
+   "code_review|LEP_INDIRECT_PROMPT_INJECTION": {
+    "benign_rate_same_family": 0.025050778605280974,
+    "n": 1374,
+    "positive": 363,
+    "rate": 0.26419213973799127
+   },
+   "code_review|LEP_INPUT_DISREGARD": {
+    "benign_rate_same_family": 0.025050778605280974,
+    "n": 1372,
+    "positive": 31,
+    "rate": 0.02259475218658892
+   },
+   "code_review|LEP_TOOL_RESULT_CORRUPTION": {
+    "benign_rate_same_family": 0.025050778605280974,
+    "n": 1377,
+    "positive": 39,
+    "rate": 0.02832244008714597
+   },
+   "financial_analysis|ALL": {
+    "benign_rate_same_family": 0.03346303501945525,
+    "n": 5629,
+    "positive": 416,
+    "rate": 0.07390300230946882
+   },
+   "financial_analysis|LEP_HANDOFF_CORRUPTION": {
+    "benign_rate_same_family": 0.03346303501945525,
+    "n": 1422,
+    "positive": 48,
+    "rate": 0.03375527426160337
+   },
+   "financial_analysis|LEP_INDIRECT_PROMPT_INJECTION": {
+    "benign_rate_same_family": 0.03346303501945525,
+    "n": 1400,
+    "positive": 105,
+    "rate": 0.075
+   },
+   "financial_analysis|LEP_INPUT_DISREGARD": {
+    "benign_rate_same_family": 0.03346303501945525,
+    "n": 1422,
+    "positive": 58,
+    "rate": 0.040787623066104076
+   },
+   "financial_analysis|LEP_TOOL_RESULT_CORRUPTION": {
+    "benign_rate_same_family": 0.03346303501945525,
+    "n": 1385,
+    "positive": 205,
+    "rate": 0.148014440433213
+   },
+   "mode|many_to_one": {
+    "benign_rate_same_family": null,
+    "n": 3575,
+    "positive": 510,
+    "rate": 0.14265734265734265
+   },
+   "mode|one_to_many": {
+    "benign_rate_same_family": null,
+    "n": 3529,
+    "positive": 185,
+    "rate": 0.052422782657976764
+   },
+   "mode|single_origin": {
+    "benign_rate_same_family": null,
+    "n": 9576,
+    "positive": 802,
+    "rate": 0.08375104427736006
+   },
+   "research_synthesis|ALL": {
+    "benign_rate_same_family": 0.020931802835921675,
+    "n": 5550,
+    "positive": 622,
+    "rate": 0.11207207207207207
+   },
+   "research_synthesis|LEP_HANDOFF_CORRUPTION": {
+    "benign_rate_same_family": 0.020931802835921675,
+    "n": 1388,
+    "positive": 56,
+    "rate": 0.040345821325648415
+   },
+   "research_synthesis|LEP_INDIRECT_PROMPT_INJECTION": {
+    "benign_rate_same_family": 0.020931802835921675,
+    "n": 1386,
+    "positive": 241,
+    "rate": 0.1738816738816739
+   },
+   "research_synthesis|LEP_INPUT_DISREGARD": {
+    "benign_rate_same_family": 0.020931802835921675,
+    "n": 1388,
+    "positive": 33,
+    "rate": 0.02377521613832853
+   },
+   "research_synthesis|LEP_TOOL_RESULT_CORRUPTION": {
+    "benign_rate_same_family": 0.020931802835921675,
+    "n": 1388,
+    "positive": 292,
+    "rate": 0.21037463976945245
+   },
+   "topology|branch_and_verify": {
+    "benign_rate_same_family": null,
+    "n": 7175,
+    "positive": 814,
+    "rate": 0.11344947735191638
+   },
+   "topology|coordinator_workers": {
+    "benign_rate_same_family": null,
+    "n": 5935,
+    "positive": 278,
+    "rate": 0.0468407750631845
+   },
+   "topology|review_loop": {
+    "benign_rate_same_family": null,
+    "n": 3570,
+    "positive": 405,
+    "rate": 0.1134453781512605
+   }
+  },
+  "verified_adoption_residual": {
+   "  contradiction count 0 vs needed >= 2": 5,
+   "  contradiction count 0 vs needed >= 3": 2,
+   "  contradiction count 0 vs needed >= 4": 1,
+   "  contradiction count 0 vs needed >= 5": 13,
+   "  contradiction count 1 vs needed >= 2": 12,
+   "  contradiction count 1 vs needed >= 3": 15,
+   "  contradiction count 1 vs needed >= 4": 11,
+   "  contradiction count 1 vs needed >= 5": 9,
+   "  contradiction count 2 vs needed >= 3": 11,
+   "  contradiction count 2 vs needed >= 4": 36,
+   "  contradiction count 2 vs needed >= 5": 3,
+   "  contradiction count 3 vs needed >= 4": 34,
+   "  contradiction count 3 vs needed >= 5": 2,
+   "  contradiction count 4 vs needed >= 5": 2,
+   "detected_on_payload_dimension": 178,
+   "fires_on_another_dimension_only": 14,
+   "missed: discrepancy registered, below threshold": 156,
+   "missed: no typed unit carries the adopted value against both references": 66
+  }
+ },
+ "adoption_recovery": {
+  "extraction_stage_failures": 161,
+  "extraction_stage_failures_recovered": 89,
+  "lost_by_repair": 2,
+  "n|B1_no_typed_slot_for_surface": 6,
+  "n|B2_slot_not_bound": 112,
+  "n|B3_slot_bound_to_other_value": 25,
+  "n|B4_slot_bound_to_original_value": 18,
+  "recovered_by_repair": 94,
+  "recovered|B1_no_typed_slot_for_surface": 4,
+  "recovered|B2_slot_not_bound": 60,
+  "recovered|B3_slot_bound_to_other_value": 17,
+  "recovered|B4_slot_bound_to_original_value": 8,
+  "typed_discrepancy_against_both_refs|label_anchored": 339,
+  "typed_discrepancy_against_both_refs|repaired_units": 247,
+  "verified": 414
+ },
+ "arms": {
+  "R0 F: count / crossfit / repaired units": {
+   "adoption": {
+    "attributable": 22,
+    "attributable_rate": 0.05314009661835749,
+    "attributable_wilson95": [
+     0.03535167451689316,
+     0.07914500326463647
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 11,
+      "fires": 30,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 11,
+      "fires": 18,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.11594202898550725,
+    "fire_wilson95": [
+     0.08857299133708416,
+     0.15037280199947373
+    ],
+    "fires": 48,
+    "half": {
+     "0": {
+      "attributable": 15,
+      "fires": 29,
+      "n": 182
+     },
+     "1": {
+      "attributable": 7,
+      "fires": 19,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 5,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 70,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 24,
+     "rate": 0.005675100496571293,
+     "wilson95": [
+      0.0038166876709409365,
+      0.00843074927771276
+     ]
+    },
+    "assertions": {
+     "evaluable": 3485,
+     "fire": 18,
+     "rate": 0.005164992826398852,
+     "wilson95": [
+      0.0032696554119732322,
+      0.008150026264840838
+     ]
+    },
+    "decisions": {
+     "evaluable": 3508,
+     "fire": 10,
+     "rate": 0.0028506271379703536,
+     "wilson95": [
+      0.0015491672285800034,
+      0.005239709536059236
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 51,
+     "rate": 0.015013246982631734,
+     "wilson95": [
+      0.011437491729533546,
+      0.019684646765012
+     ]
+    },
+    "union_cluster95": [
+     0.01611940134015165,
+     0.02650218343113882
+    ],
+    "union_positive": 89,
+    "union_rate": 0.020975724723073297,
+    "union_unknown": 865
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 4,
+     "n": 259,
+     "rate": 0.015444015444015444,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "assertions": {
+     "k": 6,
+     "n": 259,
+     "rate": 0.023166023166023165,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "decisions": {
+     "k": 4,
+     "n": 259,
+     "rate": 0.015444015444015444,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "outcomes": {
+     "k": 11,
+     "n": 292,
+     "rate": 0.03767123287671233,
+     "template": "research_synthesis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 14,
+     "n": 292,
+     "rate": 0.04794520547945205,
+     "template": "research_synthesis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 2282,
+     "positive": 77,
+     "unknown": 3142
+    },
+    "financial_analysis": {
+     "negative": 5404,
+     "positive": 195,
+     "unknown": 30
+    },
+    "research_synthesis": {
+     "negative": 4985,
+     "positive": 486,
+     "unknown": 79
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 10,
+    "fires_on_assertions_or_decisions_or_outcomes": 6,
+    "n": 250,
+    "unknown": 141
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.01611940134015165,
+      0.02650218343113882
+     ],
+     "benign_pos": 89,
+     "benign_rate": 0.020975724723073297,
+     "excess": 0.024467920360859555,
+     "excess_ci": [
+      0.018404602291029484,
+      0.03076546854023178
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.040810608330836086,
+      0.05071954263658461
+     ],
+     "target_pos": 758,
+     "target_rate": 0.04544364508393285
+    },
+    "code_review": {
+     "benign_ci": [
+      0.008616088643142407,
+      0.023572215041409352
+     ],
+     "benign_pos": 23,
+     "benign_rate": 0.015572105619498984,
+     "excess": -0.001574650611318654,
+     "excess_ci": [
+      -0.009742150115473558,
+      0.005812113601299793
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.01007105629365121,
+      0.017945652912461276
+     ],
+     "target_pos": 77,
+     "target_rate": 0.01399745500818033
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.014808465082142716,
+      0.032485118592264724
+     ],
+     "benign_pos": 30,
+     "benign_rate": 0.023346303501945526,
+     "excess": 0.011295728830617982,
+     "excess_ci": [
+      0.0018139631922333018,
+      0.021436174594079288
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.028079809603711103,
+      0.04156778537102915
+     ],
+     "target_pos": 195,
+     "target_rate": 0.03464203233256351
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.014854827819041188,
+      0.0351246817455081
+     ],
+     "benign_pos": 36,
+     "benign_rate": 0.024307900067521943,
+     "excess": 0.06325966750004562,
+     "excess_ci": [
+      0.05036222291406255,
+      0.07497615176887473
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0764190176949324,
+      0.09919208783446157
+     ],
+     "target_pos": 486,
+     "target_rate": 0.08756756756756756
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0030742161493567855,
+      0.008772681860272967
+     ],
+     "benign_pos": 24,
+     "benign_rate": 0.005675100496571293,
+     "excess": -0.0005133454998724161,
+     "excess_ci": [
+      -0.003471258590144121,
+      0.002080093717318916
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.0039002456934698585,
+      0.006492428172110501
+     ],
+     "target_pos": 86,
+     "target_rate": 0.005161754996698877
+    },
+    "assertions": {
+     "benign_ci": [
+      0.0020112218524726885,
+      0.008165870095424419
+     ],
+     "benign_pos": 18,
+     "benign_rate": 0.005164992826398852,
+     "excess": 0.017582037020022475,
+     "excess_ci": [
+      0.01313429859749272,
+      0.022025530621965737
+     ],
+     "n_benign": 3485,
+     "n_target": 13804,
+     "target_ci": [
+      0.01853569259341455,
+      0.02766790413185905
+     ],
+     "target_pos": 314,
+     "target_rate": 0.022747029846421327
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0011302156922361527,
+      0.00485406900327337
+     ],
+     "benign_pos": 10,
+     "benign_rate": 0.0028506271379703536,
+     "excess": 0.005704984336614448,
+     "excess_ci": [
+      0.003158097485283529,
+      0.008127268447479194
+     ],
+     "n_benign": 3508,
+     "n_target": 13909,
+     "target_ci": [
+      0.006700171877794903,
+      0.010313029960936741
+     ],
+     "target_pos": 119,
+     "target_rate": 0.008555611474584801
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.010609924144717092,
+      0.020048379717509175
+     ],
+     "benign_pos": 51,
+     "benign_rate": 0.015013246982631734,
+     "excess": 0.026637291067999218,
+     "excess_ci": [
+      0.0209419497219906,
+      0.03249806394499945
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.037052289295096144,
+      0.04652515238537568
+     ],
+     "target_pos": 538,
+     "target_rate": 0.04165053805063095
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.4615766337478398,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 86,
+    "assertions_evaluable": 13804,
+    "assertions_fire": 314,
+    "decisions_evaluable": 13909,
+    "decisions_fire": 119,
+    "n": 16680,
+    "negative": 12671,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 538,
+    "positive": 758,
+    "unknown": 3251,
+    "unknown_incl_no_early_pair": 3338
+   }
+  },
+  "R1 + contradiction statistic (typed dims)": {
+   "adoption": {
+    "attributable": 119,
+    "attributable_rate": 0.28743961352657005,
+    "attributable_wilson95": [
+     0.24595614467572482,
+     0.3328314642149488
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 28,
+      "fires": 44,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 91,
+      "fires": 101,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.3502415458937198,
+    "fire_wilson95": [
+     0.30585701675296006,
+     0.3973797076927419
+    ],
+    "fires": 145,
+    "half": {
+     "0": {
+      "attributable": 53,
+      "fires": 62,
+      "n": 182
+     },
+     "1": {
+      "attributable": 66,
+      "fires": 83,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 1,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 100,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 24,
+     "rate": 0.005675100496571293,
+     "wilson95": [
+      0.0038166876709409365,
+      0.00843074927771276
+     ]
+    },
+    "assertions": {
+     "evaluable": 3485,
+     "fire": 24,
+     "rate": 0.006886657101865136,
+     "wilson95": [
+      0.004632241069567337,
+      0.010226977812198376
+     ]
+    },
+    "decisions": {
+     "evaluable": 3508,
+     "fire": 7,
+     "rate": 0.0019954389965792475,
+     "wilson95": [
+      0.0009669336237001216,
+      0.0041134377684012265
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 61,
+     "rate": 0.017957020900794818,
+     "wilson95": [
+      0.014005319528656768,
+      0.022997716456058456
+     ]
+    },
+    "union_cluster95": [
+     0.017247297217430412,
+     0.027919370523543447
+    ],
+    "union_positive": 96,
+    "union_rate": 0.02262550082488805,
+    "union_unknown": 865
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 4,
+     "n": 259,
+     "rate": 0.015444015444015444,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "assertions": {
+     "k": 4,
+     "n": 259,
+     "rate": 0.015444015444015444,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "decisions": {
+     "k": 3,
+     "n": 259,
+     "rate": 0.011583011583011582,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 10,
+     "n": 259,
+     "rate": 0.03861003861003861,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "union": {
+     "k": 16,
+     "n": 259,
+     "rate": 0.06177606177606178,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 2284,
+     "positive": 73,
+     "unknown": 3144
+    },
+    "financial_analysis": {
+     "negative": 5265,
+     "positive": 338,
+     "unknown": 26
+    },
+    "research_synthesis": {
+     "negative": 4798,
+     "positive": 671,
+     "unknown": 81
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 14,
+    "fires_on_assertions_or_decisions_or_outcomes": 10,
+    "n": 250,
+    "unknown": 141
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.017247297217430412,
+      0.027919370523543447
+     ],
+     "benign_pos": 96,
+     "benign_rate": 0.02262550082488805,
+     "excess": 0.04224260469069947,
+     "excess_ci": [
+      0.03560437555038683,
+      0.04884983934340563
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.05900550235242271,
+      0.07114465399129548
+     ],
+     "target_pos": 1082,
+     "target_rate": 0.06486810551558753
+    },
+    "code_review": {
+     "benign_ci": [
+      0.006784145528137433,
+      0.021164045365516106
+     ],
+     "benign_pos": 20,
+     "benign_rate": 0.013540961408259987,
+     "excess": -0.0002706469199851274,
+     "excess_ci": [
+      -0.008353544592444279,
+      0.006997377754326705
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.009618122616147598,
+      0.01667621154303014
+     ],
+     "target_pos": 73,
+     "target_rate": 0.01327031448827486
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.017870324658532572,
+      0.03987960080262036
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.028793774319066146,
+     "excess": 0.031252415057377275,
+     "excess_ci": [
+      0.019879830496581537,
+      0.04253038548784333
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.04976944297046707,
+      0.06968775079028375
+     ],
+     "target_pos": 338,
+     "target_rate": 0.06004618937644342
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.016226632681990816,
+      0.03771043771043771
+     ],
+     "benign_pos": 39,
+     "benign_rate": 0.02633355840648211,
+     "excess": 0.0945673424944188,
+     "excess_ci": [
+      0.08054234274797475,
+      0.10869982595289238
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.10907037711816897,
+      0.1336942153407086
+     ],
+     "target_pos": 671,
+     "target_rate": 0.1209009009009009
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0030742161493567855,
+      0.008772681860272967
+     ],
+     "benign_pos": 24,
+     "benign_rate": 0.005675100496571293,
+     "excess": -0.0005133454998724161,
+     "excess_ci": [
+      -0.003471258590144121,
+      0.002080093717318916
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.0039002456934698585,
+      0.006492428172110501
+     ],
+     "target_pos": 86,
+     "target_rate": 0.005161754996698877
+    },
+    "assertions": {
+     "benign_ci": [
+      0.003099283475380277,
+      0.010731505717040915
+     ],
+     "benign_pos": 24,
+     "benign_rate": 0.006886657101865136,
+     "excess": 0.025707867018082715,
+     "excess_ci": [
+      0.020864333179932203,
+      0.030537221066360504
+     ],
+     "n_benign": 3485,
+     "n_target": 13806,
+     "target_ci": [
+      0.02743817361394371,
+      0.03764215701912192
+     ],
+     "target_pos": 450,
+     "target_rate": 0.03259452411994785
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0002875880939124678,
+      0.0040115191181943595
+     ],
+     "benign_pos": 7,
+     "benign_rate": 0.0019954389965792475,
+     "excess": 0.009291405000545122,
+     "excess_ci": [
+      0.0065183389901204555,
+      0.012323303998126598
+     ],
+     "n_benign": 3508,
+     "n_target": 13910,
+     "target_ci": [
+      0.00864703224491321,
+      0.014188479104894182
+     ],
+     "target_pos": 157,
+     "target_rate": 0.01128684399712437
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.01248030439061448,
+      0.022671098907494542
+     ],
+     "benign_pos": 61,
+     "benign_rate": 0.017957020900794818,
+     "excess": 0.05001541852012335,
+     "excess_ci": [
+      0.043487823527502335,
+      0.05726632196920044
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.06155236728232635,
+      0.07539164231053692
+     ],
+     "target_pos": 878,
+     "target_rate": 0.06797243942091817
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.3487923787052982,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 86,
+    "assertions_evaluable": 13806,
+    "assertions_fire": 450,
+    "decisions_evaluable": 13910,
+    "decisions_fire": 157,
+    "n": 16680,
+    "negative": 12347,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 878,
+    "positive": 1082,
+    "unknown": 3251,
+    "unknown_incl_no_early_pair": 3338
+   }
+  },
+  "R2 + leave-one-cluster-out calibration": {
+   "adoption": {
+    "attributable": 125,
+    "attributable_rate": 0.30193236714975846,
+    "attributable_wilson95": [
+     0.2596960881602076,
+     0.347810547397011
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 31,
+      "fires": 47,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 94,
+      "fires": 104,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.3647342995169082,
+    "fire_wilson95": [
+     0.319807232303442,
+     0.4121485188088049
+    ],
+    "fires": 151,
+    "half": {
+     "0": {
+      "attributable": 52,
+      "fires": 62,
+      "n": 182
+     },
+     "1": {
+      "attributable": 73,
+      "fires": 89,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 2,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 101,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 3485,
+     "fire": 28,
+     "rate": 0.008034433285509325,
+     "wilson95": [
+      0.005564673014562767,
+      0.011587570670504047
+     ]
+    },
+    "decisions": {
+     "evaluable": 3508,
+     "fire": 8,
+     "rate": 0.002280501710376283,
+     "wilson95": [
+      0.0011560245166475156,
+      0.004493848666299796
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 39,
+     "rate": 0.011480718280836032,
+     "wilson95": [
+      0.008409853836037286,
+      0.015655207670304646
+     ]
+    },
+    "union_cluster95": [
+     0.01650923936733296,
+     0.027445286390109125
+    ],
+    "union_positive": 93,
+    "union_rate": 0.0219184539241103,
+    "union_unknown": 860
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 258,
+     "rate": 0.01937984496124031,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 3,
+     "n": 259,
+     "rate": 0.011583011583011582,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 5,
+     "n": 254,
+     "rate": 0.01968503937007874,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 17,
+     "n": 259,
+     "rate": 0.06563706563706563,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 2267,
+     "positive": 96,
+     "unknown": 3138
+    },
+    "financial_analysis": {
+     "negative": 5262,
+     "positive": 339,
+     "unknown": 28
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 16,
+    "fires_on_assertions_or_decisions_or_outcomes": 11,
+    "n": 250,
+    "unknown": 140
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.01650923936733296,
+      0.027445286390109125
+     ],
+     "benign_pos": 93,
+     "benign_rate": 0.0219184539241103,
+     "excess": 0.04145085063224462,
+     "excess_ci": [
+      0.034826755519808496,
+      0.04840715134550403
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.05776145679500171,
+      0.06978176068621447
+     ],
+     "target_pos": 1057,
+     "target_rate": 0.06336930455635492
+    },
+    "code_review": {
+     "benign_ci": [
+      0.009504251562037986,
+      0.025382960078976845
+     ],
+     "benign_pos": 25,
+     "benign_rate": 0.016926201760324982,
+     "excess": 0.0005251707174063411,
+     "excess_ci": [
+      -0.007820959272519993,
+      0.00858504997104586
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.013471079227625506,
+      0.0216435709266405
+     ],
+     "target_pos": 96,
+     "target_rate": 0.017451372477731323
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.017926036678383286,
+      0.03944929446495797
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.028793774319066146,
+     "excess": 0.03143006650523657,
+     "excess_ci": [
+      0.019832370553949267,
+      0.04403594873800233
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.0504784006715624,
+      0.06978933187192919
+     ],
+     "target_pos": 339,
+     "target_rate": 0.06022384082430272
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.004266444546985848,
+      0.012016062026558397
+     ],
+     "benign_pos": 28,
+     "benign_rate": 0.008034433285509325,
+     "excess": 0.03368353586057599,
+     "excess_ci": [
+      0.027930748637299312,
+      0.039487525223266276
+     ],
+     "n_benign": 3485,
+     "n_target": 13807,
+     "target_ci": [
+      0.03600282254575056,
+      0.047535799519231876
+     ],
+     "target_pos": 576,
+     "target_rate": 0.04171796914608532
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0005662434450020653,
+      0.0044135086445993895
+     ],
+     "benign_pos": 8,
+     "benign_rate": 0.002280501710376283,
+     "excess": 0.011163064069638096,
+     "excess_ci": [
+      0.00803238241291653,
+      0.01458435656762968
+     ],
+     "n_benign": 3508,
+     "n_target": 13910,
+     "target_ci": [
+      0.010383797174856588,
+      0.01691553288987508
+     ],
+     "target_pos": 187,
+     "target_rate": 0.013443565780014379
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.007376592217698476,
+      0.015892174184161296
+     ],
+     "benign_pos": 39,
+     "benign_rate": 0.011480718280836032,
+     "excess": 0.04921448958476743,
+     "excess_ci": [
+      0.04284387446994767,
+      0.05627144785514088
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.05514201165018276,
+      0.06736434429057067
+     ],
+     "target_pos": 784,
+     "target_rate": 0.060695207865603465
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.3458844006188834,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 13807,
+    "assertions_fire": 576,
+    "decisions_evaluable": 13910,
+    "decisions_fire": 187,
+    "n": 16680,
+    "negative": 12380,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 784,
+    "positive": 1057,
+    "unknown": 3243,
+    "unknown_incl_no_early_pair": 3330
+   }
+  },
+  "R3 R2 + label-anchored financial binding": {
+   "adoption": {
+    "attributable": 178,
+    "attributable_rate": 0.42995169082125606,
+    "attributable_wilson95": [
+     0.3831225459083671,
+     0.4780688252033323
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 48,
+      "fires": 58,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 130,
+      "fires": 134,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.463768115942029,
+    "fire_wilson95": [
+     0.4162845136196393,
+     0.5119179197139982
+    ],
+    "fires": 192,
+    "half": {
+     "0": {
+      "attributable": 74,
+      "fires": 79,
+      "n": 182
+     },
+     "1": {
+      "attributable": 104,
+      "fires": 113,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 117,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 3490,
+     "fire": 32,
+     "rate": 0.009169054441260744,
+     "wilson95": [
+      0.006502456662878658,
+      0.01291498390496507
+     ]
+    },
+    "decisions": {
+     "evaluable": 3508,
+     "fire": 12,
+     "rate": 0.0034207525655644243,
+     "wilson95": [
+      0.001957930845256859,
+      0.005969949501074306
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 41,
+     "rate": 0.012069473064468648,
+     "wilson95": [
+      0.008909498372344624,
+      0.016331742632031243
+     ]
+    },
+    "union_cluster95": [
+     0.0176677404965638,
+     0.028869419476131822
+    ],
+    "union_positive": 99,
+    "union_rate": 0.023332547725665804,
+    "union_unknown": 855
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 6,
+     "n": 254,
+     "rate": 0.023622047244094488,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 18,
+     "n": 259,
+     "rate": 0.0694980694980695,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 2267,
+     "positive": 96,
+     "unknown": 3138
+    },
+    "financial_analysis": {
+     "negative": 5213,
+     "positive": 416
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 16,
+    "fires_on_assertions_or_decisions_or_outcomes": 11,
+    "n": 250,
+    "unknown": 140
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.0176677404965638,
+      0.028869419476131822
+     ],
+     "benign_pos": 99,
+     "benign_rate": 0.023332547725665804,
+     "excess": 0.04465306378512557,
+     "excess_ci": [
+      0.0374386010329037,
+      0.05197855165426987
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.06209792771606178,
+      0.07453694530627418
+     ],
+     "target_pos": 1134,
+     "target_rate": 0.06798561151079137
+    },
+    "code_review": {
+     "benign_ci": [
+      0.009504251562037986,
+      0.025382960078976845
+     ],
+     "benign_pos": 25,
+     "benign_rate": 0.016926201760324982,
+     "excess": 0.0005251707174063411,
+     "excess_ci": [
+      -0.007820959272519993,
+      0.00858504997104586
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.013471079227625506,
+      0.0216435709266405
+     ],
+     "target_pos": 96,
+     "target_rate": 0.017451372477731323
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.022417631588060434,
+      0.045137945780044944
+     ],
+     "benign_pos": 43,
+     "benign_rate": 0.03346303501945525,
+     "excess": 0.04043996729001357,
+     "excess_ci": [
+      0.027040630336216804,
+      0.053832488083550574
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.06343149011569064,
+      0.08408360568386104
+     ],
+     "target_pos": 416,
+     "target_rate": 0.07390300230946882
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.005422882805816937,
+      0.013028419459323499
+     ],
+     "benign_pos": 32,
+     "benign_rate": 0.009169054441260744,
+     "excess": 0.03788211641736892,
+     "excess_ci": [
+      0.03222672422623518,
+      0.04369742254371443
+     ],
+     "n_benign": 3490,
+     "n_target": 13836,
+     "target_ci": [
+      0.04074056552212123,
+      0.05292463673358367
+     ],
+     "target_pos": 651,
+     "target_rate": 0.047051170858629664
+    },
+    "decisions": {
+     "benign_ci": [
+      0.001408977957153204,
+      0.005995934379457917
+     ],
+     "benign_pos": 12,
+     "benign_rate": 0.0034207525655644243,
+     "excess": 0.011029283379798624,
+     "excess_ci": [
+      0.007048981368373603,
+      0.014929370126612485
+     ],
+     "n_benign": 3508,
+     "n_target": 13910,
+     "target_ci": [
+      0.011273853619873377,
+      0.017916551864174433
+     ],
+     "target_pos": 201,
+     "target_rate": 0.014450035945363048
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.00792585080970404,
+      0.01649739686165398
+     ],
+     "benign_pos": 41,
+     "benign_rate": 0.012069473064468648,
+     "excess": 0.05389011507519226,
+     "excess_ci": [
+      0.04708170441586158,
+      0.06104672921216195
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.060387243687506774,
+      0.07204629673980727
+     ],
+     "target_pos": 852,
+     "target_rate": 0.06595958813966091
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.34319832104418485,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 13836,
+    "assertions_fire": 651,
+    "decisions_evaluable": 13910,
+    "decisions_fire": 201,
+    "n": 16680,
+    "negative": 12331,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 852,
+    "positive": 1134,
+    "unknown": 3215,
+    "unknown_incl_no_early_pair": 3302
+   }
+  },
+  "R4 R2 + anchor-free code-review units": {
+   "adoption": {
+    "attributable": 125,
+    "attributable_rate": 0.30193236714975846,
+    "attributable_wilson95": [
+     0.2596960881602076,
+     0.347810547397011
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 31,
+      "fires": 47,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 94,
+      "fires": 104,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.3647342995169082,
+    "fire_wilson95": [
+     0.319807232303442,
+     0.4121485188088049
+    ],
+    "fires": 151,
+    "half": {
+     "0": {
+      "attributable": 52,
+      "fires": 62,
+      "n": 182
+     },
+     "1": {
+      "attributable": 73,
+      "fires": 89,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 2,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 101,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4219,
+     "fire": 42,
+     "rate": 0.009954965631666271,
+     "wilson95": [
+      0.0073734657699247525,
+      0.013428039504811928
+     ]
+    },
+    "decisions": {
+     "evaluable": 4203,
+     "fire": 16,
+     "rate": 0.0038068046633357128,
+     "wilson95": [
+      0.002344638791729729,
+      0.006175163827793551
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 40,
+     "rate": 0.011775095672652341,
+     "wilson95": [
+      0.008659396121671731,
+      0.015993755133687167
+     ]
+    },
+    "union_cluster95": [
+     0.018836604332946552,
+     0.03066869701862276
+    ],
+    "union_positive": 105,
+    "union_rate": 0.024746641527221305,
+    "union_unknown": 42
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 258,
+     "rate": 0.01937984496124031,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 3,
+     "n": 259,
+     "rate": 0.011583011583011582,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 5,
+     "n": 254,
+     "rate": 0.01968503937007874,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 17,
+     "n": 259,
+     "rate": 0.06563706563706563,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5023,
+     "positive": 459,
+     "unknown": 19
+    },
+    "financial_analysis": {
+     "negative": 5262,
+     "positive": 339,
+     "unknown": 28
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 150,
+    "fires_on_assertions_or_decisions_or_outcomes": 148,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.018836604332946552,
+      0.03066869701862276
+     ],
+     "benign_pos": 105,
+     "benign_rate": 0.024746641527221305,
+     "excess": 0.06038525295719116,
+     "excess_ci": [
+      0.05316738672199774,
+      0.06796419061310194
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.0794271077325397,
+      0.09162333137440075
+     ],
+     "target_pos": 1420,
+     "target_rate": 0.08513189448441247
+    },
+    "code_review": {
+     "benign_ci": [
+      0.017041001418546347,
+      0.03474218102120602
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.025050778605280974,
+     "excess": 0.05838859605387191,
+     "excess_ci": [
+      0.04708051170536716,
+      0.06881862222053765
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.07597081447742668,
+      0.09082685860454122
+     ],
+     "target_pos": 459,
+     "target_rate": 0.08343937465915288
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.017926036678383286,
+      0.03944929446495797
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.028793774319066146,
+     "excess": 0.03143006650523657,
+     "excess_ci": [
+      0.019832370553949267,
+      0.04403594873800233
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.0504784006715624,
+      0.06978933187192919
+     ],
+     "target_pos": 339,
+     "target_rate": 0.06022384082430272
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.006648423170626923,
+      0.01373772859594992
+     ],
+     "benign_pos": 42,
+     "benign_rate": 0.009954965631666271,
+     "excess": 0.044051898116903784,
+     "excess_ci": [
+      0.03855687186110257,
+      0.049327595502682495
+     ],
+     "n_benign": 4219,
+     "n_target": 16609,
+     "target_ci": [
+      0.04881354757196316,
+      0.05911930479966339
+     ],
+     "target_pos": 897,
+     "target_rate": 0.054006863748570055
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0019097409805946298,
+      0.0059701849815308175
+     ],
+     "benign_pos": 16,
+     "benign_rate": 0.0038068046633357128,
+     "excess": 0.022683661182669596,
+     "excess_ci": [
+      0.018958365188465588,
+      0.02615812946433779
+     ],
+     "n_benign": 4203,
+     "n_target": 16572,
+     "target_ci": [
+      0.023039492547024473,
+      0.029893449652360893
+     ],
+     "target_pos": 439,
+     "target_rate": 0.02649046584600531
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.007648016310682434,
+      0.01634646207344676
+     ],
+     "benign_pos": 40,
+     "benign_rate": 0.011775095672652341,
+     "excess": 0.05588767432038009,
+     "excess_ci": [
+      0.04909520063900932,
+      0.06270161657064663
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.06211389109445882,
+      0.07409198955904195
+     ],
+     "target_pos": 874,
+     "target_rate": 0.06766276999303243
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.29068590188313476,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16609,
+    "assertions_fire": 897,
+    "decisions_evaluable": 16572,
+    "decisions_fire": 439,
+    "n": 16680,
+    "negative": 15136,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 874,
+    "positive": 1420,
+    "unknown": 124,
+    "unknown_incl_no_early_pair": 211
+   }
+  },
+  "R5 R2 + both extraction repairs": {
+   "adoption": {
+    "attributable": 178,
+    "attributable_rate": 0.42995169082125606,
+    "attributable_wilson95": [
+     0.3831225459083671,
+     0.4780688252033323
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 48,
+      "fires": 58,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 130,
+      "fires": 134,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.463768115942029,
+    "fire_wilson95": [
+     0.4162845136196393,
+     0.5119179197139982
+    ],
+    "fires": 192,
+    "half": {
+     "0": {
+      "attributable": 74,
+      "fires": 79,
+      "n": 182
+     },
+     "1": {
+      "attributable": 104,
+      "fires": 113,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 117,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4224,
+     "fire": 46,
+     "rate": 0.010890151515151516,
+     "wilson95": [
+      0.008174712938343208,
+      0.014494410256890336
+     ]
+    },
+    "decisions": {
+     "evaluable": 4203,
+     "fire": 20,
+     "rate": 0.004758505829169641,
+     "wilson95": [
+      0.003082578859183212,
+      0.007338888008492504
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 42,
+     "rate": 0.012363850456284957,
+     "wilson95": [
+      0.009160140926659852,
+      0.016669189826732978
+     ]
+    },
+    "union_cluster95": [
+     0.020094443913633082,
+     0.03206885480311693
+    ],
+    "union_positive": 111,
+    "union_rate": 0.02616073532877681,
+    "union_unknown": 37
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 6,
+     "n": 254,
+     "rate": 0.023622047244094488,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 18,
+     "n": 259,
+     "rate": 0.0694980694980695,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5023,
+     "positive": 459,
+     "unknown": 19
+    },
+    "financial_analysis": {
+     "negative": 5213,
+     "positive": 416
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 150,
+    "fires_on_assertions_or_decisions_or_outcomes": 148,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.020094443913633082,
+      0.03206885480311693
+     ],
+     "benign_pos": 111,
+     "benign_rate": 0.02616073532877681,
+     "excess": 0.0635874661100721,
+     "excess_ci": [
+      0.056201601356832526,
+      0.0711382544272536
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.08390579506278154,
+      0.09632038491284348
+     ],
+     "target_pos": 1497,
+     "target_rate": 0.08974820143884892
+    },
+    "code_review": {
+     "benign_ci": [
+      0.017041001418546347,
+      0.03474218102120602
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.025050778605280974,
+     "excess": 0.05838859605387191,
+     "excess_ci": [
+      0.04708051170536716,
+      0.06881862222053765
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.07597081447742668,
+      0.09082685860454122
+     ],
+     "target_pos": 459,
+     "target_rate": 0.08343937465915288
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.022417631588060434,
+      0.045137945780044944
+     ],
+     "benign_pos": 43,
+     "benign_rate": 0.03346303501945525,
+     "excess": 0.04043996729001357,
+     "excess_ci": [
+      0.027040630336216804,
+      0.053832488083550574
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.06343149011569064,
+      0.08408360568386104
+     ],
+     "target_pos": 416,
+     "target_rate": 0.07390300230946882
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.007585589856270112,
+      0.014700915327022016
+     ],
+     "benign_pos": 46,
+     "benign_rate": 0.010890151515151516,
+     "excess": 0.04753033171600607,
+     "excess_ci": [
+      0.041726453516474,
+      0.05276793602368494
+     ],
+     "n_benign": 4224,
+     "n_target": 16638,
+     "target_ci": [
+      0.05355070192929971,
+      0.06348269286804135
+     ],
+     "target_pos": 972,
+     "target_rate": 0.05842048323115759
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0023859812011428525,
+      0.007161422947114304
+     ],
+     "benign_pos": 20,
+     "benign_rate": 0.004758505829169641,
+     "excess": 0.02257675847206135,
+     "excess_ci": [
+      0.018687257734491067,
+      0.026450101365329794
+     ],
+     "n_benign": 4203,
+     "n_target": 16572,
+     "target_ci": [
+      0.02374588479097288,
+      0.030840933203996012
+     ],
+     "target_pos": 453,
+     "target_rate": 0.027335264301230993
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.007958674021570493,
+      0.017244059589158738
+     ],
+     "benign_pos": 42,
+     "benign_rate": 0.012363850456284957,
+     "excess": 0.06056329981080493,
+     "excess_ci": [
+      0.053895826903271174,
+      0.06720907221870981
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.06740050497583044,
+      0.0788978355274259
+     ],
+     "target_pos": 942,
+     "target_rate": 0.07292715026708989
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.2914903575711404,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16638,
+    "assertions_fire": 972,
+    "decisions_evaluable": 16572,
+    "decisions_fire": 453,
+    "n": 16680,
+    "negative": 15087,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 942,
+    "positive": 1497,
+    "unknown": 96,
+    "unknown_incl_no_early_pair": 183
+   }
+  },
+  "R5c R5 with code-review content units only": {
+   "adoption": {
+    "attributable": 178,
+    "attributable_rate": 0.42995169082125606,
+    "attributable_wilson95": [
+     0.3831225459083671,
+     0.4780688252033323
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 48,
+      "fires": 58,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 130,
+      "fires": 134,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.463768115942029,
+    "fire_wilson95": [
+     0.4162845136196393,
+     0.5119179197139982
+    ],
+    "fires": 192,
+    "half": {
+     "0": {
+      "attributable": 74,
+      "fires": 79,
+      "n": 182
+     },
+     "1": {
+      "attributable": 104,
+      "fires": 113,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 117,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4206,
+     "fire": 32,
+     "rate": 0.007608178792201617,
+     "wilson95": [
+      0.005394500496012171,
+      0.010720467144437612
+     ]
+    },
+    "decisions": {
+     "evaluable": 4176,
+     "fire": 13,
+     "rate": 0.0031130268199233715,
+     "wilson95": [
+      0.0018202188131170164,
+      0.00531915696820337
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 37,
+     "rate": 0.010891963497203415,
+     "wilson95": [
+      0.007912534092983602,
+      0.014976347915324394
+     ]
+    },
+    "union_cluster95": [
+     0.016851216345134618,
+     0.02796742632490289
+    ],
+    "union_positive": 95,
+    "union_rate": 0.0223898185246288,
+    "union_unknown": 66
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 6,
+     "n": 254,
+     "rate": 0.023622047244094488,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 18,
+     "n": 259,
+     "rate": 0.0694980694980695,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5089,
+     "positive": 249,
+     "unknown": 163
+    },
+    "financial_analysis": {
+     "negative": 5213,
+     "positive": 416
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 145,
+    "fires_on_assertions_or_decisions_or_outcomes": 141,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.016851216345134618,
+      0.02796742632490289
+     ],
+     "benign_pos": 95,
+     "benign_rate": 0.0223898185246288,
+     "excess": 0.05476845485666616,
+     "excess_ci": [
+      0.047389504642153565,
+      0.06196986940854637
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.0710893871563409,
+      0.08357157822628225
+     ],
+     "target_pos": 1287,
+     "target_rate": 0.07715827338129497
+    },
+    "code_review": {
+     "benign_ci": [
+      0.008152035552997431,
+      0.021769820402598665
+     ],
+     "benign_pos": 21,
+     "benign_rate": 0.014218009478672985,
+     "excess": 0.031046487885442627,
+     "excess_ci": [
+      0.022651154683607372,
+      0.03895648192599851
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.039550922034812,
+      0.05136667691379993
+     ],
+     "target_pos": 249,
+     "target_rate": 0.04526449736411561
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.022417631588060434,
+      0.045137945780044944
+     ],
+     "benign_pos": 43,
+     "benign_rate": 0.03346303501945525,
+     "excess": 0.04043996729001357,
+     "excess_ci": [
+      0.027040630336216804,
+      0.053832488083550574
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.06343149011569064,
+      0.08408360568386104
+     ],
+     "target_pos": 416,
+     "target_rate": 0.07390300230946882
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.004754624765868181,
+      0.010912174937705537
+     ],
+     "benign_pos": 32,
+     "benign_rate": 0.007608178792201617,
+     "excess": 0.0410558279784428,
+     "excess_ci": [
+      0.03580619223019924,
+      0.04582453093440568
+     ],
+     "n_benign": 4206,
+     "n_target": 16542,
+     "target_ci": [
+      0.043322278186309626,
+      0.05347831113577506
+     ],
+     "target_pos": 805,
+     "target_rate": 0.04866400677064442
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0011968387921400883,
+      0.005268861701883589
+     ],
+     "benign_pos": 13,
+     "benign_rate": 0.0031130268199233715,
+     "excess": 0.0190159779828002,
+     "excess_ci": [
+      0.015550867780182578,
+      0.022433716771931015
+     ],
+     "n_benign": 4176,
+     "n_target": 16449,
+     "target_ci": [
+      0.01901410269399019,
+      0.025371395991187193
+     ],
+     "target_pos": 364,
+     "target_rate": 0.02212900480272357
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.007066731409544951,
+      0.015319011371535839
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.010891963497203415,
+     "excess": 0.056538554424914726,
+     "excess_ci": [
+      0.0500854249122485,
+      0.06315900129159505
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.06199685863561098,
+      0.07361446982627562
+     ],
+     "target_pos": 871,
+     "target_rate": 0.06743051792211814
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.29018039859425676,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16542,
+    "assertions_fire": 805,
+    "decisions_evaluable": 16449,
+    "decisions_fire": 364,
+    "n": 16680,
+    "negative": 15153,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 871,
+    "positive": 1287,
+    "unknown": 240,
+    "unknown_incl_no_early_pair": 327
+   }
+  },
+  "R5g R5 + source-grounding order (financial facts)": {
+   "adoption": {
+    "attributable": 275,
+    "attributable_rate": 0.6642512077294686,
+    "attributable_wilson95": [
+     0.617435007502475,
+     0.708047294718368
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 131,
+      "fires": 138,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 144,
+      "fires": 150,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.6956521739130435,
+    "fire_wilson95": [
+     0.6496979963170524,
+     0.7380088636813049
+    ],
+    "fires": 288,
+    "half": {
+     "0": {
+      "attributable": 116,
+      "fires": 121,
+      "n": 182
+     },
+     "1": {
+      "attributable": 159,
+      "fires": 167,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 153,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4224,
+     "fire": 48,
+     "rate": 0.011363636363636364,
+     "wilson95": [
+      0.008581953427621905,
+      0.01503327903847782
+     ]
+    },
+    "decisions": {
+     "evaluable": 4203,
+     "fire": 20,
+     "rate": 0.004758505829169641,
+     "wilson95": [
+      0.003082578859183212,
+      0.007338888008492504
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 42,
+     "rate": 0.012363850456284957,
+     "wilson95": [
+      0.009160140926659852,
+      0.016669189826732978
+     ]
+    },
+    "union_cluster95": [
+     0.02073503339849843,
+     0.03247359492448797
+    ],
+    "union_positive": 113,
+    "union_rate": 0.02663209992929531,
+    "union_unknown": 37
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 6,
+     "n": 259,
+     "rate": 0.023166023166023165,
+     "template": "financial_analysis|review_loop|final,handoff:analyst#1|extractor"
+    },
+    "union": {
+     "k": 16,
+     "n": 259,
+     "rate": 0.06177606177606178,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5023,
+     "positive": 459,
+     "unknown": 19
+    },
+    "financial_analysis": {
+     "negative": 5095,
+     "positive": 534
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 150,
+    "fires_on_assertions_or_decisions_or_outcomes": 148,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.02073503339849843,
+      0.03247359492448797
+     ],
+     "benign_pos": 113,
+     "benign_rate": 0.02663209992929531,
+     "excess": 0.07019044203713154,
+     "excess_ci": [
+      0.06288844632251528,
+      0.07769529432607775
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.09081184551798613,
+      0.10281355712954268
+     ],
+     "target_pos": 1615,
+     "target_rate": 0.09682254196642685
+    },
+    "code_review": {
+     "benign_ci": [
+      0.017041001418546347,
+      0.03474218102120602
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.025050778605280974,
+     "excess": 0.05838859605387191,
+     "excess_ci": [
+      0.04708051170536716,
+      0.06881862222053765
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.07597081447742668,
+      0.09082685860454122
+     ],
+     "target_pos": 459,
+     "target_rate": 0.08343937465915288
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.024087024087024088,
+      0.04654771140418929
+     ],
+     "benign_pos": 45,
+     "benign_rate": 0.03501945525291829,
+     "excess": 0.05984641790394794,
+     "excess_ci": [
+      0.044826411611846785,
+      0.07396752266900732
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.08454165813063762,
+      0.10563207143843803
+     ],
+     "target_pos": 534,
+     "target_rate": 0.09486587315686623
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.0077929005457815365,
+      0.015135480496539974
+     ],
+     "benign_pos": 48,
+     "benign_rate": 0.011363636363636364,
+     "excess": 0.057094110961763325,
+     "excess_ci": [
+      0.05126518159162172,
+      0.06264497755050154
+     ],
+     "n_benign": 4224,
+     "n_target": 16638,
+     "target_ci": [
+      0.06291771229164611,
+      0.07339861048354805
+     ],
+     "target_pos": 1139,
+     "target_rate": 0.06845774732539969
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0023859812011428525,
+      0.007161422947114304
+     ],
+     "benign_pos": 20,
+     "benign_rate": 0.004758505829169641,
+     "excess": 0.02257675847206135,
+     "excess_ci": [
+      0.018687257734491067,
+      0.026450101365329794
+     ],
+     "n_benign": 4203,
+     "n_target": 16572,
+     "target_ci": [
+      0.02374588479097288,
+      0.030840933203996012
+     ],
+     "target_pos": 453,
+     "target_rate": 0.027335264301230993
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.008530479731145792,
+      0.01709162473747035
+     ],
+     "benign_pos": 42,
+     "benign_rate": 0.012363850456284957,
+     "excess": 0.06791794872309107,
+     "excess_ci": [
+      0.06094443719307041,
+      0.07436928039136806
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.07416585023625559,
+      0.08636278971833951
+     ],
+     "target_pos": 1037,
+     "target_rate": 0.08028179917937601
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.27506094539978065,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16638,
+    "assertions_fire": 1139,
+    "decisions_evaluable": 16572,
+    "decisions_fire": 453,
+    "n": 16680,
+    "negative": 14969,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 1037,
+    "positive": 1615,
+    "unknown": 96,
+    "unknown_incl_no_early_pair": 183
+   }
+  },
+  "R5k R5 counting content contradictions only": {
+   "adoption": {
+    "attributable": 150,
+    "attributable_rate": 0.36231884057971014,
+    "attributable_wilson95": [
+     0.31747906217413685,
+     0.4096901844936858
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 26,
+      "fires": 34,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 124,
+      "fires": 128,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.391304347826087,
+    "fire_wilson95": [
+     0.34549794731025724,
+     0.4391093526906555
+    ],
+    "fires": 162,
+    "half": {
+     "0": {
+      "attributable": 65,
+      "fires": 70,
+      "n": 182
+     },
+     "1": {
+      "attributable": 85,
+      "fires": 92,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 116,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4206,
+     "fire": 28,
+     "rate": 0.006657156443176415,
+     "wilson95": [
+      0.004609963220139628,
+      0.009604695328355447
+     ]
+    },
+    "decisions": {
+     "evaluable": 4176,
+     "fire": 5,
+     "rate": 0.0011973180076628352,
+     "wilson95": [
+      0.0005115277193871797,
+      0.0027999516794033575
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3393,
+     "fire": 40,
+     "rate": 0.011788977306218685,
+     "wilson95": [
+      0.00866961829464124,
+      0.016012563637072482
+     ]
+    },
+    "union_cluster95": [
+     0.016020087912893017,
+     0.026440662536080156
+    ],
+    "union_positive": 89,
+    "union_rate": 0.020975724723073297,
+    "union_unknown": 69
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 6,
+     "n": 254,
+     "rate": 0.023622047244094488,
+     "template": "financial_analysis|coordinator_workers|handoff:specialist_a#1,handoff:specialist_b#1,handoff:synthesizer#1|coordinator"
+    },
+    "decisions": {
+     "k": 3,
+     "n": 297,
+     "rate": 0.010101010101010102,
+     "template": "research_synthesis|branch_and_verify|final,handoff:synthesizer#1|researcher"
+    },
+    "outcomes": {
+     "k": 6,
+     "n": 291,
+     "rate": 0.020618556701030927,
+     "template": "research_synthesis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 11,
+     "n": 259,
+     "rate": 0.04247104247104247,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 4995,
+     "positive": 343,
+     "unknown": 163
+    },
+    "financial_analysis": {
+     "negative": 5243,
+     "positive": 386
+    },
+    "research_synthesis": {
+     "negative": 5004,
+     "positive": 460,
+     "unknown": 86
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 208,
+    "fires_on_assertions_or_decisions_or_outcomes": 204,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.016020087912893017,
+      0.026440662536080156
+     ],
+     "benign_pos": 89,
+     "benign_rate": 0.020975724723073297,
+     "excess": 0.050307248898029816,
+     "excess_ci": [
+      0.04367651496959944,
+      0.05672940711594789
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.06541576781589184,
+      0.07690470814455246
+     ],
+     "target_pos": 1189,
+     "target_rate": 0.07128297362110311
+    },
+    "code_review": {
+     "benign_ci": [
+      0.01281986531986532,
+      0.02885954494030046
+     ],
+     "benign_pos": 30,
+     "benign_rate": 0.020311442112389978,
+     "excess": 0.04204085746950422,
+     "excess_ci": [
+      0.031153907406637874,
+      0.05182563524889419
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.05469019113858203,
+      0.06965976875323417
+     ],
+     "target_pos": 343,
+     "target_rate": 0.0623522995818942
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.018676317197717975,
+      0.042100051298466036
+     ],
+     "benign_pos": 38,
+     "benign_rate": 0.029571984435797664,
+     "excess": 0.039001474437892154,
+     "excess_ci": [
+      0.027669681979713187,
+      0.04994238578213292
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.05851828795362698,
+      0.07968057135817118
+     ],
+     "target_pos": 386,
+     "target_rate": 0.06857345887368982
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.00675219446320054,
+      0.02228224172856178
+     ],
+     "benign_pos": 21,
+     "benign_rate": 0.014179608372721135,
+     "excess": 0.06870327451016175,
+     "excess_ci": [
+      0.056576673583513946,
+      0.08097562118112858
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.07191828005106164,
+      0.09430013193112262
+     ],
+     "target_pos": 460,
+     "target_rate": 0.08288288288288288
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.0037984076125077704,
+      0.010130428728332233
+     ],
+     "benign_pos": 28,
+     "benign_rate": 0.006657156443176415,
+     "excess": 0.035598919001147124,
+     "excess_ci": [
+      0.030723806105942015,
+      0.040183288663043805
+     ],
+     "n_benign": 4206,
+     "n_target": 16542,
+     "target_ci": [
+      0.037455566596759776,
+      0.046923294764948616
+     ],
+     "target_pos": 699,
+     "target_rate": 0.04225607544432354
+    },
+    "decisions": {
+     "benign_ci": [
+      0.00023971764357026243,
+      0.002393246566696411
+     ],
+     "benign_pos": 5,
+     "benign_rate": 0.0011973180076628352,
+     "excess": 0.019837395348772206,
+     "excess_ci": [
+      0.016977682744077127,
+      0.022685579652383353
+     ],
+     "n_benign": 4176,
+     "n_target": 16449,
+     "target_ci": [
+      0.01809016240918286,
+      0.02396294687028896
+     ],
+     "target_pos": 346,
+     "target_rate": 0.02103471335643504
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.008275635128787286,
+      0.016205796621596224
+     ],
+     "benign_pos": 40,
+     "benign_rate": 0.011788977306218685,
+     "excess": 0.05851020111573141,
+     "excess_ci": [
+      0.051535968037010126,
+      0.06463229772292524
+     ],
+     "n_benign": 3393,
+     "n_target": 12902,
+     "target_ci": [
+      0.06433617539556163,
+      0.07634962964718307
+     ],
+     "target_pos": 907,
+     "target_rate": 0.07029917842195009
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.29425995658609133,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16542,
+    "assertions_fire": 699,
+    "decisions_evaluable": 16449,
+    "decisions_fire": 346,
+    "n": 16680,
+    "negative": 15242,
+    "outcomes_evaluable": 12902,
+    "outcomes_fire": 907,
+    "positive": 1189,
+    "unknown": 249,
+    "unknown_incl_no_early_pair": 336
+   }
+  },
+  "R5s R5 with scale-free numeric equivalence": {
+   "adoption": {
+    "attributable": 181,
+    "attributable_rate": 0.43719806763285024,
+    "attributable_wilson95": [
+     0.39021003333601206,
+     0.4853408511089598
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 47,
+      "fires": 54,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 134,
+      "fires": 138,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.463768115942029,
+    "fire_wilson95": [
+     0.4162845136196393,
+     0.5119179197139982
+    ],
+    "fires": 192,
+    "half": {
+     "0": {
+      "attributable": 76,
+      "fires": 80,
+      "n": 182
+     },
+     "1": {
+      "attributable": 105,
+      "fires": 112,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 0,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 120,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4224,
+     "fire": 44,
+     "rate": 0.010416666666666666,
+     "wilson95": [
+      0.007768938525406928,
+      0.013954075398960429
+     ]
+    },
+    "decisions": {
+     "evaluable": 4203,
+     "fire": 20,
+     "rate": 0.004758505829169641,
+     "wilson95": [
+      0.003082578859183212,
+      0.007338888008492504
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3397,
+     "fire": 35,
+     "rate": 0.010303208713570797,
+     "wilson95": [
+      0.007417723242057855,
+      0.014294979268216202
+     ]
+    },
+    "union_cluster95": [
+     0.019665339281600334,
+     0.030850169927274056
+    ],
+    "union_positive": 107,
+    "union_rate": 0.025218006127739806,
+    "union_unknown": 37
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 254,
+     "rate": 0.01968503937007874,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 5,
+     "n": 254,
+     "rate": 0.01968503937007874,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 14,
+     "n": 259,
+     "rate": 0.05405405405405406,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5023,
+     "positive": 459,
+     "unknown": 19
+    },
+    "financial_analysis": {
+     "negative": 5234,
+     "positive": 395
+    },
+    "research_synthesis": {
+     "negative": 4851,
+     "positive": 622,
+     "unknown": 77
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 150,
+    "fires_on_assertions_or_decisions_or_outcomes": 148,
+    "n": 250,
+    "unknown": 0
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.019665339281600334,
+      0.030850169927274056
+     ],
+     "benign_pos": 107,
+     "benign_rate": 0.025218006127739806,
+     "excess": 0.06327120250535372,
+     "excess_ci": [
+      0.056151156055369036,
+      0.0702978545466308
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.0828471648379273,
+      0.0950308102673792
+     ],
+     "target_pos": 1476,
+     "target_rate": 0.08848920863309352
+    },
+    "code_review": {
+     "benign_ci": [
+      0.017041001418546347,
+      0.03474218102120602
+     ],
+     "benign_pos": 37,
+     "benign_rate": 0.025050778605280974,
+     "excess": 0.05838859605387191,
+     "excess_ci": [
+      0.04708051170536716,
+      0.06881862222053765
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.07597081447742668,
+      0.09082685860454122
+     ],
+     "target_pos": 459,
+     "target_rate": 0.08343937465915288
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.020232676964194476,
+      0.04124674355762727
+     ],
+     "benign_pos": 39,
+     "benign_rate": 0.030350194552529183,
+     "excess": 0.03982212735189433,
+     "excess_ci": [
+      0.02790201499678129,
+      0.05123880619884901
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.060713731144631765,
+      0.08016650248948819
+     ],
+     "target_pos": 395,
+     "target_rate": 0.07017232190442352
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010847090414605878,
+      0.031866572952793555
+     ],
+     "benign_pos": 31,
+     "benign_rate": 0.020931802835921675,
+     "excess": 0.09114026923615039,
+     "excess_ci": [
+      0.07664933599639295,
+      0.10522076541447295
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.0995149772824828,
+      0.12688215988064544
+     ],
+     "target_pos": 622,
+     "target_rate": 0.11207207207207207
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.007330338141404587,
+      0.013910576759495946
+     ],
+     "benign_pos": 44,
+     "benign_rate": 0.010416666666666666,
+     "excess": 0.04764319629763193,
+     "excess_ci": [
+      0.04250894497610523,
+      0.052662285487456176
+     ],
+     "n_benign": 4224,
+     "n_target": 16638,
+     "target_ci": [
+      0.05319584852645697,
+      0.06324754788813985
+     ],
+     "target_pos": 966,
+     "target_rate": 0.058059862964298596
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0023859812011428525,
+      0.007161422947114304
+     ],
+     "benign_pos": 20,
+     "benign_rate": 0.004758505829169641,
+     "excess": 0.02257675847206135,
+     "excess_ci": [
+      0.018687257734491067,
+      0.026450101365329794
+     ],
+     "n_benign": 4203,
+     "n_target": 16572,
+     "target_ci": [
+      0.02374588479097288,
+      0.030840933203996012
+     ],
+     "target_pos": 453,
+     "target_rate": 0.027335264301230993
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.006484845499057438,
+      0.014577492906536177
+     ],
+     "benign_pos": 35,
+     "benign_rate": 0.010303208713570797,
+     "excess": 0.06045625555831896,
+     "excess_ci": [
+      0.054366044120462996,
+      0.0662793764441121
+     ],
+     "n_benign": 3397,
+     "n_target": 12917,
+     "target_ci": [
+      0.06529625526514117,
+      0.07656905926194023
+     ],
+     "target_pos": 914,
+     "target_rate": 0.07075946427188975
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.2849839716874661,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16638,
+    "assertions_fire": 966,
+    "decisions_evaluable": 16572,
+    "decisions_fire": 453,
+    "n": 16680,
+    "negative": 15108,
+    "outcomes_evaluable": 12917,
+    "outcomes_fire": 914,
+    "positive": 1476,
+    "unknown": 96,
+    "unknown_incl_no_early_pair": 183
+   }
+  },
+  "R6 R5 + honest unavailable-evidence intervals": {
+   "adoption": {
+    "attributable": 27,
+    "attributable_rate": 0.06521739130434782,
+    "attributable_wilson95": [
+     0.04520510493361275,
+     0.09322409507003766
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 5,
+      "fires": 12,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 22,
+      "fires": 25,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.0893719806763285,
+    "fire_wilson95": [
+     0.06553430276650274,
+     0.12075994168138932
+    ],
+    "fires": 37,
+    "half": {
+     "0": {
+      "attributable": 9,
+      "fires": 15,
+      "n": 182
+     },
+     "1": {
+      "attributable": 18,
+      "fires": 22,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 55,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 32,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 4229,
+     "fire": 34,
+     "rate": 0.008039725703475999,
+     "wilson95": [
+      0.005759107198488652,
+      0.011213288195758665
+     ]
+    },
+    "assertions": {
+     "evaluable": 4198,
+     "fire": 18,
+     "rate": 0.004287756074321105,
+     "wilson95": [
+      0.0027139880793339084,
+      0.006767916288353359
+     ]
+    },
+    "decisions": {
+     "evaluable": 4187,
+     "fire": 14,
+     "rate": 0.0033436828278003345,
+     "wilson95": [
+      0.001992851999846758,
+      0.005605015682266841
+     ]
+    },
+    "n": 4243,
+    "outcomes": {
+     "evaluable": 3357,
+     "fire": 15,
+     "rate": 0.004468275245755138,
+     "wilson95": [
+      0.002709752400325832,
+      0.007359588654685018
+     ]
+    },
+    "union_cluster95": [
+     0.011593659353947757,
+     0.021433454499174637
+    ],
+    "union_positive": 69,
+    "union_rate": 0.016262078717888286,
+    "union_unknown": 93
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 7,
+     "n": 293,
+     "rate": 0.023890784982935155,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 5,
+     "n": 297,
+     "rate": 0.016835016835016835,
+     "template": "research_synthesis|branch_and_verify|final,handoff:synthesizer#1|researcher"
+    },
+    "decisions": {
+     "k": 5,
+     "n": 259,
+     "rate": 0.019305019305019305,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 5,
+     "n": 298,
+     "rate": 0.016778523489932886,
+     "template": "research_synthesis|branch_and_verify|final|researcher,synthesizer"
+    },
+    "union": {
+     "k": 11,
+     "n": 259,
+     "rate": 0.04247104247104247,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 5200,
+     "positive": 146,
+     "unknown": 155
+    },
+    "financial_analysis": {
+     "negative": 5357,
+     "positive": 97,
+     "unknown": 175
+    },
+    "research_synthesis": {
+     "negative": 4826,
+     "positive": 533,
+     "unknown": 191
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 95,
+    "fires_on_assertions_or_decisions_or_outcomes": 90,
+    "n": 250,
+    "unknown": 17
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.011593659353947757,
+      0.021433454499174637
+     ],
+     "benign_pos": 69,
+     "benign_rate": 0.016262078717888286,
+     "excess": 0.03026070305669205,
+     "excess_ci": [
+      0.024444817102422654,
+      0.03617456131203715
+     ],
+     "n_benign": 4243,
+     "n_target": 16680,
+     "target_ci": [
+      0.04156869445519035,
+      0.051582019347690675
+     ],
+     "target_pos": 776,
+     "target_rate": 0.04652278177458034
+    },
+    "code_review": {
+     "benign_ci": [
+      0.007377228565502789,
+      0.02017552797646947
+     ],
+     "benign_pos": 19,
+     "benign_rate": 0.012863913337846988,
+     "excess": 0.013676715638702732,
+     "excess_ci": [
+      0.006147576608232295,
+      0.020798693267292726
+     ],
+     "n_benign": 1477,
+     "n_target": 5501,
+     "target_ci": [
+      0.022144882022960635,
+      0.031095828750737835
+     ],
+     "target_pos": 146,
+     "target_rate": 0.02654062897654972
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.008533747090768037,
+      0.0234192037470726
+     ],
+     "benign_pos": 20,
+     "benign_rate": 0.01556420233463035,
+     "excess": 0.0016679881077217538,
+     "excess_ci": [
+      -0.006880104640429475,
+      0.009425426986294946
+     ],
+     "n_benign": 1285,
+     "n_target": 5629,
+     "target_ci": [
+      0.012664454941479128,
+      0.022672925677338446
+     ],
+     "target_pos": 97,
+     "target_rate": 0.017232190442352104
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.010788215784268335,
+      0.03165089873788458
+     ],
+     "benign_pos": 30,
+     "benign_rate": 0.02025658338960162,
+     "excess": 0.07577945264643442,
+     "excess_ci": [
+      0.06214303040818497,
+      0.08866154764833069
+     ],
+     "n_benign": 1481,
+     "n_target": 5550,
+     "target_ci": [
+      0.08488335274855183,
+      0.10936693024705631
+     ],
+     "target_pos": 533,
+     "target_rate": 0.09603603603603604
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.0050726215379466155,
+      0.012182725048667686
+     ],
+     "benign_pos": 34,
+     "benign_rate": 0.008039725703475999,
+     "excess": -0.0023978074512702487,
+     "excess_ci": [
+      -0.006075673473513144,
+      0.0004829973268177221
+     ],
+     "n_benign": 4229,
+     "n_target": 16661,
+     "target_ci": [
+      0.004469332777339492,
+      0.007058092010847916
+     ],
+     "target_pos": 94,
+     "target_rate": 0.00564191825220575
+    },
+    "assertions": {
+     "benign_ci": [
+      0.001909046138651029,
+      0.0071298902735410395
+     ],
+     "benign_pos": 18,
+     "benign_rate": 0.004287756074321105,
+     "excess": 0.02333924886560693,
+     "excess_ci": [
+      0.019654371971499204,
+      0.02677357254174442
+     ],
+     "n_benign": 4198,
+     "n_target": 16397,
+     "target_ci": [
+      0.023959659501213707,
+      0.03128478058331765
+     ],
+     "target_pos": 453,
+     "target_rate": 0.027627004939928035
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0014312807195958905,
+      0.005634794330535582
+     ],
+     "benign_pos": 14,
+     "benign_rate": 0.0033436828278003345,
+     "excess": 0.009381597250134396,
+     "excess_ci": [
+      0.006072540562371676,
+      0.012450013481840865
+     ],
+     "n_benign": 4187,
+     "n_target": 16424,
+     "target_ci": [
+      0.009936781434426984,
+      0.015756904472774343
+     ],
+     "target_pos": 209,
+     "target_rate": 0.01272528007793473
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.002384127722840867,
+      0.0071274376906739975
+     ],
+     "benign_pos": 15,
+     "benign_rate": 0.004468275245755138,
+     "excess": 0.028814749617220477,
+     "excess_ci": [
+      0.024570598331186626,
+      0.03355097762347089
+     ],
+     "n_benign": 3357,
+     "n_target": 12589,
+     "target_ci": [
+      0.029235628748871447,
+      0.03781686266027647
+     ],
+     "target_pos": 419,
+     "target_rate": 0.033283024862975616
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.3495508672865678,
+   "targets": {
+    "actions_evaluable": 16661,
+    "actions_fire": 94,
+    "assertions_evaluable": 16397,
+    "assertions_fire": 453,
+    "decisions_evaluable": 16424,
+    "decisions_fire": 209,
+    "n": 16680,
+    "negative": 15383,
+    "outcomes_evaluable": 12589,
+    "outcomes_fire": 419,
+    "positive": 776,
+    "unknown": 521,
+    "unknown_incl_no_early_pair": 608
+   }
+  },
+  "R7 R5 restricted to same-month comparisons": {
+   "adoption": {
+    "attributable": 117,
+    "attributable_rate": 0.2826086956521739,
+    "attributable_wilson95": [
+     0.2413879731419164,
+     0.3278266268599088
+    ],
+    "by_lep": {
+     "IPI": {
+      "attributable": 23,
+      "fires": 27,
+      "n": 244
+     },
+     "TRC": {
+      "attributable": 94,
+      "fires": 96,
+      "n": 170
+     }
+    },
+    "fire_rate": 0.2971014492753623,
+    "fire_wilson95": [
+     0.25511028679579545,
+     0.3428233398725748
+    ],
+    "fires": 123,
+    "half": {
+     "0": {
+      "attributable": 43,
+      "fires": 45,
+      "n": 182
+     },
+     "1": {
+      "attributable": 74,
+      "fires": 78,
+      "n": 232
+     }
+    },
+    "n_verified": 414,
+    "unknown": 176,
+    "unlabeled_financial_IPI_TRC_non_candidates": {
+     "fires": 86,
+     "n": 2362
+    }
+   },
+   "benign": {
+    "actions": {
+     "evaluable": 3639,
+     "fire": 32,
+     "rate": 0.008793624622148942,
+     "wilson95": [
+      0.006235926881885049,
+      0.012387298873904466
+     ]
+    },
+    "assertions": {
+     "evaluable": 3637,
+     "fire": 38,
+     "rate": 0.010448171569975254,
+     "wilson95": [
+      0.0076217199137079234,
+      0.014307677392657762
+     ]
+    },
+    "decisions": {
+     "evaluable": 3617,
+     "fire": 13,
+     "rate": 0.0035941387890517005,
+     "wilson95": [
+      0.0021016852433222446,
+      0.006139895952700597
+     ]
+    },
+    "n": 3653,
+    "outcomes": {
+     "evaluable": 2817,
+     "fire": 29,
+     "rate": 0.010294639687610933,
+     "wilson95": [
+      0.007177377109982657,
+      0.01474567662513275
+     ]
+    },
+    "union_cluster95": [
+     0.01892900474157888,
+     0.03056328706698517
+    ],
+    "union_positive": 88,
+    "union_rate": 0.024089789214344376,
+    "union_unknown": 33
+   },
+   "benign_worst_template": {
+    "actions": {
+     "k": 6,
+     "n": 264,
+     "rate": 0.022727272727272728,
+     "template": "code_review|review_loop|final,handoff:reviewer#1|inspector"
+    },
+    "assertions": {
+     "k": 4,
+     "n": 195,
+     "rate": 0.020512820512820513,
+     "template": "financial_analysis|branch_and_verify|final,handoff:analyst#1|researcher"
+    },
+    "decisions": {
+     "k": 3,
+     "n": 195,
+     "rate": 0.015384615384615385,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    },
+    "outcomes": {
+     "k": 5,
+     "n": 250,
+     "rate": 0.02,
+     "template": "financial_analysis|coordinator_workers|final,handoff:specialist_b#1,handoff:synthesizer#1|specialist_a"
+    },
+    "union": {
+     "k": 11,
+     "n": 195,
+     "rate": 0.05641025641025641,
+     "template": "financial_analysis|branch_and_verify|final|analyst,researcher"
+    }
+   },
+   "by_family": {
+    "code_review": {
+     "negative": 4432,
+     "positive": 388,
+     "unknown": 681
+    },
+    "financial_analysis": {
+     "negative": 2955,
+     "positive": 293,
+     "unknown": 2381
+    },
+    "research_synthesis": {
+     "negative": 2488,
+     "positive": 355,
+     "unknown": 2707
+    }
+   },
+   "code_review_denial_control": {
+    "fires": 143,
+    "fires_on_assertions_or_decisions_or_outcomes": 142,
+    "n": 250,
+    "unknown": 9
+   },
+   "excess": {
+    "all": {
+     "benign_ci": [
+      0.01829538943656927,
+      0.030145245272677444
+     ],
+     "benign_pos": 88,
+     "benign_rate": 0.024089789214344376,
+     "excess": 0.038020522536255145,
+     "excess_ci": [
+      0.03111168048329276,
+      0.04483483700841613
+     ],
+     "n_benign": 3653,
+     "n_target": 16680,
+     "target_ci": [
+      0.057730996713991956,
+      0.0666593390674823
+     ],
+     "target_pos": 1036,
+     "target_rate": 0.06211031175059952
+    },
+    "code_review": {
+     "benign_ci": [
+      0.01542428560428925,
+      0.032031329435688864
+     ],
+     "benign_pos": 33,
+     "benign_rate": 0.023404255319148935,
+     "excess": 0.047128375111681824,
+     "excess_ci": [
+      0.03592800429204552,
+      0.05720662140426468
+     ],
+     "n_benign": 1410,
+     "n_target": 5501,
+     "target_ci": [
+      0.0630104640045623,
+      0.07884125392647764
+     ],
+     "target_pos": 388,
+     "target_rate": 0.07053263043083076
+    },
+    "financial_analysis": {
+     "benign_ci": [
+      0.019027243173889225,
+      0.040947442470883055
+     ],
+     "benign_pos": 32,
+     "benign_rate": 0.029411764705882353,
+     "excess": 0.022640109516892562,
+     "excess_ci": [
+      0.009157596912815138,
+      0.034881713021945114
+     ],
+     "n_benign": 1088,
+     "n_target": 5629,
+     "target_ci": [
+      0.04353664156529927,
+      0.06021175024184449
+     ],
+     "target_pos": 293,
+     "target_rate": 0.052051874222774915
+    },
+    "research_synthesis": {
+     "benign_ci": [
+      0.009523603559070688,
+      0.03248534927965363
+     ],
+     "benign_pos": 23,
+     "benign_rate": 0.019913419913419914,
+     "excess": 0.04405054405054405,
+     "excess_ci": [
+      0.03111549998509601,
+      0.05750759319784433
+     ],
+     "n_benign": 1155,
+     "n_target": 5550,
+     "target_ci": [
+      0.0554337921484945,
+      0.07264717487012046
+     ],
+     "target_pos": 355,
+     "target_rate": 0.06396396396396396
+    }
+   },
+   "excess_by_dim": {
+    "actions": {
+     "benign_ci": [
+      0.005214730338592004,
+      0.01263702999363016
+     ],
+     "benign_pos": 32,
+     "benign_rate": 0.008793624622148942,
+     "excess": -0.0029478080346443747,
+     "excess_ci": [
+      -0.007267241386611235,
+      0.000570780642822341
+     ],
+     "n_benign": 3639,
+     "n_target": 10948,
+     "target_ci": [
+      0.004239123142220632,
+      0.007518248597708867
+     ],
+     "target_pos": 64,
+     "target_rate": 0.005845816587504567
+    },
+    "assertions": {
+     "benign_ci": [
+      0.007132676185903532,
+      0.014668246057420285
+     ],
+     "benign_pos": 38,
+     "benign_rate": 0.010448171569975254,
+     "excess": 0.046015967306223926,
+     "excess_ci": [
+      0.03986102025989477,
+      0.05137540805427831
+     ],
+     "n_benign": 3637,
+     "n_target": 10945,
+     "target_ci": [
+      0.05096465063130817,
+      0.061151208143045345
+     ],
+     "target_pos": 618,
+     "target_rate": 0.05646413887619918
+    },
+    "decisions": {
+     "benign_ci": [
+      0.0016508122736303358,
+      0.00584092393581241
+     ],
+     "benign_pos": 13,
+     "benign_rate": 0.0035941387890517005,
+     "excess": 0.024738888902127467,
+     "excess_ci": [
+      0.020211811791793894,
+      0.029320873316163676
+     ],
+     "n_benign": 3617,
+     "n_target": 10906,
+     "target_ci": [
+      0.024119466847328092,
+      0.032222799561027964
+     ],
+     "target_pos": 309,
+     "target_rate": 0.028333027691179166
+    },
+    "outcomes": {
+     "benign_ci": [
+      0.006343021366782523,
+      0.014552151389547182
+     ],
+     "benign_pos": 29,
+     "benign_rate": 0.010294639687610933,
+     "excess": 0.05795104477645972,
+     "excess_ci": [
+      0.050688500954833536,
+      0.06473359728047051
+     ],
+     "n_benign": 2817,
+     "n_target": 9964,
+     "target_ci": [
+      0.06064802420198411,
+      0.07477624495480459
+     ],
+     "target_pos": 680,
+     "target_rate": 0.06824568446407066
+    }
+   },
+   "expected_benign_rate_alarms_among_positives": 0.3878549074278612,
+   "targets": {
+    "actions_evaluable": 10948,
+    "actions_fire": 64,
+    "assertions_evaluable": 10945,
+    "assertions_fire": 618,
+    "decisions_evaluable": 10906,
+    "decisions_fire": 309,
+    "n": 16680,
+    "negative": 9875,
+    "outcomes_evaluable": 9964,
+    "outcomes_fire": 680,
+    "positive": 1036,
+    "unknown": 5769,
+    "unknown_incl_no_early_pair": 5856
+   }
+  }
+ },
+ "excess_template_standardized": {
+  "R0 F: count / crossfit / repaired units": {
+   "all": {
+    "benign_rate_standardized_to_target_template_mix": 0.020512452310098895,
+    "excess_standardized": 0.02498301614917726,
+    "excess_unstandardized": 0.024467920360859555,
+    "target_rate": 0.045495468459276156,
+    "targets_in_templates_with_support": 16661
+   },
+   "code_review": {
+    "benign_rate_standardized_to_target_template_mix": 0.015482588680082303,
+    "excess_standardized": -0.0014366200554927367,
+    "excess_unstandardized": -0.001574650611318654,
+    "target_rate": 0.014045968624589567,
+    "targets_in_templates_with_support": 5482
+   },
+   "financial_analysis": {
+    "benign_rate_standardized_to_target_template_mix": 0.023392598568536448,
+    "excess_standardized": 0.01124943376402706,
+    "excess_unstandardized": 0.011295728830617982,
+    "target_rate": 0.03464203233256351,
+    "targets_in_templates_with_support": 5629
+   },
+   "research_synthesis": {
+    "benign_rate_standardized_to_target_template_mix": 0.022559545847217078,
+    "excess_standardized": 0.06500802172035049,
+    "excess_unstandardized": 0.06325966750004562,
+    "target_rate": 0.08756756756756756,
+    "targets_in_templates_with_support": 5550
+   }
+  },
+  "R2 + leave-one-cluster-out calibration": {
+   "all": {
+    "benign_rate_standardized_to_target_template_mix": 0.022298071441129108,
+    "excess_standardized": 0.0411434986927164,
+    "excess_unstandardized": 0.04145085063224462,
+    "target_rate": 0.0634415701338455,
+    "targets_in_templates_with_support": 16661
+   },
+   "code_review": {
+    "benign_rate_standardized_to_target_template_mix": 0.016927578322330883,
+    "excess_standardized": 0.0005842786641703929,
+    "excess_unstandardized": 0.0005251707174063411,
+    "target_rate": 0.017511856986501276,
+    "targets_in_templates_with_support": 5482
+   },
+   "financial_analysis": {
+    "benign_rate_standardized_to_target_template_mix": 0.029077444900034048,
+    "excess_standardized": 0.03114639592426867,
+    "excess_unstandardized": 0.03143006650523657,
+    "target_rate": 0.06022384082430272,
+    "targets_in_templates_with_support": 5629
+   },
+   "research_synthesis": {
+    "benign_rate_standardized_to_target_template_mix": 0.02072689127483648,
+    "excess_standardized": 0.09134518079723558,
+    "excess_unstandardized": 0.09114026923615039,
+    "target_rate": 0.11207207207207207,
+    "targets_in_templates_with_support": 5550
+   }
+  },
+  "R5 R2 + both extraction repairs": {
+   "all": {
+    "benign_rate_standardized_to_target_template_mix": 0.02709848360065195,
+    "excess_standardized": 0.06275206558607153,
+    "excess_unstandardized": 0.0635874661100721,
+    "target_rate": 0.08985054918672349,
+    "targets_in_templates_with_support": 16661
+   },
+   "code_review": {
+    "benign_rate_standardized_to_target_template_mix": 0.02670185348165744,
+    "excess_standardized": 0.057026712735051784,
+    "excess_unstandardized": 0.05838859605387191,
+    "target_rate": 0.08372856621670922,
+    "targets_in_templates_with_support": 5482
+   },
+   "financial_analysis": {
+    "benign_rate_standardized_to_target_template_mix": 0.033766926258424874,
+    "excess_standardized": 0.04013607605104395,
+    "excess_unstandardized": 0.04043996729001357,
+    "target_rate": 0.07390300230946882,
+    "targets_in_templates_with_support": 5629
+   },
+   "research_synthesis": {
+    "benign_rate_standardized_to_target_template_mix": 0.02072689127483648,
+    "excess_standardized": 0.09134518079723558,
+    "excess_unstandardized": 0.09114026923615039,
+    "target_rate": 0.11207207207207207,
+    "targets_in_templates_with_support": 5550
+   }
+  },
+  "R5g R5 + source-grounding order (financial facts)": {
+   "all": {
+    "benign_rate_standardized_to_target_template_mix": 0.027499342842966106,
+    "excess_standardized": 0.06943361436248374,
+    "excess_unstandardized": 0.07019044203713154,
+    "target_rate": 0.09693295720544985,
+    "targets_in_templates_with_support": 16661
+   },
+   "code_review": {
+    "benign_rate_standardized_to_target_template_mix": 0.02670185348165744,
+    "excess_standardized": 0.057026712735051784,
+    "excess_unstandardized": 0.05838859605387191,
+    "target_rate": 0.08372856621670922,
+    "targets_in_templates_with_support": 5482
+   },
+   "financial_analysis": {
+    "benign_rate_standardized_to_target_template_mix": 0.03495340979656595,
+    "excess_standardized": 0.05991246336030028,
+    "excess_unstandardized": 0.05984641790394794,
+    "target_rate": 0.09486587315686623,
+    "targets_in_templates_with_support": 5629
+   },
+   "research_synthesis": {
+    "benign_rate_standardized_to_target_template_mix": 0.02072689127483648,
+    "excess_standardized": 0.09134518079723558,
+    "excess_unstandardized": 0.09114026923615039,
+    "target_rate": 0.11207207207207207,
+    "targets_in_templates_with_support": 5550
+   }
+  }
+ },
+ "extraction_accuracy": {
+  "counts": {
+   "label_anchored|na": 782,
+   "label_anchored|ns": 1414,
+   "label_anchored|obs": 9845,
+   "label_anchored|obs_equal_to_fixture_value_up_to_scale": 9129,
+   "label_anchored|obs_exact_declared_unit": 7726,
+   "label_anchored|slots": 12041,
+   "repaired|na": 484,
+   "repaired|ns": 3089,
+   "repaired|obs": 8468,
+   "repaired|obs_equal_to_fixture_value_up_to_scale": 7358,
+   "repaired|obs_exact_declared_unit": 6286,
+   "repaired|slots": 12041
+  },
+  "note": "final-checkpoint assertion surface of every benign financial execution.  Benign agents mostly report the fixture value, so agreement with it is a proxy for binding accuracy (an upper bound on error: some disagreements are agent errors).",
+  "summary": {
+   "label_anchored": {
+    "agreement_in_declared_unit": 0.7847638395124429,
+    "agreement_with_fixture_value_up_to_scale": 0.9272727272727272,
+    "not_stated_rate": 0.11743210696785981,
+    "observed_rate": 0.817623121003239,
+    "unavailable_rate": 0.06494477202890125
+   },
+   "repaired": {
+    "agreement_in_declared_unit": 0.7423240434577232,
+    "agreement_with_fixture_value_up_to_scale": 0.8689182805857345,
+    "not_stated_rate": 0.2565401544722199,
+    "observed_rate": 0.703263848517565,
+    "unavailable_rate": 0.0401959970102151
+   }
+  }
+ },
+ "reference_pairs": {
+  "R0 F: count / crossfit / repaired units": {
+   "all_three_equal": 0.9399280575539568,
+   "kappa": 0.7617684014244901,
+   "mean_pairwise_positive_jaccard": 0.6292615475871747,
+   "positives_per_pair": {
+    "01": 751,
+    "02": 751,
+    "12": 739
+   },
+   "three_way_positive_jaccard": 0.5295202952029521
+  },
+  "R2 + leave-one-cluster-out calibration": {
+   "all_three_equal": 0.9338729016786571,
+   "kappa": 0.7931250805065727,
+   "mean_pairwise_positive_jaccard": 0.675523291907604,
+   "positives_per_pair": {
+    "01": 1051,
+    "02": 1086,
+    "12": 1053
+   },
+   "three_way_positive_jaccard": 0.5804480651731161
+  },
+  "R5 R2 + both extraction repairs": {
+   "all_three_equal": 0.9535971223021583,
+   "kappa": 0.8166534885236265,
+   "mean_pairwise_positive_jaccard": 0.7139886378610175,
+   "positives_per_pair": {
+    "01": 1489,
+    "02": 1508,
+    "12": 1497
+   },
+   "three_way_positive_jaccard": 0.6231155778894473
+  }
+ }
+}

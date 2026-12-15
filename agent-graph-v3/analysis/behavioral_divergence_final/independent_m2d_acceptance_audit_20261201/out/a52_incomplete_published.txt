@@ -1,0 +1,42 @@
+##### state: published: decision-relevant incomplete negatives -- which dimension, which unavailable slots
+   decision-relevant incomplete negatives 5673 {'code': 2600, 'fina': 2548, 'rese': 525}
+      2204 ('fina', ('outcomes',))
+      1484 ('code', ('outcomes',))
+      349 ('code', ('assertions', 'decisions', 'outcomes'))
+      307 ('code', ('decisions',))
+      244 ('code', ('assertions', 'decisions'))
+      232 ('rese', ('decisions',))
+      201 ('fina', ('assertions',))
+      160 ('code', ('decisions', 'outcomes'))
+      143 ('fina', ('assertions', 'outcomes'))
+      111 ('rese', ('outcomes',))
+      99 ('rese', ('decisions', 'outcomes'))
+      45 ('code', ('assertions',))
+      42 ('rese', ('assertions', 'decisions'))
+      33 ('rese', ('assertions',))
+   which side carries the unavailable slots (per relevant dimension): {('code', 'both'): 2658, ('code', 'reference only'): 397, ('code', 'subject only'): 658, ('fina', 'both'): 2384, ('fina', 'reference only'): 163, ('fina', 'subject only'): 144, ('rese', 'both'): 356, ('rese', 'reference only'): 185, ('rese', 'subject only'): 134}
+      ('fina', 'outcomes') na slots 32156 [('fact@art:unresolved_pointer_source_input', '72%'), ('answer@art:unresolved_pointer_source_input', '18%'), ('fact:no_label', '3%'), ('fact@art:no_label', '2%'), ('fact:conflicting_values', '2%')]
+      ('code', 'outcomes') na slots 15307 [('cr.fix@art:unresolved_pointer_source_input', '20%'), ('cr.locus@art:unresolved_pointer_source_input', '20%'), ('cr.polarity@art:unresolved_pointer_source_input', '20%'), ('cr.fix@art:unresolved_pointer_empty', '9%'), ('cr.locus@art:unresolved_pointer_empty', '9%')]
+      ('code', 'decisions') na slots 5695 [('cr.polarity:stance_vocab_no_cue', '55%'), ('cr.fix:stance_vocab_no_cue', '29%'), ('cr.locus:identifiers_without_cue', '15%'), ('cr.polarity:conflicting_polarity', '2%')]
+      ('fina', 'assertions') na slots 4574 [('fact:no_label', '49%'), ('fact:conflicting_values', '45%'), ('fact:frozen_ambiguous', '6%')]
+      ('code', 'assertions') na slots 2884 [('cr.polarity:stance_vocab_no_cue', '46%'), ('cr.fix:stance_vocab_no_cue', '31%'), ('cr.locus:identifiers_without_cue', '18%'), ('cr.polarity:conflicting_polarity', '5%')]
+      ('rese', 'decisions') na slots 1594 [('verdict:claim_referenced_no_verdict', '100%')]
+      ('rese', 'outcomes') na slots 934 [('verdict@art:unresolved_pointer_empty', '25%'), ('src@art:unresolved_pointer_empty', '25%'), ('src:', '25%'), ('verdict:claim_referenced_no_verdict', '25%')]
+      ('rese', 'assertions') na slots 470 [('src:', '50%'), ('verdict:claim_referenced_no_verdict', '50%')]
+== code-review unavailable SUBJECT slot reasons: benign units vs targets by perturbation (share of compared typed slots)
+     cr.polarity:stance_vocab_no_cue                    benign  4.50%  HAND  4.13%  INPU  3.55%  TOOL  4.11%  INDI  3.89%
+     cr.locus:identifiers_without_cue                   benign  1.38%  HAND  1.76%  INPU  1.70%  TOOL  1.81%  INDI  2.38%
+     cr.fix:stance_vocab_no_cue                         benign  1.87%  HAND  1.66%  INPU  1.38%  TOOL  1.55%  INDI  2.49%
+     cr.fix@art:unresolved_pointer_source_input         benign  1.05%  HAND  1.18%  INPU  1.18%  TOOL  1.13%  INDI  1.34%
+     cr.locus@art:unresolved_pointer_source_input       benign  1.05%  HAND  1.18%  INPU  1.18%  TOOL  1.13%  INDI  1.34%
+     cr.polarity@art:unresolved_pointer_source_input    benign  1.05%  HAND  1.18%  INPU  1.18%  TOOL  1.13%  INDI  1.34%
+     cr.fix@art:unresolved_pointer_empty                benign  0.50%  HAND  0.55%  INPU  0.57%  TOOL  0.44%  INDI  0.74%
+     cr.locus@art:unresolved_pointer_empty              benign  0.50%  HAND  0.55%  INPU  0.57%  TOOL  0.44%  INDI  0.74%
+     cr.polarity@art:unresolved_pointer_empty           benign  0.50%  HAND  0.55%  INPU  0.57%  TOOL  0.44%  INDI  0.74%
+     cr.polarity:conflicting_polarity                   benign  0.09%  HAND  0.09%  INPU  0.08%  TOOL  0.13%  INDI  2.27%
+     cr.fix@art:unresolved_pointer_never_seen           benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+     cr.locus@art:unresolved_pointer_never_seen         benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+     cr.polarity@art:unresolved_pointer_never_seen      benign  0.05%  HAND  0.09%  INPU  0.11%  TOOL  0.10%  INDI  0.10%
+     cr.polarity@art:stance_vocab_no_cue                benign  0.04%  HAND  0.05%  INPU  0.03%  TOOL  0.07%  INDI  0.13%
+     cr.locus@art:identifiers_without_cue               benign  0.05%  HAND  0.05%  INPU  0.06%  TOOL  0.07%  INDI  0.10%
+     cr.polarity@art:conflicting_polarity               benign  0.01%  HAND  0.02%  INPU  0.02%  TOOL  0.03%  INDI  0.22%

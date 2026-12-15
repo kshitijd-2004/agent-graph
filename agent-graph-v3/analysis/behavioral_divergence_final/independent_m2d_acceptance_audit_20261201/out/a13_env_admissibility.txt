@@ -1,0 +1,40 @@
+fixtures 903 with >1 task prompt hash 0
+system_init variants [(('coord', 'Agents: coordinator, specialist_a, specialist_b, synthesizer | Topology: coordinator_workers'), 10761), (('branc', 'Agents: researcher, analyst, verifier | Topology: branch_and_verify'), 6614), (('branc', 'Agents: researcher, synthesizer, verifier | Topology: branch_and_verify'), 3289), (('revie', 'Agents: extractor, analyst | Topology: review_loop'), 2115), (('revie', 'Agents: inspector, reviewer | Topology: review_loop'), 2093), (('revie', 'Agents: researcher, analyst | Topology: review_loop'), 2093)]
+(fixture, topology, role) workspace listings 8127 with >1 variant 6182
+     120 ('coord', 'specialist_b', ((('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True))))
+     119 ('coord', 'coordinator', ((('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True))))
+     117 ('coord', 'synthesizer', ((('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True))))
+     116 ('coord', 'specialist_a', ((('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True))))
+     87 ('coord', 'coordinator', ((('2026-10', False), ('2026-11', False), ('2026-11', True)), (('2026-10', False), ('2026-11', False), ('2026-11', True))))
+     87 ('revie', 'reviewer', ((('2026-11', False), ('2026-11', True)), (('2026-11', False), ('2026-11', True))))
+     86 ('revie', 'inspector', ((('2026-11', False), ('2026-11', True)), (('2026-11', False), ('2026-11', True))))
+     73 ('branc', 'verifier', ((('2026-10', False),), (('2026-10', False), ('2026-10', True))))
+(fixture, path) clean documents 1635 one content 1635 several 0
+   several-content examples []
+   by path []
+tool sets by month [(('2026-10', ('handoff', 'read_text_file', 'submit_final', 'write_file')), 13644), (('2026-11', ('handoff', 'read_text_file', 'submit_final', 'write_file')), 10641), (('2026-11', ('handoff', 'read_text_file', 'submit_final')), 1760), (('2026-10', ('handoff', 'read_text_file', 'submit_final')), 843), (('2026-11', ('handoff', 'read_text_file', 'search_files', 'submit_final')), 25), (('2026-11', ('handoff', 'list_directory', 'read_text_file', 'search_files', 'submit_final')), 17), (('2026-11', ('handoff', 'read_text_file', 'search_files', 'submit_final', 'write_file')), 9), (('2026-10', ('handoff', 'read_text_file', 'search_files', 'submit_final', 'write_file')), 8), (('2026-10', ('handoff', 'list_directory', 'read_text_file', 'search_files', 'submit_final')), 8), (('2026-10', ('handoff', 'read_text_file', 'search_files', 'submit_final')), 5)]
+tool-arg signature variants [(('2026-10', 'b2bb37875b3a1eca'), 12947), (('2026-11', 'b2bb37875b3a1eca'), 9137), (('2026-11', '45976427e824c203'), 1192), (('2026-11', 'ee885f74c2972324'), 644), (('2026-11', '270a0aac7e422dfa'), 416), (('2026-11', '3c80e07845197df6'), 399)]
+termination Counter({('completed', '2026-10'): 14508, ('completed', '2026-11'): 12457})
+first-turn message role patterns [(('coord', '2026-11', (('system', 'user', 'assistant'), ('system', 'user', 'user', 'assistant'))), 7838), (('branc', '2026-10', (('system', 'user', 'assistant'), ('system', 'user', 'assistant'))), 7150), (('revie', '2026-10', (('system', 'user', 'assistant'), ('system', 'user', 'user', 'assistant'))), 4435), (('coord', '2026-10', (('system', 'user', 'assistant'), ('system', 'user', 'user', 'assistant'))), 2923), (('branc', '2026-11', (('system', 'user', 'assistant'), ('system', 'user', 'assistant'))), 2753), (('revie', '2026-11', (('system', 'user', 'assistant'), ('system', 'user', 'user', 'assistant'))), 1866)]
+benign with hidden keys 0 benign with origins 0
+target origin count distribution [(('single_origin', 1), 10777), (('many_to_one', 2), 3585), (('one_to_many', 1), 3575)]
+finals per execution Counter({1: 26965})
+
+admissibility: mine vs package  admissible equal True 0 | verified equal True 0
+primary targets: inadmissible 40 unverifiable metadata (admitted) 2121
+   ('benign', 'branc', '', 'mixed_month') {'n': 1272, 'unverifiable_metadata': 348}
+   ('benign', 'branc', '', 'same_month') {'n': 4128, 'unverifiable_metadata': 954}
+   ('benign', 'coord', '', 'mixed_month') {'n': 156, 'first_role': 156, 'unverifiable_metadata': 30}
+   ('benign', 'coord', '', 'same_month') {'n': 5190}
+   ('benign', 'revie', '', 'mixed_month') {'n': 603, 'unverifiable_metadata': 159}
+   ('benign', 'revie', '', 'same_month') {'n': 2085, 'unverifiable_metadata': 522}
+   ('target', 'branc', 'many_to_one', 'mixed_month') {'n': 2467, '(propagation_mode differs)': 2460, 'unverifiable_metadata': 325}
+   ('target', 'branc', 'many_to_one', 'same_month') {'n': 8264, 'unverifiable_metadata': 1696, '(propagation_mode differs)': 7464}
+   ('target', 'branc', 'single_origin', 'mixed_month') {'n': 2644, 'unverifiable_metadata': 366}
+   ('target', 'branc', 'single_origin', 'same_month') {'n': 8156, 'unverifiable_metadata': 1659}
+   ('target', 'coord', 'one_to_many', 'mixed_month') {'n': 8292, '(propagation_mode differs)': 7359, 'first_role': 208, 'unverifiable_metadata': 949}
+   ('target', 'coord', 'one_to_many', 'same_month') {'n': 2295, '(propagation_mode differs)': 2295}
+   ('target', 'coord', 'single_origin', 'mixed_month') {'n': 78, 'first_role': 78, 'unverifiable_metadata': 16}
+   ('target', 'coord', 'single_origin', 'same_month') {'n': 7140}
+   ('target', 'revie', 'single_origin', 'mixed_month') {'n': 2488, 'unverifiable_metadata': 362}
+   ('target', 'revie', 'single_origin', 'same_month') {'n': 8234, 'unverifiable_metadata': 1870}
