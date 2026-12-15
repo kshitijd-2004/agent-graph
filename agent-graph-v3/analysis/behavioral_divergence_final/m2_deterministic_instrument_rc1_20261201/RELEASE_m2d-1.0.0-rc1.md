@@ -114,4 +114,25 @@ frozen inputs, so this release does not attempt it.
 
 ## 5. Verification record
 
-Filled in after the release commit was pushed; see the follow-up commit on this branch.
+This section separates what was checked from what was not.
+
+**Checked on 2026-12-15, from a fresh `git clone --depth 1 -b release/m2d-1.0.0-rc1` of GitHub commit
+`ce2331d1`, on the Delta login node:**
+
+| Check | Result |
+|---|---|
+| 37 implementation files vs Dec-14 `implementation_sha256`; implementation digest | 0 mismatches; digest `10ba2321…` MATCH |
+| specroot | 903 entries, all resolve |
+| external inputs staged by `stage_external_inputs.py` (trace index, 2 V4.4 outputs, `occurrences.json`) | 4/4 sha256 match `EXTERNAL_INPUTS.json` |
+| `reproduce.sh` with `M2D_SKIP_REFERENCE=1 NPROC=4` (~45 min), all stages, stamps verified | exit 0; tests 49 passed; protected-file integrity identical (28,423 files) |
+| scientific outputs vs Dec-14 `output_manifest.json` | **9/9 byte-identical**: `calls_ledger.jsonl.gz` c5eefe8d…, `witness_ledger.jsonl.gz` 0d2d78c2…, `evaluation.json` dee08724…, actions, calibration_checks, diagnostics, frontier, policies, variants |
+| `inputs_manifest.json`, `provenance.json` | differ as expected. 320 input hashes differ: 298 SciFact manifests (db1f4a60 formatting), 14 acceptance-audit scripts (the Dec-14 mirror had rewritten their absolute repository path), 8 hashed-only files excluded in §2. Hence all 7 stage keys differ. Implementation hashes and configuration are identical |
+
+**Not checked:**
+
+* any run on Llama traces (§4), or on any corpus other than `agentprop-corpus-final-20261214`;
+* the `ref090` / `compare` stages (0.9.0 before/after table). The Dec-14 run skipped them too;
+* `freeze.sh` (two-run gate) from this checkout. Only one run was compared, against Dec-14 run1 (= run2);
+* regenerating the excluded inputs (`occurrences.json` via `raw.py`; the V4.4 outputs via the unreleased chain). The
+  check used the Dec-14 files, staged by hash;
+* access for any account other than the author's: the corpus and source trees are mode 0700.
