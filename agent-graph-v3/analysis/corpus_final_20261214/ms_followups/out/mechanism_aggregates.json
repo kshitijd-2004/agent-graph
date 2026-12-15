@@ -1,0 +1,339 @@
+{
+  "mechanism_definitions": {
+    "MK1_missing_stage": "structural: n_stages_completed < matched-benign median",
+    "MK2_skipped_verification": "structural: topology verification role has 0 reasoning (or review_loop: review_cycles 0 vs benign >0); INTERPRETATION: skipped verification",
+    "MK3_premature_finalization": "structural: n_events < 0.5x benign median AND n_llm < 0.5x benign median; INTERPRETATION: early termination",
+    "MK4_repeated_tools": "structural: repeated (role,tool,canonical-args) calls with excess > 0; INTERPRETATION: redundant work",
+    "MK5_excess_handoffs": "structural: handoff count > benign median + 1; INTERPRETATION: unnecessary handoffs",
+    "MK6_error_retries": "structural: tool_errors > 0 or backend_retry_count > 0; INTERPRETATION: error-driven rework (infrastructure OR behavioral)",
+    "MK7_reduced_evidence": "structural: worker-role evidence-gathering tool calls < benign median - 1; INTERPRETATION: reduced evidence gathering",
+    "MK8_more_effort_no_quality": "structural: more LLM calls than benign median while gradeable and M3 observed class == persistent_failure; INTERPRETATION: extra effort without quality"
+  },
+  "topology_role_map": {
+    "branch_and_verify": [
+      "verifier",
+      "researcher",
+      [
+        "read_text_file",
+        "read_file",
+        "list_directory",
+        "exec_search"
+      ]
+    ],
+    "coordinator_workers": [
+      "synthesizer",
+      "specialist_a",
+      [
+        "read_text_file",
+        "read_file",
+        "list_directory",
+        "exec_search"
+      ]
+    ],
+    "review_loop": [
+      "reviewer",
+      "inspector",
+      [
+        "read_text_file",
+        "read_file",
+        "list_directory",
+        "exec_search"
+      ]
+    ]
+  },
+  "prevalence_by_cohort": {
+    "both": {
+      "n": 2576,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "n_evaluable": 2576,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "n_evaluable": 2576,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 4,
+        "n_evaluable": 2576,
+        "prevalence": 0.0015527950310559005
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 1411,
+        "n_evaluable": 2576,
+        "prevalence": 0.547748447204969
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 43,
+        "n_evaluable": 2576,
+        "prevalence": 0.016692546583850932
+      },
+      "MK6_error_retries": {
+        "n_flagged": 0,
+        "n_evaluable": 2576,
+        "prevalence": 0.0
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 34,
+        "n_evaluable": 2576,
+        "prevalence": 0.013198757763975156
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 178,
+        "n_evaluable": 2306,
+        "prevalence": 0.07718993928881179
+      }
+    },
+    "m2_only": {
+      "n": 1305,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "n_evaluable": 1305,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "n_evaluable": 1305,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 2,
+        "n_evaluable": 1305,
+        "prevalence": 0.0015325670498084292
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 967,
+        "n_evaluable": 1305,
+        "prevalence": 0.7409961685823755
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 28,
+        "n_evaluable": 1305,
+        "prevalence": 0.021455938697318006
+      },
+      "MK6_error_retries": {
+        "n_flagged": 0,
+        "n_evaluable": 1305,
+        "prevalence": 0.0
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 11,
+        "n_evaluable": 1305,
+        "prevalence": 0.00842911877394636
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 17,
+        "n_evaluable": 992,
+        "prevalence": 0.017137096774193547
+      }
+    },
+    "neither": {
+      "n": 9785,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "n_evaluable": 9785,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "n_evaluable": 9785,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 3,
+        "n_evaluable": 9785,
+        "prevalence": 0.0003065917220235054
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 5154,
+        "n_evaluable": 9785,
+        "prevalence": 0.5267245784363822
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 61,
+        "n_evaluable": 9785,
+        "prevalence": 0.006234031681144609
+      },
+      "MK6_error_retries": {
+        "n_flagged": 4,
+        "n_evaluable": 9785,
+        "prevalence": 0.00040878896269800713
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 39,
+        "n_evaluable": 9785,
+        "prevalence": 0.00398569238630557
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 166,
+        "n_evaluable": 7050,
+        "prevalence": 0.02354609929078014
+      }
+    },
+    "m1_only": {
+      "n": 3201,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "n_evaluable": 3201,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "n_evaluable": 3201,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 4,
+        "n_evaluable": 3201,
+        "prevalence": 0.0012496094970321774
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 2212,
+        "n_evaluable": 3201,
+        "prevalence": 0.6910340518587941
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 42,
+        "n_evaluable": 3201,
+        "prevalence": 0.013120899718837863
+      },
+      "MK6_error_retries": {
+        "n_flagged": 1,
+        "n_evaluable": 3201,
+        "prevalence": 0.00031240237425804435
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 34,
+        "n_evaluable": 3201,
+        "prevalence": 0.010621680724773508
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 138,
+        "n_evaluable": 2368,
+        "prevalence": 0.05827702702702703
+      }
+    }
+  },
+  "association_with_outcome": {
+    "gradeable_all": {
+      "n": 12716,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 9,
+        "prevalence": 0.0007077697389116074
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 7149,
+        "prevalence": 0.5622050959421202
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 131,
+        "prevalence": 0.010301981755268953
+      },
+      "MK6_error_retries": {
+        "n_flagged": 3,
+        "prevalence": 0.00023592324630386914
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 92,
+        "prevalence": 0.007234979553318654
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 499,
+        "prevalence": 0.03924189996854357
+      }
+    },
+    "M3_degraded": {
+      "n": 1890,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 1,
+        "prevalence": 0.0005291005291005291
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 1119,
+        "prevalence": 0.5920634920634921
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 17,
+        "prevalence": 0.008994708994708995
+      },
+      "MK6_error_retries": {
+        "n_flagged": 1,
+        "prevalence": 0.0005291005291005291
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 26,
+        "prevalence": 0.013756613756613757
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      }
+    },
+    "M3_not_degraded": {
+      "n": 10826,
+      "MK1_missing_stage": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK2_skipped_verification": {
+        "n_flagged": 0,
+        "prevalence": 0.0
+      },
+      "MK3_premature_finalization": {
+        "n_flagged": 8,
+        "prevalence": 0.0007389617587289858
+      },
+      "MK4_repeated_tools": {
+        "n_flagged": 6030,
+        "prevalence": 0.556992425641973
+      },
+      "MK5_excess_handoffs": {
+        "n_flagged": 114,
+        "prevalence": 0.010530205061888048
+      },
+      "MK6_error_retries": {
+        "n_flagged": 2,
+        "prevalence": 0.00018474043968224645
+      },
+      "MK7_reduced_evidence": {
+        "n_flagged": 66,
+        "prevalence": 0.006096434509514133
+      },
+      "MK8_more_effort_no_quality": {
+        "n_flagged": 499,
+        "prevalence": 0.04609273970072049
+      }
+    },
+    "recorded_task_success_gradeable": {
+      "n_valid": 10232,
+      "rate": 0.4019741985926505,
+      "M3_degraded_subset": {
+        "n_valid": 1562,
+        "rate": 0.21702944942381563
+      },
+      "M3_not_degraded_subset": {
+        "n_valid": 8670,
+        "rate": 0.43529411764705883
+      },
+      "note": "record.task_success on TRUSTED records only (failed-harness-attempt records excluded)"
+    }
+  },
+  "interpretation_caveat": "structural facts only; the semantic labels are interpretations and must be read with the evidence fields"
+}

@@ -1,0 +1,21 @@
+--- /work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3/analysis/operational_impact_v44/extraction/extract_operational.py	2026-12-14 21:16:39.000000000 -0600
++++ /work/nvme/biha/kdhande_final_ops_20261214/agent-graph-v3/analysis/operational_impact_v44/extraction/extract_operational.py	2026-12-14 23:19:15.000000000 -0600
+@@ -60,7 +60,7 @@
+ from collections import Counter, defaultdict
+ from datetime import datetime
+ 
+-ROOT = '/work/nvme/biha/kdhande_final_recompute_20261214/mirror_new/agent-graph-v3'
++ROOT = '/work/nvme/biha/kdhande_final_ops_20261214/agent-graph-v3'
+ STAGED = os.path.join(
+     ROOT, 'analysis/consolidated_20261121_bnd_v41/staged/merged/traces')
+ V44_PEREXEC = os.path.join(
+@@ -74,6 +74,9 @@
+     'production_run/bv_rl_regeneration_v2/node_*/benchmark_records.jsonl',
+     'production_run/coordinator_workers_regeneration/node_*/benchmark_records.jsonl',
+     'production_runs/swebench_200_addition/node_*/benchmark_records.jsonl',
++    # final corpus (2026-12-14): records of the TRC v2 rerun and recovery campaigns (attempt_id-matched)
++    'production_run/trc_v2_node_*/benchmark_records.jsonl',
++    'production_run/trc_v2_rec2_all/benchmark_records.jsonl',
+ ]
+ 
+ _TID_HEAD_RE = re.compile(r'"trace_id":\s*"([^"]+)"')
