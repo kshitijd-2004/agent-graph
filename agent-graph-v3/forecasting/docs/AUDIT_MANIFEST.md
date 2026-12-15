@@ -6,17 +6,17 @@ Generated 2026-12-14 by `forecasting/scripts/audit_manifest.py` (`python -m fore
 
 ## 1. Repository state
 
-* git HEAD: `a90449748835f93234e6925f1f2391da2f24c7c8` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
-* The forecasting package is NOT committed: it is untracked in the repository at the HEAD above. The per-file sha256 values (and files.summary.tree_sha256) identify the audited state.
-* files: 208; tree sha256 `3601770677dc60ee0812b8dc439b9b4b4c8bac32d4aa794cbe3750c093bcd7c0` (sha256 over "path\0sha256\n" of every listed file, in path order)
+* git HEAD: `2ee3261261495ad069165c16ebacd9e4b2e492fa` (repository `agent-graph`, package `agent-graph-v3/forecasting`)
+* See package_tracked_files; uncommitted changes are identified by the per-file hashes.
+* files: 209; tree sha256 `b55252f809d1ecefdbb6738e29ff98dee90648ea24ba6d18b728f0afba16b042` (sha256 over "path\0sha256\n" of every listed file, in path order)
 
 | role | files | lines | bytes |
 |---|---|---|---|
 | config | 35 | 1205 | 67707 |
-| doc | 27 | 7882 | 595702 |
-| slurm | 24 | 1334 | 74324 |
-| source | 81 | 21482 | 1141079 |
-| test | 41 | 10468 | 548898 |
+| doc | 28 | 8141 | 615233 |
+| slurm | 24 | 1343 | 75044 |
+| source | 81 | 21552 | 1146226 |
+| test | 41 | 10513 | 551752 |
 
 ## 2. Approved author decisions and their configured state
 
@@ -32,7 +32,7 @@ Generated 2026-12-14 by `forecasting/scripts/audit_manifest.py` (`python -m fore
 | D4_encoder_token_limit | D4: shared encoder token limit 8,192 for the embedding job and the content config used by every content-aware method (one shared representation). | author decision relayed by the lead, approved 2026-12-03 | configs/embed/qwen3_embedding_0.6b.yaml:overrides.max_tokens == 8192 and configs/content/qwen3_cached.yaml:content.overrides.max_tokens == 8192 | {"configs/content/qwen3_cached.yaml:content.overrides.max_tokens": 8192, "configs/embed/qwen3_embedding_0.6b.yaml:overrides.max_tokens": 8192} | consistent |
 | D5_tgn_cell_dropped | D5: the disputed TGN cell aggregator=mean with message_function=mlp is excluded from the PropHunter search (and refused by the model); the remaining TGN configurations are kept; no separate vanilla TGN. | author decision relayed by the lead, approved 2026-12-03 | configs/prophunter.yaml hpo.space.exclude contains {'aggregator': 'mean', 'message_function': 'mlp'} | [{"aggregator": "mean", "message_function": "mlp"}] | consistent |
 | D6_benign_selection | D6: template_matched benign selection is primary (deterministic, label-independent, weights from perturbed executions of the same related-document cluster in the same split partition: no cross-split dependency); single_template_hash is a sensitivity. | author decision relayed by the lead, approved 2026-12-03 (replaces single_template_hash, approved 2026-12-02) | configs/data.yaml policy.benign_policy == 'template_matched' | "template_matched" | consistent |
-| D6_partition_local_weights | D6 condition: matching weights are counted per related-document cluster within each split partition (split_datasets passes per-partition counts), so no benign label depends on another partition (tests/test_benign_matching.py). | author decision relayed by the lead, approved 2026-12-03 | lines matching 'cluster_template_counts\\(' in data/builder.py | data/builder.py:301: def cluster_template_counts(records: Iterable[ExecutionRecord]) -> Dict[str, Dict[str, int]]:; data/builder.py:372: count, from ``cluster_template_counts``); default None = ``cluster_template_counts(records)``,; data/builder.py:382: 'from cluster_template_counts(<the record set being labelled>) or nothing') | evidence found |
+| D6_partition_local_weights | D6 condition: matching weights are counted per related-document cluster within each split partition (split_datasets passes per-partition counts), so no benign label depends on another partition (tests/test_benign_matching.py). | author decision relayed by the lead, approved 2026-12-03 | lines matching 'cluster_template_counts\\(' in data/builder.py | data/builder.py:309: def cluster_template_counts(records: Iterable[ExecutionRecord]) -> Dict[str, Dict[str, int]]:; data/builder.py:381: count, from ``cluster_template_counts``); default None = ``cluster_template_counts(records)``,; data/builder.py:391: 'from cluster_template_counts(<the record set being labelled>) or nothing') | evidence found |
 | perturbed_only_primary | Perturbed-only evaluation is primary; combined (pooled) evaluation is operational. | author decision relayed by the lead, approved 2026-12-02 | lines matching '(?i)perturbed[- ]only\|within[- ]perturbed' in docs/EVALUATION.md, docs/CONFOUNDS.md | docs/EVALUATION.md:20: \| **`primary`** \| perturbed only (`EvalMeta.condition == 'perturbed'`) \| complete evidence (`neg_complete`) \| **headline scientific result** \|; docs/EVALUATION.md:61: 3. **Validation populations, calibration and thresholds (D3, approved).** Author: "Use perturbed-only; docs/EVALUATION.md:67: \| HPO selection (`hpo.selection_metric`) \| perturbed only \| `--selection-population`, `evaluation.selection_population` (`perturbed`) \| | evidence found |
 | complete_evidence_negatives_primary | Complete-evidence negatives are primary. | author decision relayed by the lead, approved 2026-12-02 | configs/data.yaml policy.population == 'primary' | "primary" | consistent |
 | unknowns_excluded | Unknown M2 calls are excluded (never negatives). | author decision relayed by the lead, approved 2026-12-02 | lines matching '(?i)unknown[^.\\n]*exclu' in labels/m2.py, docs/LABELS.md | labels/m2.py:18: Unknown calls are excluded entirely (never negatives).; labels/m2.py:126: status      'alarm' \| 'negative' \| 'unknown' \| 'excluded'; labels/m2.py:131: reason      why an execution is unknown / excluded | evidence found |
@@ -467,7 +467,7 @@ Trials per class: `{"classical": [20], "neural": [8]}`; identical within class: 
 
 ## 10. Leakage tests
 
-Test inventory (AST): 392 test functions in 39 modules. AST count of test functions (parametrized cases count once); run pytest --collect-only for collected test items.
+Test inventory (AST): 395 test functions in 39 modules. AST count of test functions (parametrized cases count once); run pytest --collect-only for collected test items.
 
 Channels of `docs/LEAKAGE_AUDIT.md` §4 and the tests they cite (existence checked by AST):
 
@@ -795,11 +795,12 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/INSPECTED_CASES_20261214.md | Inspected executions and their treatment in confirmatory evaluation (2026-12-14) | 1. What was inspected; 2. Corpus-level label analyses run the same day (disclosure, N4); 3. Where the inspected groups fall under the approved split (salt `agentprop-forecast-split-v2-20261214`); 4. Treatment — APPROVED by the author (2026-12-14) and IMPLEMENTED; frozen before any test scoring; 5. Effect on test coverage, sample sizes, class distributions and feasibility |
 | docs/LABELS.md | Forecasting labels | 1. Sources and invariants; 2. Notation and the M2 target; 3. Forecasting cutoff — APPROVED (2026-12-02); 4. Benign executions and pseudo-target calls — APPROVED (2026-12-02; selection rule D6, 2026-12-03); 5. Populations and evidence completeness; 6. Cross-split dependency through leave-one-cluster-out calibration; 7. M3 (separate, secondary target); 8. Label census; 9. Ambiguities and recommended resolutions; 10. Evidence onsets and the `evidence_free` boundary (2026-12-14; author requirement sec. 3) |
 | docs/LEAKAGE_AUDIT.md | Leakage audit | 1. Enforcement architecture; 2. Prohibited inputs → enforcement; 3. Findings on real traces (sampled, read-only, login-node-safe); 4. Graph- and model-level channels; 5. Cross-method equivalence of observable information |
+| docs/M2_AUTOMATED_VALIDATION_20261214.md | Automated, model-assisted validation of the M2 instrument: recommendation (2026-12-14) | 0. What already exists and is reused; 1. Known-answer controls: calibrating the readers (the step that replaces human ground truth); 2. Blinded, independent multi-family adjudication of the locked v3 set (Protocol B, executed); 3. Agreement, disagreement and error analysis; 4. Benign calibration and false alarms; 5. Threshold and reference-pair sensitivity; 6. Real execution-level case studies; 7. Claims and wording; 8. Cost, timing, sequence; 9. Decisions for the author |
 | docs/MANUSCRIPT_CORRECTIONS.md | Manuscript corrections required by the forecasting framework (NOT applied) | 1. Required; 2. Required when the forecasting method and evaluation are written (currently "in progress", `sec/prophunter.tex:53–57, 68–70`); 3. Checked and not requiring a change; 2026-12-14 (author requirements; not applied to the manuscript) |
 | docs/OBSERVATION_MODEL.md | Receiver-visible observation model | 1. Who observes what; 2. The handoff rule (receiver-visible); 3. Uniformity: one rule, every execution, every method; 4. The masking cannot reveal whether an execution was perturbed; 5. Interaction with the forecasting cutoff; 6. Regenerating the audit |
 | docs/PILOT.md | GPU timing pilot and launch commands | 1. Purpose (requirement 7); 2. What is measured and which estimate it replaces; 3. Design; 4. Time plan in one 2-hour allocation; 5. Outputs and how to use them; 6. Decisions strictly necessary before the pilot (everything else in D7–D17 waits for it); 7. Two-hour interactive compatibility and requeue; 8. Commands: pilot; 9. Commands: CPU stages (benign export → confound audit → dataset cache → split manifests); 10. Commands: embedding generation (default encoder); 11. Commands: final training (`slurm/launch.sh`) |
 | docs/PILOT_RESULTS_20261213.md | GPU timing pilot — PROVISIONAL results (2026-12-13) | Jobs (all `ghx4-interactive`, 1 GH200, 72 CPUs); B5: confound audit, full cache, split manifests, full embeddings (job 3775215, 21 min, ≈ 0.7 SU); Measured unit costs (full-scale projections from `projection.md`; every unit measured, none assumed); Projected cost of the matrix (SU; balance 766 SU on 2026-12-13); Training stability (sample scale, 3 epochs; not results); Memory; Batching (2 epochs on the same 512 training executions); Implementation issues found by the pilot (all fixed; see `AUDIT_20261213.md` A14 and below) |
-| docs/PREREGISTRATION.md | Pre-registered analysis plan: AgentProp forecasting (B8) | 1. Target and claims language; 2. Data, splits and test hygiene; 3. Primary endpoint (confirmatory); 4. Model selection, early stopping and tuning; 5. Confirmatory comparisons and statistics; 6. Baselines and information access; 7. Ablations; 8. Generalization (critical secondary); 9. Sensitivities and robustness (secondary; reported, never selected on); 10. M2 validation (dependency, not part of B8); 11. What is not pre-registered (exploratory) |
+| docs/PREREGISTRATION.md | Pre-registered analysis plan: AgentProp forecasting (B8) | 1. Target and claims language; 2. Data, splits and test hygiene; 3. Primary endpoint (confirmatory); 4. Model selection, early stopping and tuning; 5. Confirmatory comparisons and statistics; 6. Baselines and information access; 7. Ablations; 8. Generalization (critical secondary; all approved 2026-12-14); 9. Sensitivities and robustness (secondary; reported, never selected on); 10. M2 validation (model-assisted; not a prerequisite of B8); 11. What is not pre-registered (exploratory) |
 | docs/PROPHUNTER_SPEC.md | PropHunter: specification | 1. Inputs and graph representation  [HET]; 2. Memory  [TGN]; 4. Temporal embedding  [TGN]; 5. Readout and objective  [FORECAST]; 6. Event-processing order (re-derived) and prefix safety; 7. Execution-local memory and batching; 8. Complexity and measured cost; 9. Ablations; 10. Component provenance; 11. Decision on a vanilla-TGN control; 12. Hyperparameters, HPO and size; 13. Verification; 14. Limitations, open points, requested changes |
 | docs/READINESS.md | Implementation readiness report — AgentProp forecasting framework | Status 2026-12-14 (supersedes everything below where they differ); Status 2026-12-13 (supersedes §0 and §4 where they differ); 0. Bottom line; 1. Approved decisions and requirements: how each is implemented; 2. Findings that affect interpretation (provisional data; no model results); 3. Decisions; 4. Remaining blockers (in order; commands in `docs/EXPERIMENTS.md`); 5. Implemented but untested, or only partially verified; 6. Verification summary; 7. Environment |
 | docs/READINESS_REPORT_20261214.md | Consolidated readiness report before full training (B8): 2026-12-14 | 12 (first). Assessment: are we ready for full training?; 1. Final decisions and every deviation from DECISIONS_20261214.md; 2. Implementation changes and test results; 3. Final corpus and measurement-label status; 4. Split integrity and contamination; 5. M2 validation and calibration status; 6. Primary endpoint and statistical analysis plan; 7. Baselines, diagnostics and exact ablation specifications; 8. Updated experiment matrix; 9. GPU packing, OOM mitigation and GPU validation; 10. Remaining methodological risks, limitations and blockers; 11. Identifiers |
@@ -857,7 +858,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | core/observe.py | source | 276 | 13291 | 0886534a0a5b73218835afe0b9681c948c813953eda27fc70d240a0e9217cfdc |
 | core/schema.py | source | 179 | 8329 | 16c94aadf3adb78f62054d80bb56b8d9fafa6aaf4ccb3a1cc31b363087c27fdd |
 | data/__init__.py | source | 1 | 95 | cc7db62ded7914d564e666db04a2d83ca0c55bd0eae0e5503f81b0713663daa9 |
-| data/builder.py | source | 461 | 26213 | e9ea4152e6ab6c88cd74bd31853bef726e73df7e261eaa6c4deec13b51159150 |
+| data/builder.py | source | 470 | 26895 | 28ee82e250612c9a9ed6991ec813929f263d232106e84d7be067eceb41b86ac9 |
 | data/config.py | source | 76 | 2816 | 1390596c90e16fcbf24e912e74beb50b92aa3f99099b3853ded9b7fe1f8c8282 |
 | data/index.py | source | 50 | 2252 | 2d66efaf6ca787cf733c1429883bfe6568f3aa75742cbbceab1407ad7ff83ae7 |
 | docs/AUDIT_20261213.md | doc | 92 | 13410 | 1ac6986a0a5b46aa54a2aec3d9b9e6d9ad1ef555b2c5ca320bc41cc86728652e |
@@ -875,14 +876,15 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | docs/INSPECTED_CASES_20261214.md | doc | 95 | 6660 | 4635060be9f0c8028d95bde6d63d427d48954013bb0c0e448fa901068faeeee1 |
 | docs/LABELS.md | doc | 858 | 60416 | 7cce62bcd46517c0555df4c24c8ef09808b5bb25cd704207c83219f6da6c27ca |
 | docs/LEAKAGE_AUDIT.md | doc | 151 | 17310 | 5b6de8034bbee1653d8ef6e426b8ee020a4dbe70893a5b469e1684b6132cc1d5 |
+| docs/M2_AUTOMATED_VALIDATION_20261214.md | doc | 210 | 15916 | d963ccbfedcdad26a188be34c0637ad779a2b947c781bcfeaee87185e1fe956a |
 | docs/MANUSCRIPT_CORRECTIONS.md | doc | 121 | 8337 | 7b890eeb613cee5d56bd6c8a82a8a6baab4e243d2ef679a6f5996a6ec0c9d431 |
 | docs/OBSERVATION_MODEL.md | doc | 134 | 7963 | a9c3beb549b0fd13c9587bb5ac42f3e69b5a5cd42c03f68a59076d13a2c7ce72 |
 | docs/PILOT.md | doc | 272 | 20416 | e6403fd345db0dbc34ee07349cd468738793994226bd3c373bd0c57f5da6ffbb |
 | docs/PILOT_RESULTS_20261213.md | doc | 114 | 8183 | 1a8199790885d8561fe01f26eb44d1528d4ed6a8ff806af38b634dabade0d26c |
-| docs/PREREGISTRATION.md | doc | 297 | 16816 | d40e184b5485c69d3d8ab62fa09cddb2844ae5188cb95fe2e91c63c7b7d63160 |
+| docs/PREREGISTRATION.md | doc | 328 | 19103 | 4d172f614f57a4ef5189ead584bc8bbfb543e85e5b69ff5a80444787de9a7204 |
 | docs/PROPHUNTER_SPEC.md | doc | 469 | 30004 | 815ac9daeec88b3345cb09a35ed42fd1668d8968998ec21405e6104f3bf6d016 |
-| docs/READINESS.md | doc | 414 | 32276 | fcfd0b25e18aa8e92faf79c307ab948eaf89cdb155bbab50a9d7446d459b1d7c |
-| docs/READINESS_REPORT_20261214.md | doc | 396 | 27790 | f0a1471afc098dbdfb01e067e38ebc90599640d4223266c7ed5b33803725215e |
+| docs/READINESS.md | doc | 414 | 32334 | 1fe2430cd845e0c9883639a56a3b7342a511a6c754878523a2ee479ad6b7ff3e |
+| docs/READINESS_REPORT_20261214.md | doc | 414 | 29060 | 376279a2b85951b4890c349b3b95b44f472838005a8945ebf304216cbc572e68 |
 | docs/REFERENCES.md | doc | 202 | 27837 | d737976ea0326c52767422aa5bbcace9d1bc601a0e7a54bdf4fa89d6b81bb2f4 |
 | docs/SPLITS.md | doc | 123 | 9989 | f149af2077cd518e6f43c3becd5434143c31a02e6312eb798ad8e13db87329c6 |
 | env/ENVIRONMENT.md | doc | 108 | 6927 | 9d2ee5db826d6749488b369d811ffeac7a40ab2f875cc0182799f85a8277f325 |
@@ -890,7 +892,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | env/requirements-forecasting.txt | config | 39 | 2484 | 56d28614d03ecefcc242b6033ba0360601867ace22acf48e6341384987b21ea4 |
 | evaluation/__init__.py | source | 1 | 86 | 2643c0b3a8c2256ba997f6dd3f54b21a0b636efc19f23ee7070b0b7d833a2ae3 |
 | evaluation/bootstrap.py | source | 94 | 5031 | 49b76d83c8d69179711f1d70f0cf0e0cdd2b8d367838f3eda39192c4ff11a088 |
-| evaluation/endpoint.py | source | 311 | 16392 | 517a3f7dab363a4c1ac46b60acda171c885b9341832b278200b2c065c0294e09 |
+| evaluation/endpoint.py | source | 333 | 17996 | 4a1e4a1cd0f43c91f47ccde7a989e2683082a4d4b815444de35b64494ea3c501 |
 | evaluation/execution.py | source | 84 | 4071 | 05fe6cc3e0509e3b4cbfa9ccd6469dcf1dce0054c9caf81aff5336b30896791f |
 | evaluation/landmark.py | source | 402 | 22658 | af7b5c68de211dc49c5de0e5f9fc9ed06eb589e9e12bb403d043242de5f2efd0 |
 | evaluation/metrics.py | source | 228 | 9265 | c4441e73ee093f49f816f8ceb35dee32d33044f4b4c6f90ff841527a6e1f345a |
@@ -935,17 +937,17 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | scripts/audit_observation.py | source | 128 | 6252 | 213780df217816f61a2aa04f739bf50e8ceec7f9f6e11f8bc58ce1277afd305e |
 | scripts/build_dataset.py | source | 78 | 3365 | d43e2da08cd09e31b468612b0dd42e2b33aaf511fd84731ef2b253591b1bcd14 |
 | scripts/collect_seeds.py | source | 130 | 6039 | 361a1d78d938e6d7b37c1756bc98b77b8e8797614e88617670380e08718910f8 |
-| scripts/confirmatory.py | source | 250 | 13476 | b200002d6a627e3e4bd3aded36df039aa24b4b896651e6b616ecca90ec95c718 |
+| scripts/confirmatory.py | source | 261 | 14461 | 2e1b814036ebd7d5c0218b6ca5bb8a0bd6ee9efcc3377e25dae5c3da764de6d7 |
 | scripts/confound_audit.py | source | 742 | 39849 | 2be91c10457a25c81ddf88fe4a499aa8b6449d0722898f6c71aa04f8c5eb7077 |
 | scripts/embed_events.py | source | 543 | 24576 | a7e591c64b558fe8cdffb625227533a88190810ae7a83687f922347c719b76d5 |
-| scripts/evaluate.py | source | 391 | 24244 | ba16f05a689dd05bf005732f89aaf0a4cf0600fae6a2c890710bbc902a222055 |
+| scripts/evaluate.py | source | 397 | 24764 | 8c3f02bb25f3dd920f25a5ea00f09845e7b2fad61eb236772469fe67163819b9 |
 | scripts/evidence_overlap.py | source | 198 | 10819 | b6bd006a83cc3e7e62fc6611d70123bfabf9131aa8ddadcef9a2b7b04ebfadd8 |
 | scripts/make_splits.py | source | 220 | 12709 | b38186976458e355609b587fd6cd3f0688e58edbb84ffad9c3c75f58cefe1dff |
 | scripts/observable_lep.py | source | 135 | 6936 | 1fa8717d7e3418fba86fe695f2ccbde82cad60c74bf2cd3d695564d6cba2422c |
 | scripts/packing_test.py | source | 344 | 18518 | 89238d9ff5c3af4671e85c8a3532ebf09e05ea2f8efeac9f1ee8bbd2d554abfb |
 | scripts/pilot.py | source | 2202 | 125908 | 413029253ad825662e51e29f84b3d9a2b3f19917e8d5bcce81beaa3ad9d3e456 |
 | scripts/prereg.py | source | 96 | 5364 | e3300d67f3ab39749c17a6ac5e1c1650a56da97dc6733fe00cd097ce3e335f2f |
-| scripts/train.py | source | 607 | 34024 | 6365cf3db575b79f11bf5fa18b4f747445e44b77f2c5669e9c8fb19219422c93 |
+| scripts/train.py | source | 629 | 35380 | 14cb69049b1f50640f8baa4220e1eb693036c5616f3870ccdc3319cf36950596 |
 | scripts/train_classical.py | source | 136 | 7286 | 9cd8576048b8238e880ef5bb8ef2f390e03549730f2357583293492aa3ae2fe6 |
 | slurm/README.md | slurm | 167 | 11361 | 631ca937c4a9600d9715e58917df2acd3760483dd67f857e1a6ce9c145044e54 |
 | slurm/common.sh | slurm | 217 | 11311 | 4688d01973740367f55935501cb15ca89e74580aa414dd96a5d41e71e126d548 |
@@ -959,8 +961,8 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | slurm/export_benign_pseudotargets_interactive.sbatch | slurm | 36 | 1908 | 81607218657151d9eb9bcf486e9eee6f9446f6ec1d58c2632944ae92aea4f525 |
 | slurm/hpo_array.sbatch | slurm | 61 | 3142 | 3b535961f4005fc757ef97e3130afdccc4509817794e0e934f9566505540d0d6 |
 | slurm/hpo_interactive.sbatch | slurm | 49 | 2285 | cb4b86a1de57f1de7ac0baeb09b37e22e1df1fc08aa24a16de312f09adac36c1 |
-| slurm/launch.sh | slurm | 129 | 9071 | bb88cf42f07c718c92b950a8614385a2eeee70702ed67a44fa01b637fc2f4827 |
-| slurm/lib.sh | slurm | 73 | 3499 | 135e65e721cba9e09836e4b3ec3b12f2731298607c7fec3bbcff76e89b7d81f5 |
+| slurm/launch.sh | slurm | 135 | 9512 | 72d3a7879613a65052eea87fad71b14766759f60de847d62a854cee383dba63b |
+| slurm/lib.sh | slurm | 76 | 3778 | 1c845e6496e080a3df7069db95cf4e9a0eecbeb5ab82729493c377919a5b0f76 |
 | slurm/packing_test_interactive.sbatch | slurm | 25 | 1324 | 4d141e4454ae4b4a1d18ce967a97b28f6f2b4ecf5a184eef0b329aa6b7347d2e |
 | slurm/pilot_interactive.sbatch | slurm | 38 | 2187 | 8bda851032fa8d7762d761ff349f24672c12730d9b293b3723e7ab1ea5a1a1f6 |
 | slurm/pool.sbatch | slurm | 40 | 2202 | c835e1f25d9ad9ab0a031c7091d9cfd57a5beaac69d7975ccc5645cdc9301fcd |
@@ -994,7 +996,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | tests/test_dataset.py | test | 225 | 13230 | e76e7ce5f24c16fe6d6b15b3a10466fcfc6cc4e5e641f33661b1c4d4fd1af966 |
 | tests/test_dygformer.py | test | 438 | 20858 | 84a82a82142ce9330492eab1c7d8a1a969967bb6b8d72e84386b0741035ffb07 |
 | tests/test_encoders.py | test | 590 | 31973 | b7f2991933a5f3b92266524436f980a650028f43990ceb13e94b8ce7e5ae8a5a |
-| tests/test_endpoint.py | test | 233 | 11615 | 9f7c152ce6357726768af0ff02a75f0d59c04c98e6a1903c616a1aebe95715dd |
+| tests/test_endpoint.py | test | 254 | 12934 | 5ffcdd343856cd2541782b0230f76291e93405d9d8e39211cc5b878247e715ad |
 | tests/test_eval_populations.py | test | 456 | 28506 | 2bad5b38b4f15ec2d2b080dbc4e9b19a51306811a27e2afe780e63bfbe8943f4 |
 | tests/test_gru.py | test | 88 | 3765 | 39714deee3a478dc6e9f91d6fe8d2be3a018a4de56e3882a16998e9e780c5e93 |
 | tests/test_hpo.py | test | 159 | 8143 | d5889f9c75c8c3b503c2eeebcee110914529408faa6496952a97cf7c7219e623 |
@@ -1015,7 +1017,7 @@ Open author decisions (`docs/READINESS.md`, decisions table):
 | tests/test_slurm.py | test | 325 | 18372 | 7471cdcd9df681c5b8ae539ae5ba67783c2830218a92b5db037fc122f310647f |
 | tests/test_splits.py | test | 410 | 21511 | 801089a2ddf1c59187be3baa5d96010b61a42345ca948c89c2d9c311c6c2ce02 |
 | tests/test_subsets.py | test | 67 | 3565 | 979efe72d7be24f9e443e662d55d01f5ceb325e82d492488cc2428ce5f8f583a |
-| tests/test_train_cli.py | test | 166 | 9275 | b2a5282478f34673fcad30ee0f9dd5c6e91ddca118f286fe715a5b27d1c2cb92 |
+| tests/test_train_cli.py | test | 190 | 10810 | 94df4f47e7e5e408bfa392678ef012cbf4bbd4c5a83888ff7fc3563aece221d2 |
 | tests/test_within_lep.py | test | 275 | 15609 | 459ce7b8ccac044f65e09b7122f63dba2e744adfde47ff40d39bcf6197e25637 |
 | training/__init__.py | source | 0 | 0 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
 | training/hpo.py | source | 268 | 14154 | e8d1ad100307b4d54d9685cae431eaf3139f3c9000785633acd55b6c2f9bd7a2 |

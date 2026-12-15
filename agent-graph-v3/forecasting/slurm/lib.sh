@@ -7,7 +7,7 @@
 #   fc_n_trials CONFIG                 n_trials only (8 neural, 20 classical, 1 without a space)
 #   fc_refit_specs METHOD CONFIG MODE ESSENTIAL_ABLATIONS
 #                                      "select [ablation:<a> ...] [seed:<s> ...]" for refit_one.sh;
-#                                      MODE full | seeds | select; ESSENTIAL_ABLATIONS all | a,b | ''
+#                                      MODE full | seeds | select | defaults | refit3; ESSENTIAL_ABLATIONS all | a,b | ''
 #   fc_refit_pred_dir RUN_DIR SPEC     directory holding {val,test}_pred.npz of one spec
 #
 # Python runs single-threaded with -B (no __pycache__ on the /u inode quota); about 0.5 s per call.
@@ -56,7 +56,10 @@ fc_refit_specs() {
             for s in $FC_CLAIM_ABL_SEEDS; do out+=" ablseed:$a:$s"; done
         done
     fi
-    if [ "$mode" != select ] && [[ " $FC_SEEDED_METHODS " == *" $m "* ]]; then
+    if [ "$mode" = defaults ] || [ "$mode" = refit3 ]; then
+        # held-out settings (defaults: trial 0 only) and refit sensitivities (--from-selected): 3 training seeds
+        if [[ " $FC_SEEDED_METHODS " == *" $m "* ]]; then out+=" seed:1 seed:2"; fi
+    elif [ "$mode" != select ] && [[ " $FC_SEEDED_METHODS " == *" $m "* ]]; then
         for s in $FC_REFIT_SEEDS; do out+=" seed:$s"; done
     fi
     echo "$out"

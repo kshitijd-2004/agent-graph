@@ -164,3 +164,27 @@ def test_split_local_labels_only_with_their_manifest(tmp_path):
     with pytest.raises(SystemExit, match='split-local'):
         T.check_split_local_labels(cm, str(m1))
     T.check_split_local_labels({'inputs': {}}, str(m1))                     # frozen labels: no check
+
+
+def test_from_selected_runs_exactly_the_selected_configuration(tmp_path):
+    """D15: refit sensitivities run at the configuration selected in the primary run, never re-tuned."""
+    import json
+    from forecasting.scripts import train as T
+    b = tmp_path / 'prophunter'
+    (b / 'selected').mkdir(parents=True)
+    plan = {'method': 'prophunter', 'n_trials': 3, 'configs': [{'lr': 1e-3, 'hpo_trial': 0}, {'lr': 2e-3, 'hpo_trial': 1},
+                                                                {'lr': 5e-4, 'hpo_trial': 2, 'run_dir': 'x'}]}
+    (b / 'trials_plan.json').write_text(json.dumps(plan))
+    (b / 'selected' / 'manifest.json').write_text(json.dumps({'selected_trial': 2, 'split_manifest_sha256': 'abc'}))
+    c = T.selected_config(str(tmp_path / '{method}'), 'prophunter')
+    assert c['lr'] == 5e-4 and 'run_dir' not in c and c['from_selected']['selected_trial'] == 2
+
+
+def test_defaults_and_refit3_modes_give_three_seeds():
+    import subprocess
+    from forecasting.scripts import pilot as PL
+    spec = lambda *a: subprocess.run(['bash', '-c', 'source forecasting/slurm/lib.sh; fc_refit_specs ' + ' '.join(a)],  # noqa: E731
+                                     cwd=PL.REPO, capture_output=True, text=True, timeout=60).stdout.split()
+    for mode in ('defaults', 'refit3'):
+        assert spec('prophunter', 'forecasting/configs/prophunter.yaml', mode, "''") == ['select', 'seed:1', 'seed:2']
+        assert spec('structural', 'forecasting/configs/structural.yaml', mode, "''") == ['select']   # deterministic

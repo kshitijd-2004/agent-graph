@@ -52,6 +52,16 @@ LEVELS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
 SUPPORT = {'min_pairs': 5000, 'min_alarmed_covered': 200, 'min_alarmed_covered_share': 0.90}
 PRIMARY_POPULATIONS = ('alarm', 'neg_complete')
 DEFAULT_BOUNDARY = 'evidence_free'
+#: landmark anchor: 'cutoff' = c_k, the handoff extended over its contiguous routing transitions (primary; whether t
+#: is that cutoff is known only once event t+1 arrives); 'event' = the k-th agent_handoff event itself (identifiable
+#: when it is observed, no lookahead)
+ANCHORS = ('cutoff', 'event')
+#: PROSPECTIVELY IDENTIFIABLE LANDMARK SENSITIVITY (approved 2026-12-14): rows a deployed monitor could identify at
+#: prediction time, by ONE rule for alarmed and negative executions -- the k-th handoff event, at risk iff the alarming
+#: checkpoint has not been issued yet (standard landmark at-risk set) -- with NO hindsight exclusion (the primary's
+#: evidence-free rule needs the future alarm's evidence surface).  It keeps rows whose prefix already shows the scored
+#: evidence, so it measures deployment-time ranking including recognition of observable divergence.
+PROSPECTIVE = {'anchor': 'event', 'boundary': 'checkpoint_issue'}
 
 
 @dataclass
@@ -92,9 +102,20 @@ def _cell_value(meta, f: str) -> str:
     return 'NA' if v is None else str(v)
 
 
+def landmark_positions(events, anchor: str = 'cutoff') -> List[int]:
+    """Positions of the handoff landmarks k = 1, 2, ... in stream order under ``anchor`` (:data:`ANCHORS`)."""
+    if anchor == 'cutoff':
+        return list(handoff_cutoffs(events))
+    if anchor == 'event':
+        from ..core.checkpoints import checkpoints
+        return [c.pos for c in checkpoints(events) if not c.is_final]
+    raise ValueError(f'unknown landmark anchor {anchor!r}; expected one of {ANCHORS}')
+
+
 def endpoint_rows(ds, labels: Mapping[str, object], fields: Sequence[str], level: str = '', k_max: int = K_MAX,
-                  boundary: str = DEFAULT_BOUNDARY, unit: str = 'split_group') -> EndpointRows:
-    """Rows of the primary endpoint for one labelled split (``ds`` with EvalMeta, ``labels`` uid -> M2Label)."""
+                  boundary: str = DEFAULT_BOUNDARY, unit: str = 'split_group', anchor: str = 'cutoff') -> EndpointRows:
+    """Rows of the primary endpoint for one labelled split (``ds`` with EvalMeta, ``labels`` uid -> M2Label).
+    ``anchor`` / ``boundary`` = ('event', 'checkpoint_issue') gives the prospectively identifiable sensitivity."""
     U, C, K, Y, CELL, LEP, G = [], [], [], [], [], [], []
     census: Dict[str, int] = {'executions_in_scope': 0, 'alarmed_in_scope': 0, 'alarmed_with_rows': 0,
                               'negative_in_scope': 0, 'negative_with_rows': 0, 'rows': 0,
@@ -119,7 +140,7 @@ def endpoint_rows(ds, labels: Mapping[str, object], fields: Sequence[str], level
         g = getattr(m, unit, None) if unit != 'execution' else uid
         g = uid if g is None else str(g)
         n_rows = 0
-        for k, c in enumerate(handoff_cutoffs(ev)[:k_max], 1):
+        for k, c in enumerate(landmark_positions(ev, anchor)[:k_max], 1):
             if c >= default_bound:
                 break
             if c >= bound:
@@ -131,6 +152,7 @@ def endpoint_rows(ds, labels: Mapping[str, object], fields: Sequence[str], level
         if n_rows:
             census['alarmed_with_rows' if alarm else 'negative_with_rows'] += 1
         census['rows'] += n_rows
+    census['anchor'] = anchor
     return EndpointRows(np.asarray(U, dtype=object), np.asarray(C, np.int64), np.asarray(K, np.int64),
                         np.asarray(Y, np.float64), np.asarray(CELL, dtype=object), np.asarray(LEP, dtype=object),
                         np.asarray(G, dtype=object), level, tuple(fields), boundary, census)

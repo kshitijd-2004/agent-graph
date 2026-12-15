@@ -124,6 +124,12 @@ def make_record(trace: dict, index_row: Mapping, uid_salt: str, cluster_of: Mapp
                                                rec.m2_target.localizations)
     elif inputs.get('benign') is not None:
         rec.m2_benign = tuple(inputs['benign'].get(tid, ()))
+        pos = [r for r in rec.m2_benign if r.call == 'positive']
+        if inputs.get('replay') is not None and pos:
+            # benign pseudo-target alarms (operational scope; the evidence-free training refit trains on them too)
+            from ..labels.evidence import evidence_for_row
+            locs = [l for r in pos for l in (r.localizations or ())]
+            rec.m2_evidence = evidence_for_row(inputs['replay'], trace.get('events') or [], ex.events, locs)
     return rec
 
 
@@ -239,6 +245,8 @@ def _build_cache(cfg: Mapping, out_dir=None, trace_ids: Optional[Sequence[str]] 
                                                                         else 'not_computed'))] += 1
         else:
             counts['benign_rows:' + ('yes' if rec.m2_benign else 'none')] += 1
+            if any(r.call == 'positive' for r in rec.m2_benign):
+                counts['benign_m2_evidence:' + ('yes' if rec.m2_evidence else 'not_computed')] += 1
         shard.append(rec)
         if len(shard) >= shard_size:
             flush()
@@ -324,8 +332,9 @@ def m2_label_of(rec: ExecutionRecord, benign_policy: str, onset_missing: str = '
         return M2Label('excluded', None, 'benign', reason='benign_export_unavailable')
     if benign_policy == 'template_matched' and not rec.target_templates_available:
         return M2Label('excluded', None, 'benign', reason='target_templates_unavailable')
-    return benign_label(rec.m2_benign, rec.ex.events, benign_policy, onset_missing, include_heldout_benign,
-                        selection_seed=benign_selection_seed, template_weights=benign_template_weights)
+    lab = benign_label(rec.m2_benign, rec.ex.events, benign_policy, onset_missing, include_heldout_benign,
+                       selection_seed=benign_selection_seed, template_weights=benign_template_weights)
+    return attach_evidence(lab, rec.m2_evidence)
 
 
 def attach_evidence(lab: M2Label, evidence: Optional[Mapping[str, dict]]) -> M2Label:

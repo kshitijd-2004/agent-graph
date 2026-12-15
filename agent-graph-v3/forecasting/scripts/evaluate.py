@@ -155,6 +155,12 @@ def _primary_endpoint_block(val_ds, val_labels, test_ds, test_labels, scores, re
         out['reference'] = {'name': ref_name, **EP.endpoint_summary(rows, EP.scores_for(rows, ref_scores))}
     out['design_cell_oracle_diagnostic'] = EP.design_cell_oracle(train_primary, EP.level_fields(level), test_ds,
                                                                  test_labels)
+    prow = EP.endpoint_rows(test_ds, test_labels, EP.level_fields(level), level, k_max, EP.PROSPECTIVE['boundary'],
+                            anchor=EP.PROSPECTIVE['anchor'])
+    out['prospective_landmark_sensitivity'] = {'definition': EP.PROSPECTIVE,
+                                               'method': EP.endpoint_summary(prow, EP.scores_for(prow, scores))}
+    if ref_scores is not None:
+        out['prospective_landmark_sensitivity']['reference'] = EP.endpoint_summary(prow, EP.scores_for(prow, ref_scores))
     return out
 
 

@@ -285,13 +285,32 @@ def fit_one(cls, cfg: Dict[str, Any], d: Path, train: ForecastDataset, val: Fore
     return rec
 
 
+def selected_config(base_run_dir, method: str) -> Dict[str, Any]:
+    """The configuration of the trial selected in another run directory (D15: refit sensitivities run at the
+    selected configuration without re-tuning).  ``base_run_dir`` may contain ``{method}``."""
+    b = Path(str(base_run_dir).format(method=method))
+    man = json.loads((b / 'selected' / 'manifest.json').read_text())
+    plan = json.loads((b / 'trials_plan.json').read_text())
+    c = dict(plan['configs'][int(man['selected_trial'])])
+    c.pop('run_dir', None)
+    c['from_selected'] = {'run_dir': str(b), 'selected_trial': int(man['selected_trial']),
+                          'split_manifest_sha256': man.get('split_manifest_sha256'),
+                          'method_config_sha256': man.get('method_config_sha256')}
+    return c
+
+
 def run_trials(method_config, train, val, run_dir: Path, content=None, n_trials=None, resume=False,
                only: Optional[int] = None, seed: Optional[int] = None, selection_population: str = 'perturbed',
-               fit_val: str = 'selection', selector=None) -> List[Dict[str, Any]]:
+               fit_val: str = 'selection', selector=None, from_selected: Optional[str] = None) -> List[Dict[str, Any]]:
     import_all_methods()
     method, flat, _ = load_method_config(method_config)
     cls = B.REGISTRY[method]
-    trials = trial_configs(flat, n_trials, is_neural(cls))
+    if from_selected:
+        c = selected_config(from_selected, method)
+        c['hpo_trial'] = 0
+        trials = [c]                              # one trial: the selected configuration, never re-tuned
+    else:
+        trials = trial_configs(flat, n_trials, is_neural(cls))
     if only is not None and not 0 <= int(only) < len(trials):
         # An array task beyond the plan (e.g. an array sized for another n_trials) must fail visibly
         # instead of finishing as an empty, successful task.
@@ -519,6 +538,9 @@ def main(argv=None) -> int:
                     "'perturbed' = the primary evaluation scope)")
     ap.add_argument('--fit-val', choices=('selection', 'all'), default=None,
                     help="validation executions passed to fit (early stopping, Platt): 'selection' (default) or 'all'")
+    ap.add_argument('--from-selected', default=None,
+                    help='run ONE trial: the configuration selected in this run directory (may contain {method}); '
+                         'refit sensitivities at the selected configuration without re-tuning (D15)')
     ap.add_argument('--ablation-seed', type=int, default=None,
                     help='training seed of the requested ablations (default: the selected trial\'s seed)')
     ap.add_argument('--selection-metric', choices=('endpoint', 'pooled_auprc'), default=None,
@@ -590,7 +612,7 @@ def main(argv=None) -> int:
     try:
         if not a.select:
             run_trials(a.config, train, val, run_dir, content, a.n_trials, a.resume, a.trial_index, a.seed,
-                       sel_pop, fit_val, selector)
+                       sel_pop, fit_val, selector, a.from_selected)
         if a.trial_index is None:
             seeds = [int(x) for x in a.refit_seeds.split(',') if x.strip()]
             s = select(a.config, train, val, test, run_dir, content, a.allow_partial, abl, a.resume, extra, seeds,

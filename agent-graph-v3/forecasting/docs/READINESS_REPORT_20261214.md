@@ -1,5 +1,23 @@
 # Consolidated readiness report before full training (B8): 2026-12-14
 
+> **Amendment 2026-12-14, second author message.** The full update of this report follows once the final corpus,
+> labels and dependent forecasting artifacts are frozen.
+> * **Human validation withdrawn.** Protocol A and the κ pilot are no longer prerequisites of B8. Model-assisted
+>   automated validation is recommended in `M2_AUTOMATED_VALIDATION_20261214.md`; it is not human ground truth and does
+>   not block B8.
+> * **Remain approved:**
+>   * packing disabled;
+>   * held-out LEP, topology and family generalization (defaults, 3 seeds; launcher mode `defaults`);
+>   * the evidence-free training refit (`--from-selected`, launcher mode `refit3`; benign alarms also get evidence
+>     onsets);
+>   * the **prospectively identifiable landmark sensitivity** (event-anchored landmarks, standard at-risk set, no
+>     hindsight exclusion; `endpoint.PROSPECTIVE`);
+>   * the final corpus and measurement freeze, the binding pre-registration, and the ≥ 200 SU reserve.
+> * **§10 item 1 is withdrawn.** B8 now waits only for the freeze, the rebuild, the pre-registration record and your
+>   explicit approval.
+> * **Freeze status:** the final-corpus build and the M1/M2/M3 recompute (login-node CPU, approved in the corpus
+>   session) are expected on 2026-12-15.
+
 Responds to the author's approval of `DECISIONS_20261214.md` with modifications (2026-12-14, sections 1–13).
 * **Status:** B8 has not started. No production test split was scored. No model was trained on the final corpus.
 * **Provisional numbers:** every number from data is from the provisional corpus (`trcv2_provisional`) unless stated.

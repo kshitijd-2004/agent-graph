@@ -118,11 +118,11 @@
   {
    "check": "lines matching 'cluster_template_counts\\\\(' in data/builder.py",
    "evidence": [
-    "data/builder.py:301: def cluster_template_counts(records: Iterable[ExecutionRecord]) -> Dict[str, Dict[str, int]]:",
-    "data/builder.py:372: count, from ``cluster_template_counts``); default None = ``cluster_template_counts(records)``,",
-    "data/builder.py:382: 'from cluster_template_counts(<the record set being labelled>) or nothing')",
-    "data/builder.py:393: counts = cluster_template_counts(records) if target_template_counts is None else target_template_counts",
-    "data/builder.py:454: counts = cluster_template_counts(recs)                  # partition-local scope (D6)"
+    "data/builder.py:309: def cluster_template_counts(records: Iterable[ExecutionRecord]) -> Dict[str, Dict[str, int]]:",
+    "data/builder.py:381: count, from ``cluster_template_counts``); default None = ``cluster_template_counts(records)``,",
+    "data/builder.py:391: 'from cluster_template_counts(<the record set being labelled>) or nothing')",
+    "data/builder.py:402: counts = cluster_template_counts(records) if target_template_counts is None else target_template_counts",
+    "data/builder.py:463: counts = cluster_template_counts(recs)                  # partition-local scope (D6)"
    ],
    "key": "D6_partition_local_weights",
    "source": "author decision relayed by the lead, approved 2026-12-03",
@@ -849,6 +849,22 @@
    "title": "Leakage audit"
   },
   {
+   "path": "docs/M2_AUTOMATED_VALIDATION_20261214.md",
+   "sections": [
+    "0. What already exists and is reused",
+    "1. Known-answer controls: calibrating the readers (the step that replaces human ground truth)",
+    "2. Blinded, independent multi-family adjudication of the locked v3 set (Protocol B, executed)",
+    "3. Agreement, disagreement and error analysis",
+    "4. Benign calibration and false alarms",
+    "5. Threshold and reference-pair sensitivity",
+    "6. Real execution-level case studies",
+    "7. Claims and wording",
+    "8. Cost, timing, sequence",
+    "9. Decisions for the author"
+   ],
+   "title": "Automated, model-assisted validation of the M2 instrument: recommendation (2026-12-14)"
+  },
+  {
    "path": "docs/MANUSCRIPT_CORRECTIONS.md",
    "sections": [
     "1. Required",
@@ -911,9 +927,9 @@
     "5. Confirmatory comparisons and statistics",
     "6. Baselines and information access",
     "7. Ablations",
-    "8. Generalization (critical secondary)",
+    "8. Generalization (critical secondary; all approved 2026-12-14)",
     "9. Sensitivities and robustness (secondary; reported, never selected on)",
-    "10. M2 validation (dependency, not part of B8)",
+    "10. M2 validation (model-assisted; not a prerequisite of B8)",
     "11. What is not pre-registered (exploratory)"
    ],
    "title": "Pre-registered analysis plan: AgentProp forecasting (B8)"
@@ -2200,11 +2216,11 @@
     "size": 95
    },
    {
-    "lines": 461,
+    "lines": 470,
     "path": "data/builder.py",
     "role": "source",
-    "sha256": "e9ea4152e6ab6c88cd74bd31853bef726e73df7e261eaa6c4deec13b51159150",
-    "size": 26213
+    "sha256": "28ee82e250612c9a9ed6991ec813929f263d232106e84d7be067eceb41b86ac9",
+    "size": 26895
    },
    {
     "lines": 76,
@@ -2326,6 +2342,13 @@
     "size": 17310
    },
    {
+    "lines": 210,
+    "path": "docs/M2_AUTOMATED_VALIDATION_20261214.md",
+    "role": "doc",
+    "sha256": "d963ccbfedcdad26a188be34c0637ad779a2b947c781bcfeaee87185e1fe956a",
+    "size": 15916
+   },
+   {
     "lines": 121,
     "path": "docs/MANUSCRIPT_CORRECTIONS.md",
     "role": "doc",
@@ -2354,11 +2377,11 @@
     "size": 8183
    },
    {
-    "lines": 297,
+    "lines": 328,
     "path": "docs/PREREGISTRATION.md",
     "role": "doc",
-    "sha256": "d40e184b5485c69d3d8ab62fa09cddb2844ae5188cb95fe2e91c63c7b7d63160",
-    "size": 16816
+    "sha256": "4d172f614f57a4ef5189ead584bc8bbfb543e85e5b69ff5a80444787de9a7204",
+    "size": 19103
    },
    {
     "lines": 469,
@@ -2371,15 +2394,15 @@
     "lines": 414,
     "path": "docs/READINESS.md",
     "role": "doc",
-    "sha256": "fcfd0b25e18aa8e92faf79c307ab948eaf89cdb155bbab50a9d7446d459b1d7c",
-    "size": 32276
+    "sha256": "1fe2430cd845e0c9883639a56a3b7342a511a6c754878523a2ee479ad6b7ff3e",
+    "size": 32334
    },
    {
-    "lines": 396,
+    "lines": 414,
     "path": "docs/READINESS_REPORT_20261214.md",
     "role": "doc",
-    "sha256": "f0a1471afc098dbdfb01e067e38ebc90599640d4223266c7ed5b33803725215e",
-    "size": 27790
+    "sha256": "376279a2b85951b4890c349b3b95b44f472838005a8945ebf304216cbc572e68",
+    "size": 29060
    },
    {
     "lines": 202,
@@ -2431,11 +2454,11 @@
     "size": 5031
    },
    {
-    "lines": 311,
+    "lines": 333,
     "path": "evaluation/endpoint.py",
     "role": "source",
-    "sha256": "517a3f7dab363a4c1ac46b60acda171c885b9341832b278200b2c065c0294e09",
-    "size": 16392
+    "sha256": "4a1e4a1cd0f43c91f47ccde7a989e2683082a4d4b815444de35b64494ea3c501",
+    "size": 17996
    },
    {
     "lines": 84,
@@ -2746,11 +2769,11 @@
     "size": 6039
    },
    {
-    "lines": 250,
+    "lines": 261,
     "path": "scripts/confirmatory.py",
     "role": "source",
-    "sha256": "b200002d6a627e3e4bd3aded36df039aa24b4b896651e6b616ecca90ec95c718",
-    "size": 13476
+    "sha256": "2e1b814036ebd7d5c0218b6ca5bb8a0bd6ee9efcc3377e25dae5c3da764de6d7",
+    "size": 14461
    },
    {
     "lines": 742,
@@ -2767,11 +2790,11 @@
     "size": 24576
    },
    {
-    "lines": 391,
+    "lines": 397,
     "path": "scripts/evaluate.py",
     "role": "source",
-    "sha256": "ba16f05a689dd05bf005732f89aaf0a4cf0600fae6a2c890710bbc902a222055",
-    "size": 24244
+    "sha256": "8c3f02bb25f3dd920f25a5ea00f09845e7b2fad61eb236772469fe67163819b9",
+    "size": 24764
    },
    {
     "lines": 198,
@@ -2816,11 +2839,11 @@
     "size": 5364
    },
    {
-    "lines": 607,
+    "lines": 629,
     "path": "scripts/train.py",
     "role": "source",
-    "sha256": "6365cf3db575b79f11bf5fa18b4f747445e44b77f2c5669e9c8fb19219422c93",
-    "size": 34024
+    "sha256": "14cb69049b1f50640f8baa4220e1eb693036c5616f3870ccdc3319cf36950596",
+    "size": 35380
    },
    {
     "lines": 136,
@@ -2914,18 +2937,18 @@
     "size": 2285
    },
    {
-    "lines": 129,
+    "lines": 135,
     "path": "slurm/launch.sh",
     "role": "slurm",
-    "sha256": "bb88cf42f07c718c92b950a8614385a2eeee70702ed67a44fa01b637fc2f4827",
-    "size": 9071
+    "sha256": "72d3a7879613a65052eea87fad71b14766759f60de847d62a854cee383dba63b",
+    "size": 9512
    },
    {
-    "lines": 73,
+    "lines": 76,
     "path": "slurm/lib.sh",
     "role": "slurm",
-    "sha256": "135e65e721cba9e09836e4b3ec3b12f2731298607c7fec3bbcff76e89b7d81f5",
-    "size": 3499
+    "sha256": "1c845e6496e080a3df7069db95cf4e9a0eecbeb5ab82729493c377919a5b0f76",
+    "size": 3778
    },
    {
     "lines": 25,
@@ -3159,11 +3182,11 @@
     "size": 31973
    },
    {
-    "lines": 233,
+    "lines": 254,
     "path": "tests/test_endpoint.py",
     "role": "test",
-    "sha256": "9f7c152ce6357726768af0ff02a75f0d59c04c98e6a1903c616a1aebe95715dd",
-    "size": 11615
+    "sha256": "5ffcdd343856cd2541782b0230f76291e93405d9d8e39211cc5b878247e715ad",
+    "size": 12934
    },
    {
     "lines": 456,
@@ -3306,11 +3329,11 @@
     "size": 3565
    },
    {
-    "lines": 166,
+    "lines": 190,
     "path": "tests/test_train_cli.py",
     "role": "test",
-    "sha256": "b2a5282478f34673fcad30ee0f9dd5c6e91ddca118f286fe715a5b27d1c2cb92",
-    "size": 9275
+    "sha256": "94df4f47e7e5e408bfa392678ef012cbf4bbd4c5a83888ff7fc3563aece221d2",
+    "size": 10810
    },
    {
     "lines": 275,
@@ -3356,24 +3379,24 @@
      "lines": 1205
     },
     "doc": {
-     "bytes": 595702,
-     "files": 27,
-     "lines": 7882
+     "bytes": 615233,
+     "files": 28,
+     "lines": 8141
     },
     "slurm": {
-     "bytes": 74324,
+     "bytes": 75044,
      "files": 24,
-     "lines": 1334
+     "lines": 1343
     },
     "source": {
-     "bytes": 1141079,
+     "bytes": 1146226,
      "files": 81,
-     "lines": 21482
+     "lines": 21552
     },
     "test": {
-     "bytes": 548898,
+     "bytes": 551752,
      "files": 41,
-     "lines": 10468
+     "lines": 10513
     }
    },
    "excluded": [
@@ -3383,8 +3406,8 @@
     "docs/AUDIT_MANIFEST.json",
     "docs/AUDIT_MANIFEST.md"
    ],
-   "n_files": 208,
-   "tree_sha256": "3601770677dc60ee0812b8dc439b9b4b4c8bac32d4aa794cbe3750c093bcd7c0",
+   "n_files": 209,
+   "tree_sha256": "b55252f809d1ecefdbb6738e29ff98dee90648ea24ba6d18b728f0afba16b042",
    "tree_sha256_definition": "sha256 over \"path\\0sha256\\n\" of every listed file, in path order"
   }
  },
@@ -4539,7 +4562,7 @@
     "test_dataset": 8,
     "test_dygformer": 19,
     "test_encoders": 23,
-    "test_endpoint": 10,
+    "test_endpoint": 11,
     "test_eval_populations": 13,
     "test_gru": 5,
     "test_hpo": 8,
@@ -4560,10 +4583,10 @@
     "test_slurm": 10,
     "test_splits": 18,
     "test_subsets": 3,
-    "test_train_cli": 9,
+    "test_train_cli": 11,
     "test_within_lep": 8
    },
-   "n_test_functions": 392,
+   "n_test_functions": 395,
    "note": "AST count of test functions (parametrized cases count once); run pytest --collect-only for collected test items."
   },
   "unresolved_references": []
@@ -6410,12 +6433,12 @@
   "source": "docs/READINESS.md"
  },
  "repository": {
-  "git_head": "a90449748835f93234e6925f1f2391da2f24c7c8",
+  "git_head": "2ee3261261495ad069165c16ebacd9e4b2e492fa",
   "git_toplevel_name": "agent-graph",
-  "note": "The forecasting package is NOT committed: it is untracked in the repository at the HEAD above. The per-file sha256 values (and files.summary.tree_sha256) identify the audited state.",
+  "note": "See package_tracked_files; uncommitted changes are identified by the per-file hashes.",
   "package_dir": "agent-graph-v3/forecasting",
-  "package_tracked_files": 0,
-  "package_untracked": true
+  "package_tracked_files": 210,
+  "package_untracked": false
  },
  "splits": {
   "config": {

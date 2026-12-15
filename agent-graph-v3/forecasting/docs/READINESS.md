@@ -18,7 +18,7 @@ Every number below is either measured on a stated sample or labelled an estimate
 * **B8 has not started.**
 * **Still blocking:**
   * the final corpus and label freeze (in progress in the corpus-consolidation session);
-  * the M2 Protocol A sequencing decision;
+  * (human validation withdrawn on 2026-12-14; model-assisted validation recommended, not blocking);
   * the final rebuild and the pre-registration record.
 * Job 3714886 (the 180 SciFact TRC cells) finished on 2026-12-04. Its traces are admitted but not yet integrated.
 

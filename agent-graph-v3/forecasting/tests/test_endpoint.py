@@ -231,3 +231,24 @@ def test_real_alarms_evidence_invariants():
         if n >= 25:
             break
     assert n > 0
+
+
+def test_prospective_landmarks_use_the_handoff_event_and_no_hindsight_exclusion():
+    """Approved sensitivity (2026-12-14): event-anchored landmarks (identifiable without lookahead), standard at-risk
+    set for both classes, no evidence-based exclusion."""
+    from forecasting.core.checkpoints import checkpoints
+    ds, labels = _dataset(seed=2, evidence_after_first_handoff=True)
+    pro = EP.endpoint_rows(ds, labels, EP.level_fields('L3'), 'L3', boundary=EP.PROSPECTIVE['boundary'],
+                           anchor=EP.PROSPECTIVE['anchor'])
+    prim = EP.endpoint_rows(ds, labels, EP.level_fields('L3'), 'L3')
+    assert pro.census['anchor'] == 'event' and pro.census['alarm_rows_removed_by_evidence'] == 0
+    for u in set(pro.uid.tolist()):
+        ev = ds.by_uid[u].events
+        hpos = [c.pos for c in checkpoints(ev) if not c.is_final]
+        got = sorted(pro.cutoff[pro.uid == u].tolist())
+        assert set(got) <= set(hpos)                      # every row is a handoff EVENT position
+        assert all(ev[t].event_type == 'agent_handoff' for t in got)
+    # no hindsight: alarm rows are not fewer than under the primary (evidence) rule
+    assert (pro.y == 1).sum() >= (prim.y == 1).sum()
+    with pytest.raises(ValueError):
+        EP.landmark_positions(list(ds.executions)[0].events, 'bogus')

@@ -1,6 +1,10 @@
 # Pre-registered analysis plan: AgentProp forecasting (B8)
 
-Status: **DRAFT, awaiting the author's approval of the readiness report.**
+Status: **DRAFT, awaiting the author's approval of the readiness report.** Amended 2026-12-14 (second author
+message):
+- human validation withdrawn;
+- prospective landmark sensitivity, held-out topology and family, and the evidence-free training refit added;
+- GPU packing disabled.
 - Approved decisions: `DECISIONS_20261214.md`, as modified by the author on 2026-12-14.
 - The binding record is `PREREGISTRATION.json`, written by `scripts/prereg.py` after the corpus and label freeze and
   committed to git before any B8 training.
@@ -17,7 +21,11 @@ instrument-defined M2 alarms? The design must remain defensible if PropHunter do
 **Label.** `y = 1` iff the execution will receive a calibrated M2 alarm from the frozen deterministic instrument.
 - Instrument: m2d-1.0.0-rc1, applied to the final corpus.
 - These are **instrument-defined alarms**.
-- They are **not** independently validated semantic divergence. Protocol A human validation is pending (§9).
+- They are **not** human-validated semantic divergence. **No human-rater validation will be conducted** (author
+  decision 2026-12-14).
+- Validity evidence for M2 comes from the **model-assisted** automated validation of
+  `M2_AUTOMATED_VALIDATION_20261214.md`. It is reported as model-assisted, **never** as human-established ground
+  truth.
 - They are **not** evidence of causal propagation.
 
 **Allowed wording:**
@@ -114,6 +122,14 @@ AUROC = Σ_c Σ_{a ∈ A_c, b ∈ B_c} [s_a > s_b + ½·1(s_a = s_b)] / Σ_c |A_
 - Expected single-method 95% CI half-width at test scale: about 0.03–0.036 (validation-scale simulation).
 
 **Sensitivities (secondary, reported, never selected on).**
+- **Prospectively identifiable landmarks** (approved 2026-12-14; `endpoint.PROSPECTIVE`).
+  - Rows a deployed monitor could identify at prediction time, by one rule for both classes: the k-th
+    `agent_handoff` event itself (no lookahead over routing transitions), at risk iff the alarming checkpoint has not
+    been issued (standard landmark at-risk set).
+  - **No** hindsight evidence exclusion.
+  - Same design cells, predictions and two-level bootstrap. Reported with unadjusted paired differences.
+  - It includes rows whose prefix already shows the scored evidence, so it measures deployment-time ranking,
+    including recognition of observable divergence.
 - Equal weight across LEPs: the mean of the per-LEP pooled statistic.
 - Per landmark k.
 - The `checkpoint_issue` boundary, which keeps evidence rows.
@@ -240,7 +256,10 @@ statistic. Ablated inputs are zeroed with widths kept, so the parameter count is
 - Neither alone isolates "graph structure": the GRU also differs in architecture, and the ablation keeps the other
   relations. Both are reported together.
 
-## 8. Generalization (critical secondary)
+## 8. Generalization (critical secondary; all approved 2026-12-14)
+
+**Common protocol.** Every learned method runs at its trial-0 default with 3 training seeds (`launch_setting …
+defaults`). Early stopping and Platt use the held-out-free validation split.
 
 **Held-out LEP strict** (4 manifests):
 - every learned method at its trial-0 default (no HPO), 3 training seeds;
@@ -250,11 +269,19 @@ statistic. Ablated inputs are zeroed with widths kept, so the parameter count is
 - reported next to each method's in-distribution trial-0 result, separating "defaults vs tuned" from "seen vs
   unseen LEP".
 
-**Held-out topology strict and held-out family.** Optional; recommendation and costs in the readiness report.
+**Held-out topology strict** (3 manifests) and **held-out task family** (3 manifests), same protocol.
+- In held-out topology the design cell has no topology dimension; in held-out family, no family dimension.
+- Each is pre-registered now, so neither is decided after seeing the other's results.
 
 No cross-domain or cross-topology claim is made without the corresponding setting.
 
 ## 9. Sensitivities and robustness (secondary; reported, never selected on)
+
+**Evidence-free training refit** (exploratory, approved 2026-12-14).
+- The selected configuration of each neural method, trained with `--boundary evidence_free`: positives end before
+  the scored evidence, for perturbed and benign alarms alike.
+- `--from-selected`, 1 seed, scored on the primary endpoint.
+- It shows whether training on detection-prone positives changes the conclusions.
 
 **Benign training dependence.**
 - Refit without benign training executions (`--train-condition perturbed`), PropHunter and every primary learned
@@ -284,11 +311,15 @@ No cross-domain or cross-topology claim is made without the corresponding settin
 **Calibration metrics.** ECE and Brier after one Platt map fitted on each method's perturbed-validation predictions
 (parity across neural and classical). Simulated chance AUPRC in small cells.
 
-## 10. M2 validation (dependency, not part of B8)
+## 10. M2 validation (model-assisted; not a prerequisite of B8)
 
-Protocol A (two blind human raters plus an arbiter; locked packets regenerated for the final corpus) is required
-before any "validated" or semantic claim. Forecasting results are conditional on the instrument. If validation
-changes the instrument, labels are refrozen and every forecasting artifact and run is rebuilt.
+- **Human-rater validation (Protocol A) is withdrawn** (author decision 2026-12-14). It is not a prerequisite of B8,
+  and no claim of human-validated semantic or causal propagation is made.
+- M2 is examined by the automated, model-assisted framework in `M2_AUTOMATED_VALIDATION_20261214.md`.
+- Its results are reported as **model-assisted validity evidence** for the instrument. They never become forecasting
+  labels and never change the frozen instrument: rc1 stays frozen.
+- If the framework revealed a defect that required changing the instrument, that would be a new instrument version
+  with new labels and a complete rebuild and rerun. That would be an author decision, never automatic.
 
 ## 11. What is not pre-registered (exploratory)
 

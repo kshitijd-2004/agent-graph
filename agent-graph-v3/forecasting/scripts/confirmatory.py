@@ -227,6 +227,17 @@ def main(argv=None) -> int:
                            'correction': 'Holm', 'comparisons': conf}
     res['secondary_unadjusted'] = {b: compare(point, reps, PRIMARY_METHOD, b)
                                    for b in methods if b not in base and b != PRIMARY_METHOD}
+    # PROSPECTIVELY IDENTIFIABLE LANDMARK SENSITIVITY (pre-registered, secondary, unadjusted): event-anchored
+    # landmarks, standard at-risk set, no hindsight evidence exclusion -- same predictions, same bootstrap
+    prow = EP.endpoint_rows(sds, slabels, EP.level_fields(level), level, k_max, EP.PROSPECTIVE['boundary'],
+                            unit='split_group', anchor=EP.PROSPECTIVE['anchor'])
+    pscores = {m: [EP.scores_for(prow, load_predictions(p)[0]) for _, p in _pred_paths(Path(rd), a.split)]
+               for m, rd in methods.items()}
+    ppoint, preps = two_level_bootstrap(pscores, prow, a.n_boot)
+    res['prospective_landmark_sensitivity'] = {
+        'definition': EP.PROSPECTIVE, 'coverage': EP.coverage(prow, EP.within_cell_pairs(prow)),
+        'methods': {m: {'mean_over_seeds': ppoint[m], 'ci95_two_level': _ci(preps[m])} for m in methods},
+        'differences': {b: compare(ppoint, preps, PRIMARY_METHOD, b) for b in methods if b != PRIMARY_METHOD}}
     if a.split == 'val':
         learned = [m for m in [PRIMARY_METHOD] + base if m not in DETERMINISTIC]
         res['seed_escalation'] = escalation(per_seed, learned)

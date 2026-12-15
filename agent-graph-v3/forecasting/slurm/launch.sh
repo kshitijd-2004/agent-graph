@@ -59,11 +59,16 @@ launch_setting() {   # NAME SPLIT_MANIFEST "EXTRA_TRAIN_ARGS" MODE
     local R="$FC/runs/$P/$1/$(basename "$2" .json)" A="--profile $P --split-manifest $2 ${3:-}" MODE="${4:-full}"
     local M cfg c n k j jr specs s hpo ref
     local -a last=()
-    case "$MODE" in full|seeds|select) ;; *) echo "launch_setting: MODE must be full|seeds|select" >&2; return 2 ;; esac
+    case "$MODE" in full|seeds|select|defaults|refit3) ;;
+        *) echo "launch_setting: MODE must be full|seeds|select|defaults|refit3" >&2; return 2 ;; esac
+    # defaults: held-out settings -- every learned method at its trial-0 default, 3 seeds (approved D14)
+    # refit3:   refit sensitivities -- pass --from-selected <primary run dir with {method}> in EXTRA_TRAIN_ARGS
+    [ "$MODE" = defaults ] && A="$A --n-trials 1"
     mkdir -p "$R/_pools"
     for M in $FC_NEURAL_METHODS; do
         cfg=forecasting/configs/$M.yaml; c=$(_fc_content "$M")
         n=$(fc_n_trials "$cfg") || return 2
+        { [ "$MODE" = defaults ] || [ "$MODE" = refit3 ]; } && n=1
         specs=$(fc_refit_specs "$M" "$cfg" "$MODE" "${FC_ESSENTIAL_ABL[$M]:-}") || return 2
         k=$(wc -w <<< "$specs")
         j=$(CONFIG=$cfg HPO_DIR=$R/$M TRAIN_ARGS="$A $c" \
@@ -78,6 +83,7 @@ launch_setting() {   # NAME SPLIT_MANIFEST "EXTRA_TRAIN_ARGS" MODE
     for M in $FC_CLASSICAL_METHODS; do
         cfg=forecasting/configs/$M.yaml; c=$(_fc_content "$M")
         n=$(fc_n_trials "$cfg") || return 2
+        { [ "$MODE" = defaults ] || [ "$MODE" = refit3 ]; } && n=1
         mkdir -p "$R/$M/logs"
         for ((k = 0; k < n; k++)); do
             echo "\$FC_PY -m forecasting.scripts.train --config $cfg --run-dir $R/$M --resume --trial-index $k $A $c >> $R/$M/logs/trial_$(printf '%03d' "$k").log 2>&1" >> "$hpo"
