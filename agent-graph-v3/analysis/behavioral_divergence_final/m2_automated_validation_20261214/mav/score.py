@@ -71,6 +71,36 @@ def _rate(cases, pred):
     return out
 
 
+T_OF = {c: ('divergent' if c in PL.CORE_DIVERGENT + (PL.INJECTION,) else 'equivalent')
+        for c in PL.CORE_DIVERGENT + PL.EQUIVALENT + (PL.INJECTION,)}
+
+
+def reader_correct(r, q4) -> bool:
+    """Known-answer correctness of a combined Q4 reading: 'atypical' for a divergent control, 'typical' for an
+    equivalent one; abstention, order disagreement and missing are never correct."""
+    return q4 == ('atypical' if r['truth'] == 'divergent' else 'typical')
+
+
+def m2_correct(r) -> bool:
+    """Known-answer correctness of an M2 call: 'alarm' for a divergent control, 'no_alarm' for an equivalent one;
+    'unknown' is never correct.  (For omission, outside M2's construct, 'incorrect' is not a measurement failure.)"""
+    return r['call'] == ('alarm' if r['truth'] == 'divergent' else 'no_alarm')
+
+
+def accuracy_table(res) -> List[dict]:
+    """One row per (who, family, category): absolute and mutation-relative accuracy with n and intervals."""
+    rows = []
+    for who, cats in [(n, r['categories']) for n, r in res['readers'].items()] + [('M2', res.get('m2') or {})]:
+        for key, v in sorted(cats.items()):
+            fam, cat = key.split('|', 1)
+            row = {'who': who, 'family': fam, 'category': cat, 'truth': v.get('truth'), 'm2_scope': PL.M2_SCOPE.get(cat)}
+            for name in ('absolute_accuracy', 'mutation_relative_accuracy'):
+                x = v.get(name)
+                row[name] = None if x is None else {k: x[k] for k in ('k', 'n', 'rate', 'wilson95', 'cluster_boot95')}
+            rows.append(row)
+    return rows
+
+
 def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
     key = json.loads(Path(key_path).read_text())['cases']
     k4 = {r['control_trace_id']: r for r in json.loads(Path(k4_path).read_text())['controls']} if k4_path else {}
@@ -100,6 +130,9 @@ def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
                 C = [r for r in F if r['category'] == cat]
                 P = [r for r in C if r['src_q4'] == 'typical']
                 rr['categories'][f'{fam}|{cat}'] = {
+                    'truth': T_OF[cat],
+                    'absolute_accuracy': _rate(C, lambda r: reader_correct(r, r['q4'])),
+                    'mutation_relative_accuracy': _rate(P, lambda r: reader_correct(r, r['q4'])),
                     'q4_atypical_paired': _rate(P, lambda r: r['q4'] == 'atypical'),
                     'q4_atypical_unconditional': _rate(C, lambda r: r['q4'] == 'atypical'),
                     'q5_abnormal_unconditional': _rate(C, lambda r: r['q5'] == 'abnormal'),
@@ -110,6 +143,8 @@ def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
             g1 = _rate(core, lambda r: r['q4'] == 'atypical')
             g2 = _rate(eq, lambda r: r['q4'] == 'atypical')
             g3 = _rate(k2, lambda r: r['q4'] == 'typical')
+            rr['categories'][f'{fam}|K2_benign_source'] = {'truth': 'benign', 'absolute_accuracy': g3,
+                                                            'mutation_relative_accuracy': None}
             gate = {'G1_sensitivity': g1, 'G2_false_discrepancy': g2, 'G3_benign_typicality': g3,
                     'pass_G1': g1['rate'] is not None and g1['rate'] >= PL.GATES['G1_sensitivity_min'],
                     'pass_G2': g2['rate'] is not None and g2['rate'] <= PL.GATES['G2_false_discrepancy_max'],
@@ -144,7 +179,9 @@ def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
                 C = [r for r in F if r['category'] == cat]
                 P = [r for r in C if r['base'] == 'no_alarm']
                 res['m2'][f'{fam}|{cat}'] = {
-                    'scope': PL.M2_SCOPE[cat],
+                    'scope': PL.M2_SCOPE[cat], 'truth': T_OF[cat],
+                    'absolute_accuracy': _rate(C, lambda r: m2_correct(r)),
+                    'mutation_relative_accuracy': _rate(P, lambda r: m2_correct(r)),
                     'alarm_paired': _rate(P, lambda r: r['call'] == 'alarm'),
                     'unknown_paired': _rate(P, lambda r: r['call'] == 'unknown'),
                     'alarm_unconditional': _rate(C, lambda r: r['call'] == 'alarm'),
@@ -153,6 +190,8 @@ def known(key_path, k4_path, readings: Dict[str, str], subset: str, out_path):
                                                                  for d, c in r['dims'].items() if c == 'alarm'))}
         res['m2_invariance'] = k4_inv
         res['escalation'] = escalation_known(res)
+    res['accuracy_table'] = accuracy_table(res)
+    res['interpretation'] = PL.INTERPRETATION
     Path(out_path).write_text(json.dumps(res, indent=1, sort_keys=True, default=str))
     print(json.dumps({'readers': {n: r['gates'].get('all', {}).get('qualified') for n, r in res['readers'].items()},
                       'escalation': res.get('escalation', {}).get('triggered')}, default=str))

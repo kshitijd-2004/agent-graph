@@ -24,7 +24,8 @@ PKG = HERE.parent
 CODE = ['mav/plan.py', 'mav/prompts.py', 'mav/reader.py', 'mav/blinding.py', 'mav/score.py', 'mav/stats.py',
         'mav/textops.py', 'mav/traceops.py', 'mav/controls.py', 'mav/protocol.py',
         'm2ctx/ctx.py', 'm2ctx/sources.py', 'm2ctx/score_controls.py', 'm2ctx/packets.py', 'm2ctx/mirror.py',
-        'm2ctx/sensitivity.py', 'ANALYSIS_PLAN.md']
+        'm2ctx/sensitivity.py', 'ANALYSIS_PLAN.md', 'mav/tokens.py', 'slurm/read.sbatch',
+        'slurm/k4_mirror.sh']
 
 
 def _sha(p) -> str:
@@ -39,6 +40,41 @@ def code_hashes() -> dict:
     return {c: _sha(PKG / c) for c in CODE}
 
 
+#: files open for development after the plan freeze (ANALYSIS_PLAN.md sec. 4: at most one prompt revision on k1_dev)
+DEV_OPEN = ('mav/prompts.py',)
+RULE_FILES = ('ANALYSIS_PLAN.md', 'mav/plan.py')
+
+
+def plan_files() -> list:
+    return [c for c in CODE if c not in DEV_OPEN] + sorted(str(p.relative_to(PKG)) for p in (PKG / 'decoding').glob('*.json'))
+
+
+def plan_freeze(out, note):
+    out = Path(out)
+    if out.exists():
+        raise SystemExit(f'{out} exists; the plan freeze is never rewritten')
+    rec = {'version': 'mav-plan-freeze-1', 'frozen_utc': datetime.now(timezone.utc).isoformat(), 'note': note,
+           'files': {f: _sha(PKG / f) for f in plan_files()}, 'open_for_development': list(DEV_OPEN)}
+    out.write_text(json.dumps(rec, indent=1, sort_keys=True))
+    print(json.dumps({'plan_freeze': str(out), 'files': len(rec['files'])}))
+
+
+def changed_since_plan(plan_freeze_path=None) -> list:
+    rec = json.loads(Path(plan_freeze_path or PKG / 'PLAN_FREEZE.json').read_text())
+    return sorted(f for f, h in rec['files'].items() if not (PKG / f).exists() or _sha(PKG / f) != h)
+
+
+def check_amendments(changed: list) -> None:
+    """Rules never change after the plan freeze; any other changed file must be logged in AMENDMENTS.md."""
+    rules = [f for f in changed if f in RULE_FILES]
+    if rules:
+        raise SystemExit(f'analysis rules changed after the plan freeze: {rules} (needs a new plan version)')
+    log = (PKG / 'AMENDMENTS.md').read_text() if (PKG / 'AMENDMENTS.md').exists() else ''
+    missing = [f for f in changed if f not in log]
+    if missing:
+        raise SystemExit(f'files changed after the plan freeze without an AMENDMENTS.md entry: {missing}')
+
+
 def freeze(out, decoding, sample):
     out = Path(out)
     if out.exists():
@@ -48,6 +84,8 @@ def freeze(out, decoding, sample):
             raise SystemExit('sealed keys are never part of the protocol record')
     from . import plan as PL
     from . import prompts as P
+    changed = changed_since_plan()
+    check_amendments(changed)
     dec = {}
     for d in decoding:
         cfg = json.loads(Path(d).read_text())
@@ -56,6 +94,7 @@ def freeze(out, decoding, sample):
         dec[cfg['model']] = {'path': str(Path(d).resolve()), 'sha256': hashlib.sha256(
             json.dumps(cfg, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest(), 'config': cfg}
     rec = {'version': 'mav-protocol-1', 'frozen_utc': datetime.now(timezone.utc).isoformat(), 'code': code_hashes(),
+           'plan_freeze_sha256': _sha(PKG / 'PLAN_FREEZE.json'), 'changed_since_plan_freeze': changed,
            'prompts': P.prompt_hashes(), 'decoding': dec, 'gates': PL.GATES, 'escalation': PL.ESCALATION,
            'sample': {str(Path(s).resolve()): _sha(s) for s in sample},
            'statement': 'Frozen before any reader output on a real execution of the locked set was produced. '
@@ -130,6 +169,9 @@ def main(argv=None):
     f.add_argument('--out', required=True)
     f.add_argument('--decoding', nargs='+', required=True)
     f.add_argument('--sample', nargs='+', required=True)
+    pf = sub.add_parser('plan-freeze')
+    pf.add_argument('--out', default=str(PKG / 'PLAN_FREEZE.json'))
+    pf.add_argument('--note', required=True)
     v = sub.add_parser('verify')
     v.add_argument('--protocol', required=True)
     q = sub.add_parser('qualify')
@@ -137,7 +179,9 @@ def main(argv=None):
     q.add_argument('--results', required=True)
     q.add_argument('--readings', nargs='+', required=True)
     a = ap.parse_args(argv)
-    if a.cmd == 'freeze':
+    if a.cmd == 'plan-freeze':
+        plan_freeze(a.out, a.note)
+    elif a.cmd == 'freeze':
         freeze(a.out, a.decoding, a.sample)
     elif a.cmd == 'verify':
         bad = verify(a.protocol)

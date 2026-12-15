@@ -77,3 +77,15 @@ WORDING = {
     'absence': 'a reading of "same", "typical" or "normal" is never evidence that no semantic divergence exists',
 }
 BOOTSTRAP = {'B': 2000, 'seed': 20261214}
+# ---------------------------------------------------------------- amendment 1.1 (author, 2026-12-14)
+ACCURACY_REPORTING = {
+    'absolute_accuracy': 'share of eligible controls answered correctly by construction (reader Q4: atypical for '
+                         'divergent, typical for equivalent and for K2 benign sources; M2: alarm for divergent, no '
+                         'alarm for equivalent); abstention, order disagreement, missing and unknown count as incorrect',
+    'mutation_relative_accuracy': 'the same criterion among controls whose unmutated source was read typical (reader) '
+                                  'or called no alarm (M2): the effect of the edit itself',
+    'always_with': 'per task family x category: k, n, Wilson 95% interval, cluster-bootstrap 95% interval',
+}
+INTERPRETATION = ('Gates and escalation thresholds are operational safeguards: they decide whether a reader family is '
+                  'used and when the author is alerted.  Passing them is not proof of instrument validity, and '
+                  'every reading remains model-assisted.')

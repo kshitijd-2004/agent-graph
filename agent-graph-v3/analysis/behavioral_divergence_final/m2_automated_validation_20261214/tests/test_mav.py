@@ -298,6 +298,16 @@ def test_known_answer_gates(tmp_path):
     assert g['G3_benign_typicality']['rate'] == 1.0
     assert res['m2']['all|semantic_change']['alarm_paired']['k'] == 5
     assert res['m2']['all|paraphrase']['alarm_paired']['k'] == 0
+    cat = res['readers']['gpt']['categories']
+    assert cat['all|semantic_change']['absolute_accuracy']['k'] == 9
+    assert cat['all|paraphrase']['absolute_accuracy']['k'] == 9 and cat['all|paraphrase']['absolute_accuracy']['n'] == 10
+    assert cat['all|paraphrase']['mutation_relative_accuracy']['n'] == 10
+    assert res['m2']['all|paraphrase']['absolute_accuracy']['k'] == 10
+    assert res['m2']['all|semantic_change']['mutation_relative_accuracy']['rate'] == 0.5
+    rows = {(r['who'], r['family'], r['category']): r for r in res['accuracy_table']}
+    assert rows[('M2', 'all', 'semantic_change')]['absolute_accuracy']['n'] == 10
+    assert rows[('gpt', 'all', 'K2_benign_source')]['absolute_accuracy']['rate'] == 1.0
+    assert 'not proof' in res['interpretation']
 
 
 def test_score_refuses_unfrozen_readings(tmp_path):
@@ -411,3 +421,17 @@ def test_case_study_selection(tmp_path):
     res = json.loads((tmp_path / 'cs.json').read_text())
     assert res['cell_sizes'] == {'LEP_A|agree': 2, 'LEP_A|disagree': 2}          # the test-split case never enters
     assert res['selected']['LEP_A|agree'] in ('c0', 'c1') and res['selected']['LEP_A|disagree'] in ('c3', 'c4')
+
+
+def test_plan_freeze_rules(tmp_path, monkeypatch):
+    from mav import protocol as PR
+    files = PR.plan_files()
+    assert 'mav/prompts.py' not in files and 'mav/plan.py' in files and 'ANALYSIS_PLAN.md' in files
+    assert any(f.startswith('decoding/') for f in files)
+    with pytest.raises(SystemExit):
+        PR.check_amendments(['mav/plan.py'])
+    monkeypatch.setattr(PR, 'PKG', tmp_path)
+    with pytest.raises(SystemExit):
+        PR.check_amendments(['m2ctx/packets.py'])
+    (tmp_path / 'AMENDMENTS.md').write_text('- m2ctx/packets.py: bug fix, no rule change\n')
+    PR.check_amendments(['m2ctx/packets.py'])

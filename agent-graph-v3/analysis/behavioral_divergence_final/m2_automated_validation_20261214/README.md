@@ -1,6 +1,7 @@
 # m2_automated_validation_20261214: model-assisted validation of the frozen M2 instrument
 
-The governing document is [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md), and every numeric constant lives in `mav/plan.py`.
+The governing document is [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md) (v1.1, approved and frozen on 2026-12-14; see
+`PLAN_FREEZE.json` and `AMENDMENTS.md`), and every numeric constant lives in `mav/plan.py`.
 Results from this package are **model-assisted**, never human-established ground truth.
 
 | path | role | imports M2? |
@@ -16,7 +17,7 @@ Results from this package are **model-assisted**, never human-established ground
 | `m2ctx/sensitivity.py` | B frontier (with 0.20), calls by budget and reference pair, agreement | yes (read-only) |
 | `slurm/read.sbatch` | serve one reader (v45 stack) and read one set / pass | no |
 | `decoding/*.json` | the two candidate decoding configurations per reader | — |
-| `tests/test_mav.py` | 32 unit tests (no instrument, no GPU, no corpus) | — |
+| `tests/test_mav.py` | 33 unit tests (no instrument, no GPU, no corpus) | — |
 
 Outputs never go into this directory: they are written under `/work/nvme/biha/kdhande_m2_validation_20261214/`.
 

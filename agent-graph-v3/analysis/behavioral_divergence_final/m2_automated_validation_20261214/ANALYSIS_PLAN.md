@@ -1,8 +1,21 @@
 # Automated, model-assisted validation of the M2 instrument: pre-specified analysis plan
 
-**Version:** mav-plan-1.0 (2026-12-14).
+**Version:** mav-plan-1.1 (2026-12-14).
 
-**Status: tooling complete, nothing adjudicated.**
+**Status: APPROVED by the author on 2026-12-14 and frozen; nothing adjudicated.**
+* The author approved the escalation thresholds, the pause rule, the known-answer sample size and the two reader
+  families.
+* Amendment 1.1 is the author's: report absolute and mutation-relative accuracy (§3, §5), and treat the thresholds
+  as operational safeguards (§13).
+* **Plan freeze** (`PLAN_FREEZE.json`, `mav/protocol.py plan-freeze`) hash-commits every rule-bearing file: this
+  plan, `mav/plan.py`, the mutation, control, scoring, statistics, blinding, reader and M2-context code, and the
+  candidate decoding files.
+  * Only `mav/prompts.py` stays open, for at most one development revision on k1_dev (§4).
+  * The protocol freeze (§14, step 9) refuses to run if this plan or `mav/plan.py` changed.
+  * Any other file changed after the plan freeze must be logged in `AMENDMENTS.md` (bug fixes only; no rule
+    change).
+
+**Before the plan freeze:** tooling complete, nothing adjudicated.
 * No reader has read any real execution, and no sealed key has been opened.
 * The only runs so far were mechanical dry runs on the older rc1 freeze (source export, control construction,
   decision export). None of them produced a reader reading or an M2 call on a control.
@@ -157,7 +170,11 @@ M2's scope is derived from its published definition (m2d `REPORT.md` §2):
      ('heldout', exec_id, template_key).
    * Production calibration.
    * Per-dimension calls recorded.
-5. **Estimands, per task family × category:**
+5. **Estimands, per task family × category**, each with k, n, a Wilson 95% interval and a cluster-bootstrap 95%
+   interval:
+   * **absolute accuracy:** alarm on a divergent control, no alarm on an equivalent one, over all eligible controls;
+     "unknown" counts as incorrect;
+   * **mutation-relative accuracy:** the same criterion among controls whose paired baseline is "no_alarm";
    * edit-induced alarm rate = P(control alarm | paired baseline no_alarm) (primary);
    * unknown rate;
    * unconditional alarm rate;
@@ -239,6 +256,15 @@ estimates, with Wilson 95% and cluster-bootstrap intervals reported.
   (`QUALIFICATION.json`, enforced by the reader).
 * G1–G3 per task family decide whether that task family's readings are used. Otherwise they are labelled "below
   gate in <task family>".
+
+**Accuracy reporting** (amendment 1.1; `accuracy_table` in the known-answer results). For every reader family and
+for M2, per task family × category (and for K2), with k, n, a Wilson 95% interval and a cluster-bootstrap 95%
+interval:
+* **absolute accuracy:** Q4 "atypical" on a divergent control, "typical" on an equivalent control or a K2 source,
+  over all eligible controls. Abstention, order disagreement and missing count as incorrect.
+* **mutation-relative accuracy:** the same criterion among controls whose unmutated source was read "typical".
+
+Both are reported side by side, never one without the other.
 
 **Secondary measures.** Unconditional rates, Q5, and Q3 ("different from both references at some checkpoint"), each
 per category.
@@ -368,6 +394,10 @@ two-phase weights). It is reported only if n ≥ 35, and called "matching" only 
 
 ## 13. Escalation: substantial instrument defect (report immediately)
 
+**Interpretation** (amendment 1.1). The gates (§5) and these triggers are **operational safeguards**: they decide
+whether a reader family is used and when the author is alerted. Passing them is not proof of instrument validity,
+and no result is described as such.
+
 | trigger | rule |
 |---|---|
 | E1 | K4 invariance fails |
@@ -396,7 +426,8 @@ two-phase weights). It is reported only if n ≥ 35, and called "matching" only 
 6. Render the known-answer packets.
 7. Draw v3 and the pilot.
 8. Develop on k1_dev and the pilot format (≤ 2 decodings × ≤ 2 prompt versions).
-9. `protocol.py freeze` (prompts, decoding, gates, this plan, code, sample hashes).
+9. `protocol.py freeze` (prompts, decoding, gates, this plan, code, sample hashes). It checks the plan freeze and
+   the amendment log first.
 10. Read k1_qual and freeze the readings.
 11. Score the known answers and run `protocol.py qualify`.
 12. v3 pass 1 (qualified readers), freeze, then pass 2 and freeze.
