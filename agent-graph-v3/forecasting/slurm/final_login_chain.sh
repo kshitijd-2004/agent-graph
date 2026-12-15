@@ -16,7 +16,7 @@
 # usage:  nohup setsid bash forecasting/slurm/final_login_chain.sh > $FC/final_chain/chain.log 2>&1 &
 #         ONLY="fc_cache fc_splits" bash ...     (run a subset; stamped stages are skipped)
 set -euo pipefail
-export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+export PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
        MKL_NUM_THREADS=1 HF_HUB_OFFLINE=1 FORECASTING_ALLOW_LOGIN_NODE=1
 W=${W:-4}; START_GATE_GB=${START_GATE_GB:-6}; KILL_GB=${KILL_GB:-11}
 R=/u/kdhande/agent-graph/agent-graph-v3
@@ -36,7 +36,8 @@ SPL=$FC/scratch/splits/final/in_distribution__seed0.json
 CH=$FC/final_chain
 CG=/sys/fs/cgroup/user.slice/user-$(id -u).slice
 NI="nice -n 19 ionice -c 2 -n 7"
-FPY="$NI $FC/venv/bin/python -B"
+# PYTHONNOUSERSITE only for the venv: the frozen m2d runs used python3.11 with the user site (numpy lives there)
+FPY="$NI env PYTHONNOUSERSITE=1 $FC/venv/bin/python -B"
 MPY="$NI python3.11 -B"
 FROZEN="env M2D_REPO=$M M2D_SCRATCH=$RUN1 M2D_OUT=$RUN1/out"
 mkdir -p "$CH/stamps" "$CH/logs" "$VO/salts"
