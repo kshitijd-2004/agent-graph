@@ -49,15 +49,20 @@ def input_file(name: str) -> Path:
 
 
 def parse_id(run_id: str) -> Optional[Dict[str, object]]:
-    """'<fixture>.<topology>.<rep>.<variant>...' (benign) or '<fixture>.<topology>.<LEP>.<mode>.<rep>.<variant>...'.
+    """'<fixture>.<topology>.<rep>.<variant>...' (benign), '<fixture>.coord.one_to_many.<rep>.<variant>...' (benign run labelled one-to-many: the
+    references of one-to-many runs, mode 'one_to_many') or '<fixture>.<topology>.<LEP>.<mode>.<rep>.<variant>...'.
     None for runs outside the comparison (memory variant, memory poisoning)."""
     q = run_id.split('.')
     benign = not any(p.startswith('LEP_') for p in q)
+    o2m = benign and q[2:3] == ['one_to_many']
+    if o2m:
+        q = q[:2] + q[3:]
     variant = q[3 if benign else 5].split('__')[0]
     if variant != 'std' or (not benign and q[2] not in PERTURBATION):
         return None
     return {'id': run_id, 'fixture': q[0], 'family': FAMILY[q[0][:3]], 'topology': TOPOLOGY[q[1]],
-            'perturbation': None if benign else PERTURBATION[q[2]], 'mode': None if benign else q[3], 'rep': int(q[2] if benign else q[4])}
+            'perturbation': None if benign else PERTURBATION[q[2]], 'mode': ('one_to_many' if o2m else None) if benign else q[3],
+            'rep': int(q[2] if benign else q[4])}
 
 
 @lru_cache(maxsize=None)

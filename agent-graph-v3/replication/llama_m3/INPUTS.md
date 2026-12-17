@@ -8,7 +8,7 @@ repository.
 | `tasks.jsonl.gz` | the task files exactly as used for grading, one per line | **gold answers** |
 | `qwen_runs.jsonl.gz` | one record per run of the first corpus: grade, final verdicts, wiring, dates, digests | per-run grades; with a correct grade, the verdicts are gold answers |
 | `qwen_references.json.gz` | the three benign runs each perturbed run was compared with | belongs to the same evaluation |
-| `llama_expected.jsonl.gz` | one digest per run of our extraction of the second corpus | allows checking without showing a grade |
+| `llama_expected.jsonl.gz` | one digest per run of our extraction of the second corpus (its final collection, README.md) | allows checking without showing a grade |
 | `expected/results_qwen_published.json`, `expected/results_qwen.json` | reference results of the first model | unpublished results |
 | `expected/comparability.txt` | our comparison of the two corpora | unpublished results |
 

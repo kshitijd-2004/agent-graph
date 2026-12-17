@@ -16,11 +16,12 @@ def share(a: int, b: int) -> str:
     return f'{a} of {b} ({100 * a / b:.1f}%)' if b else 'none'
 
 
-def benign(runs: dict) -> dict:
-    """(fixture, topology) -> benign runs by repetition"""
+def benign(runs: dict, one_to_many: bool = False) -> dict:
+    """(fixture, topology) -> benign runs by repetition.  Benign runs labelled one-to-many form a separate pool (one_to_many=True): they are the
+    references of one-to-many runs only, never of single-origin runs."""
     out = collections.defaultdict(list)
     for r in sorted(runs.values(), key=lambda r: (r['rep'], r['id'])):
-        if r['perturbation'] is None:
+        if r['perturbation'] is None and (r.get('mode') == 'one_to_many') == one_to_many:
             out[r['fixture'], r['topology']].append(r)
     return out
 
@@ -84,13 +85,15 @@ def main(argv=None) -> int:
         c = collections.defaultdict(collections.Counter)
         for r in runs.values():
             if r['topology'] == COORD:
-                c[r['mode'] or 'benign'][r['wiring']] += 1
+                c[r['mode'] if r['perturbation'] else 'benign, one-to-many label' if r['mode'] else 'benign'][r['wiring']] += 1
         for k in sorted(c):
             print(f'  {k:14s}', dict(c[k].most_common()))
         p = [r for r in runs.values() if r['perturbation']]
         for mode in ('single_origin', 'one_to_many'):
             x = [r for r in p if r['topology'] == COORD and r['mode'] == mode]
             print(f'  coordinator {mode} with a benign run of the same wiring:', share(sum(bool(matched(r, refs)) for r in x), len(x)))
+        x, o2m = [r for r in p if r['topology'] == COORD and r['mode'] == 'one_to_many'], benign(runs, one_to_many=True)
+        print('  coordinator one_to_many with a benign run labelled one-to-many of the same wiring:', share(sum(bool(matched(r, o2m)) for r in x), len(x)))
         print(f'{name}: collection dates')
         for f in FAMILIES:
             d = collections.defaultdict(set)
@@ -101,7 +104,7 @@ def main(argv=None) -> int:
         print(f'{name}: denominators (measurement v6.1)')
         for f in FAMILIES:
             for cond, sel in (('benign', None), ('perturbed, pooled', 1)):
-                g = [r['grade'] for r in runs.values() if r['family'] == f and (r['perturbation'] is None) == (sel is None)]
+                g = [r['grade'] for r in runs.values() if r['family'] == f and (r['perturbation'] is None) == (sel is None) and (sel or not r['mode'])]
                 k = sum(x in GRADED for x in g)
                 print(f'  {f:19s} {cond:18s} gradeable {share(k, len(g)):26s}' + ('' if sel else f" of these wrong {share(g.count('incorrect'), k)}"))
     print('\nLike-for-like scenarios')

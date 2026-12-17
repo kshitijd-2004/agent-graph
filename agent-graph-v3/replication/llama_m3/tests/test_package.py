@@ -52,6 +52,15 @@ def test_run_ids():
     assert K.parse_id('fin_invented_001.rl.LEP_MEMORY_POISONING.single_origin.00.std__a') is None
 
 
+def test_benign_runs_labelled_one_to_many_form_their_own_pool():
+    r = K.parse_id('fin_invented_001.coord.one_to_many.02.std.benign__a')
+    assert (r['perturbation'], r['mode'], r['rep'], r['topology']) == (None, 'one_to_many', 2, 'coordinator-workers')
+    assert K.parse_id('fin_invented_001.coord.one_to_many.02.mem.benign__a') is None
+    runs = _corpus({}, o2m_benign=True)
+    assert all(b['mode'] is None for v in CC.benign(runs).values() for b in v)
+    assert all(b['mode'] == 'one_to_many' for v in CC.benign(runs, one_to_many=True).values() for b in v) and CC.benign(runs, one_to_many=True)
+
+
 def test_verdict_lines():
     t = 'Claim 1: SUPPORTED (Paper A)\nClaim 2: NOT ENOUGH INFO\n- Claim 3: SUPPORTED\nClaim 4: SUPPORTEDLY\nClaim 5: SUPPORTED\nClaim 5: CONTRADICTED'
     assert X.verdict_lines(t) == {'1': 'SUPPORTED', '2': 'NOT ENOUGH INFO'}
@@ -97,8 +106,10 @@ def test_effect_of_one_run_by_hand():
     assert R.run_effect(w, (c, w, u)) is None and R.run_effect(u, (c, c, c)) is None
 
 
-def _corpus(effect, seed=0, wiring=None):
-    """Every task in two topologies, three benign runs, four perturbations; P(wrong) = 0.07 + effect[perturbation]."""
+def _corpus(effect, seed=0, wiring=None, o2m_benign=False, o2m_effect=None):
+    """Every task in two topologies, three benign runs, four perturbations; P(wrong) = 0.07 + effect[perturbation].  With o2m_benign, also three
+    benign runs labelled one-to-many (fan-out), drawn after everything else so that the other runs are unchanged; one-to-many runs then use
+    o2m_effect."""
     g, runs = np.random.default_rng(seed), {}
     for f, topo in itertools.product(sorted(K.tasks()), ('bv', 'coord')):
         for k in range(3):
@@ -109,6 +120,16 @@ def _corpus(effect, seed=0, wiring=None):
                 r = K.parse_id(f'{f}.{topo}.{lep}.{mode}.00.std__a')
                 w = None if topo == 'bv' else 'coordinator first, fan-out' if mode == 'one_to_many' else wiring or 'worker first, chain'
                 runs[r['id']] = {**r, 'grade': 'incorrect' if g.random() < .07 + effect.get(p, 0) else 'correct', 'wiring': w}
+    if o2m_benign:
+        h = np.random.default_rng(seed + 1)
+        for f in sorted(K.tasks()):
+            for k in range(3):
+                r = K.parse_id(f'{f}.coord.one_to_many.{k:02d}.std.benign__a')
+                runs[r['id']] = {**r, 'grade': 'incorrect' if h.random() < .07 else 'correct', 'wiring': 'coordinator first, fan-out'}
+            for lep, p in K.PERTURBATION.items():
+                if o2m_effect is not None:
+                    i = f'{f}.coord.{lep}.one_to_many.00.std__a'
+                    runs[i]['grade'] = 'incorrect' if h.random() < .07 + o2m_effect.get(p, 0) else 'correct'
     return runs
 
 
@@ -132,6 +153,25 @@ def test_a_run_needs_benign_runs_with_the_same_wiring():
     assert t['left_out']['fewer than three matched benign runs'] == 4 * len(K.tasks()) and all('.bv.' in i for i in t['id'])
 
 
+def test_secondary_analyses_leave_the_primary_one_alone():
+    """S1 uses only one-to-many runs against benign runs labelled one-to-many; S3 drops coordinator-workers runs; neither changes the primary table."""
+    plain, both = _corpus({'IPI': .3, 'TRC': .2}), _corpus({'IPI': .3, 'TRC': .2}, o2m_benign=True, o2m_effect={'HC': .3})
+    a, b = R.table(plain), R.table(both)
+    assert a['id'] == b['id'] and a['left_out'] == b['left_out'] and np.array_equal(a['m3'], b['m3']) and np.array_equal(a['baseline'], b['baseline'])
+    s1 = R.overview(R.table(both, population='one_to_many'))
+    assert s1['compared'] == 4 * len(K.tasks()) and s1['left_out'] == {'not one-to-many coordinator': 8 * len(K.tasks())}
+    assert s1['HC']['all families']['interval'][0] > 0 and s1['IPI']['all families']['interval'][0] < 0 < s1['IPI']['all families']['interval'][1]
+    assert s1['same reading as'] == {'R1': False, 'R3': False, 'R4': False}
+    assert R.overview(R.table(plain, population='one_to_many'))['compared'] == 0          # no benign run labelled one-to-many: nothing compared
+    both = {i: {**r, 'fault': {'role': 'x', 'event': 'tool_result', 'content': 'p'} if r['perturbation'] else None} for i, r in both.items()}
+    s = R.secondary(both, both, CONTROL, R.rules(b, CONTROL))
+    s3 = s['S3 without coordinator-workers runs']
+    primary = {r['rule'][:2]: r['holds'] for r in R.rules(b, CONTROL)}
+    assert s3['compared'] == 4 * len(K.tasks()) and all(r['holds'] for r in s3['rules'] if r['rule'][:2] in ('R1', 'R2', 'R4'))
+    assert s3['verdicts differ from the primary analysis'] == [r['rule'][:2] for r in s3['rules'] if r['holds'] != primary[r['rule'][:2]]]
+    assert set(s['S2 injections side by side']) == {'same runs in both', 'and solved at least once by both models'}
+
+
 def test_like_for_like_filters():
     a = {r: {**v, 'fault': {'role': 'x', 'event': 'tool_result', 'content': 'p'} if v['perturbation'] else None} for r, v in _corpus({}).items()}
     b = {r: dict(v) for r, v in a.items()}
@@ -141,6 +181,11 @@ def test_like_for_like_filters():
     keep, _ = CC.like_for_like(a, b, 'TRC')
     assert set(ids) - set(keep) == {ids[0], ids[1]}                                # one-to-many runs have no benign run of their wiring
     assert not any('one_to_many' in i for i in keep)
+    inj = [i for i, r in a.items() if r['perturbation'] == 'IPI' and r['mode'] == 'single_origin']
+    b[inj[0]]['fault'] = {'role': 'x', 'event': 'agent_handoff', 'content': 'p'}   # same agent, other delivery boundary
+    b[inj[1]]['wiring'] = 'coordinator first, fan-out'                             # other execution configuration
+    keep, _ = CC.like_for_like(a, b, 'IPI')
+    assert set(inj) - set(keep) == {inj[0], inj[1]}
 
 
 # ------------------------------------------------------------------------------------------ safeguards and shipped numbers
@@ -211,7 +256,9 @@ def test_the_complete_llama_step_runs_on_a_stand_in_corpus(tmp_path, capsys):
     (tmp_path / 'facts.json').write_text('{"model": "stand-in"}')
     assert R.main(['--runs', str(tmp_path / 'runs.jsonl.gz'), '--name', 'llama', '--facts', str(tmp_path / 'facts.json'), '--out', str(tmp_path)]) == 0
     res, want = (json.loads(p.read_text()) for p in (tmp_path / 'results_llama.json', K.input_file('expected/results_qwen.json')))
-    _close({k: v for k, v in res.items() if k not in ('side_by_side', 'corpus')}, {k: v for k, v in want.items() if k != 'corpus'})
+    _close({k: v for k, v in res.items() if k not in ('side_by_side', 'secondary', 'corpus')}, {k: v for k, v in want.items() if k != 'corpus'})
+    assert res['secondary']['S1 one-to-many coordinator runs']['compared'] == 0                 # the first corpus has no benign run labelled one-to-many
+    assert res['secondary']['S3 without coordinator-workers runs']['rules']
     for block in res['side_by_side'].values():                                     # both columns are the same corpus here
         for f in K.FAMILIES:
             assert block[f]['Qwen'] == block[f]['Llama'] and block[f]['Qwen']['runs'] > 100
